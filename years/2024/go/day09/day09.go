@@ -10,6 +10,16 @@ import (
 	"strings"
 )
 
+func reverse(s string) string {
+	runes := []rune(s)
+
+	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
+		runes[i], runes[j] = runes[j], runes[i]
+	}
+
+	return string(runes)
+}
+
 func main() {
 
 	// part2 := flag.Bool("part2", false, "Part 1 or 2")
@@ -41,28 +51,33 @@ func main() {
 		numbers[i] = num
 	}
 
-
 	lastToFill := 0
 	var fillNums strings.Builder
 	var res strings.Builder
 
 	// prepare result string for filling from the back
-	for i, num := range numbers {
+	for i, repeatCount := range numbers {
 		isFileNumber := (i % 2 == 0)
 
-		if num == 0 {
+		if repeatCount == 0 {
 			lastToFill = res.Len()
 		}
 
-		for numCount := 0; numCount < num; numCount++ {
-			writeString := fmt.Sprintf("%d", i / 2)
-
-			if isFileNumber {
-				// write even numbers to result and to fill numbers
-				res.WriteString(writeString)
-				fillNums.WriteString(writeString)
+		// TODO: ??? how the fuck to handle multi-digit
+		if isFileNumber {
+			numI := strconv.Itoa(i / 2)
+			if len(numI) < repeatCount {
+			for len(numI) < repeatCount {
+				numI += strconv.Itoa(i / 2)
+			}
+			numI = numI[:repeatCount]
 			} else {
-				// don't use odd indexes as fill numbers
+				numI = numI[:repeatCount]
+			}
+			res.WriteString(numI)
+			fillNums.WriteString(reverse(numI))
+		} else {
+			for j := 0; j < repeatCount; j++ {
 				res.WriteString(".")
 			}
 		}
@@ -71,7 +86,6 @@ func main() {
 	content := res.String()
 	fillContent := fillNums.String()
 	bytes := []byte(content)
-
 
 	// for each position - if it is a dot, fill with last item from stack and pop that one
 	fillCount := 0
@@ -86,10 +100,10 @@ func main() {
 	res.Write(bytes)
 
 	resultString := res.String()
-	result := 0
+	result := int64(0)
 	for i := 0; i < (len(resultString) - fillCount); i++ {
-		num, _ := strconv.Atoi(string(resultString[i]))
-		result += (i * num)
+		num, _ := strconv.ParseInt(string(resultString[i]), 10, 64)
+		result += (int64(i) * num)
 	}
 
 	fmt.Println(result)
