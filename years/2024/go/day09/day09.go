@@ -10,19 +10,8 @@ import (
 	"strings"
 )
 
-func reverse(s string) string {
-	runes := []rune(s)
-
-	for i, j := 0, len(runes)-1; i < j; i, j = i+1, j-1 {
-		runes[i], runes[j] = runes[j], runes[i]
-	}
-
-	return string(runes)
-}
-
 func main() {
-
-	// part2 := flag.Bool("part2", false, "Part 1 or 2")
+	part2 := flag.Bool("part2", false, "Part 1 or 2")
 	flag.Parse()
 
 	if len(flag.Args()) < 1 {
@@ -52,60 +41,123 @@ func main() {
 	}
 
 	lastToFill := 0
-	var fillNums strings.Builder
-	var res strings.Builder
+	fileId := 0
+	fillNumsP1 := []int{}
+	fillNumsP2 := [][2]string{}
+	res := []int{}
+	empties := [][2]int{}
 
 	// prepare result string for filling from the back
-	for i, repeatCount := range numbers {
+	for i, num := range numbers {
 		isFileNumber := (i % 2 == 0)
 
-		if repeatCount == 0 {
-			lastToFill = res.Len()
-		}
-
-		// TODO: ??? how the fuck to handle multi-digit
 		if isFileNumber {
-			numI := strconv.Itoa(i / 2)
-			if len(numI) < repeatCount {
-			for len(numI) < repeatCount {
-				numI += strconv.Itoa(i / 2)
+			if *part2 {
+				var newNum strings.Builder
+				for j := 0; j < num; j++ {
+					newNum.WriteString(strconv.Itoa(fileId))
+				}
+				fmt.Println("appending new num", newNum.String(), "fileId", fileId)
+				fillNumsP2 = append(fillNumsP2, [2]string{newNum.String(), strconv.Itoa(fileId)})
 			}
-			numI = numI[:repeatCount]
-			} else {
-				numI = numI[:repeatCount]
+
+			for count := 0; count < num; count++ {
+				if !*part2 {
+					fillNumsP1 = append(fillNumsP1, fileId)
+				}
+				res = append(res, fileId)
+				lastToFill++
 			}
-			res.WriteString(numI)
-			fillNums.WriteString(reverse(numI))
+			fileId++
 		} else {
-			for j := 0; j < repeatCount; j++ {
-				res.WriteString(".")
+			if *part2 {
+				empties = append(empties, [2]int{lastToFill, num})
+			}
+			for count := 0; count < num; count++ {
+				if !*part2{
+					empties = append(empties, [2]int{lastToFill, num})
+				}
+				res = append(res, -1)
+				lastToFill++
 			}
 		}
 	}
 
-	content := res.String()
-	fillContent := fillNums.String()
-	bytes := []byte(content)
+	fillIdx := 0
+	if *part2 {
+		for i := 0; i < len(empties); i++ {
+ 			fillIdx = 0
 
-	// for each position - if it is a dot, fill with last item from stack and pop that one
-	fillCount := 0
-	for i := 0; i < lastToFill; i++ {
-		if bytes[i] == '.' {
-			bytes[i] = fillContent[len(fillContent) - 1 - fillCount]
-			fillCount++
+			emptyStartIndex := empties[i][0]
+			emptySize := empties[i][1]
+
+			// Then always start from first gap that is found -> need to update the gaps / replace them!
+			for emptySize > 0 && fillIdx < len(fillNumsP2) {
+				fillCandidateIdx := len(fillNumsP2) - 1 - fillIdx
+				fillCandidate := fillNumsP2[fillCandidateIdx]
+				fillSize := len(fillCandidate[0])
+
+				if emptySize >= fillSize {
+					for j := 0; j < fillSize; j++ {
+						res[emptyStartIndex] = int(fillCandidate[0][j] - '0')
+						emptyStartIndex++
+						emptySize--
+					}
+					// after filling, remove this candidate from candidates
+					fillNumsP2 = append(fillNumsP2[:fillCandidateIdx], fillNumsP2[fillCandidateIdx+1:]...)
+
+					fmt.Println("removed", fillCandidate, fillNumsP2, res)
+
+					splitAt := len(fillCandidate[1])
+					removals := []int{}
+					for o := 0; o < len(fillCandidate[0]); o+=splitAt {
+						end := o + splitAt
+						if end > len(fillCandidate[0]) {
+							end = len(fillCandidate[0])
+						}
+						new, _ := strconv.Atoi(fillCandidate[0][o:end])
+						removals = append(removals, new)
+					}
+
+					removalCount := 0
+					for i := 0; i < len(removals); i++ {
+						for j:= len(res) - 1 ; j >= 0; j-- {
+							if res[j] == removals[i] && removalCount < len(removals) {
+								removalCount++
+								res = append(res[:j], res[j+1:]...)
+							}
+						}
+					}
+				} else {
+					fillIdx++
+				}
+			}
+		}
+		} else {
+		for i := 0; i < lastToFill; i++ {
+			if res[i] == -1 {
+				res[i] = fillNumsP1[len(fillNumsP1) - 1 - fillIdx]
+				fillIdx++
+			}
 		}
 	}
 
-	res.Reset()
-	res.Write(bytes)
-
-	resultString := res.String()
-	result := int64(0)
-	for i := 0; i < (len(resultString) - fillCount); i++ {
-		num, _ := strconv.ParseInt(string(resultString[i]), 10, 64)
-		result += (int64(i) * num)
+	// if part2, replace all -1 with 0
+	if *part2 {
+		for i := 0; i < len(res); i++ {
+			if res[i] == -1 {
+				res[i] = 0
+			}
+		}
 	}
 
-	fmt.Println(result)
-
+	result := 0
+	for i, num := range res {
+		if i < (len(res) - fillIdx) {
+			result += (i * num)
+		}
+	}
+	fmt.Println("res", res)
+	fmt.Println("checksum", result)
 }
+// TODO: Implement Part 2 here.

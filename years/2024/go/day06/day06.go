@@ -9,6 +9,11 @@ import (
 	"strings"
 )
 
+type seenPos map[[3]int]struct{}
+func(p seenPos) add(pos [3]int) {
+	p[pos] = struct{}{}
+}
+
 func main() {
 	part2 := flag.Bool("part2", false, "Part 1 or 2")
 	test := flag.Bool("test", false, "Test")
@@ -79,7 +84,7 @@ func main() {
 	}
 
 	moveGuard :=func () {
-		grid[x][y] = 2 // X
+
 		switch dir {
 		case 0:
 			x++
@@ -113,12 +118,16 @@ func main() {
 		}
 	}
 
+	originalGrid := make([][]int, gridSize)
+	copy(originalGrid, grid)
+
+	for nextPosInGrid() {
+		determineDirection()
+		moveGuard()
+	}
+	result := 0
+
 	if !*part2 {
-		for nextPosInGrid() {
-			determineDirection()
-			moveGuard()
-		}
-		result := 0
 		for _, row := range grid {
 			for _, cell := range row {
 				if (cell == 2) {
@@ -128,48 +137,68 @@ func main() {
 		}
 		fmt.Println(result + 1)
 	} else {
-		originalX, originalY, originalDir := x, y, dir
-		ogGrid := make([][]int, gridSize)
-		copy(ogGrid, grid)
-		result := 0
-		for i := 0; i < gridSize; i++ {
-			for j := 0; j < gridSize; j++ {
-				copy(grid, ogGrid)
-
-				if (grid[i][j] == 0 && (i != x && j != y)) {
-					grid[i][j] = 1
-					fmt.Println("put obstacle at", i, j)
-				} else {
-					continue
-				}
-
-				seen:= [][3]int{}
-
-				for nextPosInGrid() {
-					exitFlag := false
-					determineDirection()
-
-					for _, s := range seen {
-						if (s[0] == x && s[1] == y && s[2] == dir) {
-							fmt.Println("found loop", x, y, dir, i, j)
-							result += 1
-							exitFlag = true
-							break
-						}
-					}
-
-					if exitFlag {
-						break
-					}
-
-					seen = append(seen, [3]int{x, y, dir})
-					moveGuard()
-
-				}
-
-				x, y, dir = originalX, originalY, originalDir
-			}
+		/*
+			TODO: Fix up p2
+				1 walk path once
+				2 check each step in the path:
+				3 if obstacle in front on current direction (i.e. turning right) produces loop -> result += 1
+		*/
+		positionsToCheck := seenPos{}
+		for _, pos := range grid {
+			positionsToCheck.add([3]int{pos[0], pos[1], 0})
 		}
+
+		// TODO: Clean this bs.
+		ogX, ogY, ogDir := x, y, dir
+
+		for nextPosInGrid() {
+
+			current := [3]int{x, y, dir}
+
+
+		}
+
+
+		// for nextPosInGrid() {
+
+		// 	for _, positionDirection := range seen {
+    //     // matching position has been seen with any direction and not been found to be looping yet
+		// 		if  positionDirection[0] == x && positionDirection[1] == y && !slices.Contains(alreadyAddedLoop, positionDirection) {
+    //       fmt.Println("found", x, y, dir, "seen", positionDirection)
+		// 			switch dir {
+    //       // if we are currently going down, check if we previously went right here - then an obstacle would loop us
+    //       case 0:
+		// 				if positionDirection[2] == 2 {
+		// 					result += 1
+		// 					alreadyAddedLoop = append(alreadyAddedLoop, positionDirection)
+		// 				}
+		// 			case 1:
+		// 				if positionDirection[2] == 3 {
+		// 					result += 1
+		// 					alreadyAddedLoop = append(alreadyAddedLoop, positionDirection)
+		// 				}
+		// 			case 2:
+		// 				if positionDirection[2] == 1 {
+		// 					result += 1
+		// 					alreadyAddedLoop = append(alreadyAddedLoop, positionDirection)
+		// 				}
+		// 			case 3:
+		// 				if positionDirection[2] == 0 {
+		// 					result += 1
+		// 					alreadyAddedLoop = append(alreadyAddedLoop, positionDirection)
+		// 				}
+		// 			}
+		// 		}
+		// 	}
+
+		// 	seen = append(seen, save)
+
+		// 	determineDirection()
+		// 	moveGuard()
+		// }
 		fmt.Println(result)
 	}
 }
+
+
+// TODO: Implement Part 2 here.

@@ -25,7 +25,6 @@ func main() {
 
 	result := 0
 	fileContent := string(content)
-	// TODO: Parse without regex, remove this mess
 
 	if (*part2) {
 		// Clean up this mess

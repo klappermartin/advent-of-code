@@ -191,7 +191,7 @@ func main() {
 		}
 
 		// add this position to the garden
-		seenPositions.add(position) // TODO: Fix proper tracking of seen.
+		seenPositions.add(position)
 		currentGardenPositions = append(currentGardenPositions, position)
 
 		// for each direction, go to next node
