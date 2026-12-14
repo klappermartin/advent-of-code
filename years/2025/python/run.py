@@ -8,7 +8,7 @@ def main() -> None:
     parser.add_argument("day", type=int)
     parser.add_argument("part", nargs="?", choices=["1", "2"])
     args = parser.parse_args()
-    solution = import_module(f"day{args.day:02}.solution")
+    solution = import_module(f"day{args.day:02}")
     data = sys.stdin.read()
     for part in [args.part] if args.part else ["1", "2"]:
         solve = getattr(solution, f"part{part}", None)

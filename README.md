@@ -68,6 +68,12 @@ The runner passes the input on stdin and an optional `1` or `2` argument.
 Print one answer per line to stdout and diagnostics to stderr. `just submit`
 also accepts a language after the part.
 
+For Go, follow [day 01](years/2024/go/day01.go): start `go/dayDD.go` with
+`//go:build ignore` and give it its own `main` calling `aoc.Run(solve)`.
+Each day is run and checked separately so helper names can be reused.
+For Python, add `python/dayDD.py` with `part1` and `part2` functions.
+The [runner](years/2025/python/run.py) passes each the full input string.
+
 For Java, add `dayDD/Main.java` in the year's `com.klapperking.aoc` package.
 Follow [day 01](years/2023/java/src/main/java/com/klapperking/aoc/day01/Main.java):
 `main` calls `Runner.run(args, Main::solve)`. Only the requested day and its
