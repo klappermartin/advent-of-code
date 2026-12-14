@@ -8,9 +8,7 @@ import java.util.List;
 
 public class Day10Solution {
 
-  public static void main(String[] args) {
-
-    InputStream inputStream = Day10Solution.class.getResourceAsStream("/day10/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day10Parser parser = new Day10Parser(inputStream);
     List<Integer> startPos = parser.startPos;
     List<List<Node>> grid = parser.nodeGrid;
@@ -121,7 +119,10 @@ public class Day10Solution {
       startPos = nextPos;
       counter++;
     }
-    System.out.println("Part 1: " + counter / 2);
+    if (part1) {
+      System.out.println(counter / 2);
+      return;
+    }
 
     int result = 0;
 
@@ -150,7 +151,7 @@ public class Day10Solution {
       }
     }
 
-    System.out.println("Part 2: " + result);
+    System.out.println(result);
 
   }
 }

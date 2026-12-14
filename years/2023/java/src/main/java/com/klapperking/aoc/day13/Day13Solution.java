@@ -7,9 +7,8 @@ public class Day13Solution {
 
   static int SMUDGES = 0;
 
-  public static void main(String[] args) {
-
-    InputStream inputStream = Day13Solution.class.getResourceAsStream("/day13/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
+    if (part1) throw new UnsupportedOperationException("Day 13 part 1 is not implemented");
     Day13Parser parser = new Day13Parser(inputStream);
 
     List<List<String>> allGrids = parser.grids;

@@ -8,47 +8,41 @@ import java.util.List;
 
 public class Day14Solution {
 
-  public static List<Boolean> part1 = new ArrayList<>(Arrays.asList(true, false));
 
   public static HashMap<List<String>, Long> SEENGRIDS = new HashMap<>();
 
-  public static void main(String[] args) {
-
-    InputStream inputStream = Day14Solution.class.getResourceAsStream("/day14/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day14Parser parser = new Day14Parser(inputStream);
     List<List<String>> grid = parser.grid;
 
-    for (boolean isFirstPart : part1) {
+    if (part1) {
 
-      if (isFirstPart) {
+      grid = rollRocksUp(grid);
+    } else {
 
-        grid = rollRocksUp(grid);
-      } else {
+      for (long i = 0; i < 1_000_000_000; i++) {
+        grid = nwseCycle(grid);
 
-        for (long i = 0; i < 1_000_000_000; i++) {
-          grid = nwseCycle(grid);
-
-          List<String> uniqueKey = new ArrayList<>();
-          for (List<String> row : grid) {
-            uniqueKey.add(String.join("", row));
-          }
-
-          if (SEENGRIDS.containsKey(uniqueKey)) {
-            long cycle_length = i - SEENGRIDS.get(uniqueKey);
-            i += ((1_000_000_000 - i) / cycle_length) * cycle_length;
-          }
-
-          SEENGRIDS.put(uniqueKey, i);
+        List<String> uniqueKey = new ArrayList<>();
+        for (List<String> row : grid) {
+          uniqueKey.add(String.join("", row));
         }
-      }
-      long result = 0;
 
-      for (int i = 0; i < grid.size(); i++) {
-        result += String.join("", grid.get(i)).chars().filter(ch -> ch == 'O').count() * (grid.size() - i);
-      }
+        if (SEENGRIDS.containsKey(uniqueKey)) {
+          long cycle_length = i - SEENGRIDS.get(uniqueKey);
+          i += ((1_000_000_000 - i) / cycle_length) * cycle_length;
+        }
 
-      System.out.println(result);
+        SEENGRIDS.put(uniqueKey, i);
+      }
     }
+    long result = 0;
+
+    for (int i = 0; i < grid.size(); i++) {
+      result += String.join("", grid.get(i)).chars().filter(ch -> ch == 'O').count() * (grid.size() - i);
+    }
+
+    System.out.println(result);
   }
 
 

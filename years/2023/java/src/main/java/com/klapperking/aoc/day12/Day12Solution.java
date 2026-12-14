@@ -9,11 +9,7 @@ import java.util.List;
 
 public class Day12Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = false;
-
-    InputStream inputStream = Day12Solution.class.getResourceAsStream("/day12/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day12Parser parser = new Day12Parser(inputStream, part1);
     LinkedHashMap<String, String[]> springsGroups = parser.springsGroups;
 
@@ -40,7 +36,6 @@ public class Day12Solution {
       } else {
         Day12Part02 solver = new Day12Part02();
         long intermediateResult = solver.part2(springs, brokenGroups, 0, 0, 0);
-        System.out.println(intermediateResult);
         result += intermediateResult;
       }
     }

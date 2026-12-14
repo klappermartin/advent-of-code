@@ -4,11 +4,7 @@ import java.util.*;
 import java.io.*;
 
 public class Day06Solution {
-  public static void main(String[] args) {
-
-    boolean part1 = false;
-
-    InputStream inputStream = Day06Solution.class.getResourceAsStream("/day06/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day06Parser fileParser = new Day06Parser(inputStream, part1);
     Map<String, Long[]> raceInfo = fileParser.getRaceInfo();
 
@@ -41,7 +37,7 @@ public class Day06Solution {
       for (int i = 0; i < possiblesCount.size(); i++) {
         result += possiblesCount.get(i);
       }
-      System.out.println("Part 2: " + result);
+      System.out.println(result);
       return;
     }
 
@@ -52,6 +48,6 @@ public class Day06Solution {
 
     }
 
-    System.out.println("Part 1: " + result);
+    System.out.println(result);
   }
 }

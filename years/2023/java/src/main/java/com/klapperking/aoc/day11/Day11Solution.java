@@ -5,11 +5,7 @@ import java.util.*;
 
 public class Day11Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = false;
-
-    InputStream inputStream = Day11Solution.class.getResourceAsStream("/day11/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day11Parser parser = new Day11Parser(inputStream, part1);
     List<Node> galaxies = parser.galaxies;
 
@@ -28,10 +24,6 @@ public class Day11Solution {
       }
     }
 
-    if (part1) {
-      System.out.println("Part 1: " + result);
-    } else {
-      System.out.println("Part 2: " + result);
-    }
+    System.out.println(result);
   }
 }

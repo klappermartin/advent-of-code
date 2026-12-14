@@ -7,11 +7,7 @@ import java.util.Collections;
 
 public class Day09Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = true;
-
-    InputStream inputStream = Day09Solution.class.getResourceAsStream("/day09/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day09Parser parser = new Day09Parser(inputStream);
     List<List<Long>> allReadings = parser.allReadings;
 
@@ -53,7 +49,7 @@ public class Day09Solution {
       finalResult += nextValue;
     }
 
-    System.out.println("Part1: " + finalResult);
+    System.out.println(finalResult);
   }
 
 }

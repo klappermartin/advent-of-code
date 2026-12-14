@@ -5,12 +5,7 @@ import java.math.BigInteger;
 
 public class Day08Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = false;
-
-    // read the file
-    InputStream inputStream = Day08Solution.class.getResourceAsStream("/day08/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day08Parser parser = new Day08Parser(inputStream);
     parser.parseFile();
 
@@ -20,10 +15,10 @@ public class Day08Solution {
 
     if (part1) {
       int stepCounter = Part01Solution.solution(graph, moves);
-      System.out.println("Part 1: " + stepCounter);
+      System.out.println(stepCounter);
     } else {
       BigInteger stepCounter = Part02Solution.solution(graph, moves);
-      System.out.println("Part 2: " + stepCounter);
+      System.out.println(stepCounter);
     }
 
   }

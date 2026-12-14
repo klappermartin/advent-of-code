@@ -5,12 +5,7 @@ import java.io.*;
 
 public class Day07Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = true;
-
-    // read file
-    InputStream inputStream = Day07Solution.class.getResourceAsStream("/day07/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day07Parser fileParser = new Day07Parser(inputStream, part1);
     List<Hand> hands = fileParser.getHands();
 
@@ -24,6 +19,6 @@ public class Day07Solution {
       totalWinnings += rank * hands.get(i).getBid();
     }
 
-    System.out.println("Part 1: " + totalWinnings);
+    System.out.println(totalWinnings);
   }
 }

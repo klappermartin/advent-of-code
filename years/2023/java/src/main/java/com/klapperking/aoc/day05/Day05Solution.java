@@ -4,10 +4,8 @@ import java.util.*;
 import java.io.*;
 
 public class Day05Solution {
-  public static void main(String[] args) {
-
-    // Read file
-    InputStream inputStream = Day05Solution.class.getResourceAsStream("/day05/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
+    if (part1) throw new UnsupportedOperationException("Day 05 part 1 is not implemented");
 
     Day05Parser fileParser = new Day05Parser(inputStream);
     List<Long> seedNumbers = fileParser.seedNumbers;

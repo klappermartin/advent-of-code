@@ -9,55 +9,48 @@ import java.util.HashMap;
 
 public class Day16Solution {
 
-  public static void main(String[] args) {
-
-    Boolean[] part1 = {true, false};
-
-    InputStream inputStream = Day16Solution.class.getResourceAsStream("/day16/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day16Parser parser = new Day16Parser(inputStream);
     List<String[]> grid = parser.grid;
     Integer[] initialStart = {0, 0, 0};
 
     int result = 0;
 
-    for (boolean part : part1) {
+    if (part1) {
+      result = energizeGrid(grid, initialStart);
+    } else {
 
-      if (part) {
-        result = energizeGrid(grid, initialStart);
-      } else {
+      // for each row:
+      for (int i = 0; i < grid.size(); i++) {
 
-        // for each row:
-        for (int i = 0; i < grid.size(); i++) {
+        // from the left
+        initialStart[0] = i;
+        initialStart[1] = 0;
+        initialStart[2] = 0;
+        result = Math.max(result, energizeGrid(grid, initialStart));
 
-          // from the left
-          initialStart[0] = i;
-          initialStart[1] = 0;
-          initialStart[2] = 0;
-          result = Math.max(result, energizeGrid(grid, initialStart));
-
-          // from the right
-          initialStart[1] = grid.get(0).length - 1;
-          initialStart[2] = 1;
-          result = Math.max(result, energizeGrid(grid, initialStart));
-        }
-
-        for (int i = 0; i < grid.get(0).length; i++) {
-
-          // from the top
-          initialStart[0] = 0;
-          initialStart[1] = i;
-          initialStart[2] = 3;
-          result = Math.max(result, energizeGrid(grid, initialStart));
-
-          // from the bootom
-          initialStart[0] = grid.get(0).length - 1;
-          initialStart[2] = 2;
-          result = Math.max(result, energizeGrid(grid, initialStart));
-        }
+        // from the right
+        initialStart[1] = grid.get(0).length - 1;
+        initialStart[2] = 1;
+        result = Math.max(result, energizeGrid(grid, initialStart));
       }
 
-      System.out.println(result);
+      for (int i = 0; i < grid.get(0).length; i++) {
+
+        // from the top
+        initialStart[0] = 0;
+        initialStart[1] = i;
+        initialStart[2] = 3;
+        result = Math.max(result, energizeGrid(grid, initialStart));
+
+        // from the bootom
+        initialStart[0] = grid.get(0).length - 1;
+        initialStart[2] = 2;
+        result = Math.max(result, energizeGrid(grid, initialStart));
+      }
     }
+
+    System.out.println(result);
   }
 
   private static int energizeGrid(List<String[]> grid, Integer[] startPos) {

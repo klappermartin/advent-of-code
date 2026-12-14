@@ -6,11 +6,7 @@ import java.util.LinkedHashMap;
 
 public class Day15Solution {
 
-  public static void main(String[] args) {
-
-    boolean part1 = false;
-
-    InputStream inputStream = Day15Solution.class.getResourceAsStream("/day15/input.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
     Day15Parser parser = new Day15Parser(inputStream);
     String[] initSequence = parser.initSequence;
 

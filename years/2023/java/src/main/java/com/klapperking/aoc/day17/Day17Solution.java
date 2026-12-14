@@ -7,40 +7,29 @@ import java.util.Set;
 import java.util.Map;
 
 public class Day17Solution {
-  public static void main(String[] args) {
-
-    Boolean[] parts = {true, false};
-
-    InputStream inputStream = Day17Solution.class.getResourceAsStream("/day17/input2.txt");
+  public static void solve(InputStream inputStream, boolean part1) {
+    if (!part1) throw new UnsupportedOperationException("Day 17 part 2 is not implemented");
     Day17Parser parser = new Day17Parser(inputStream);
     Integer[][] grid = parser.grid;
     Graph graph = parser.graph;
 
     long result = 0;
-    for (boolean part1 : parts) {
+    // Bad implementation of starting and ending on the right node
+    Node start = new Node(0, 0);
 
-      if (part1) {
+    Graph resultGraph = dijkstra(graph, start);
 
-        // Bad implementation of starting and ending on the right node
-        Node start = new Node(0, 0);
+    Node end = new Node(grid.length - 1, grid[0].length - 1);
+    for (Node node : resultGraph.adjacencyList.keySet()) {
 
-        Graph resultGraph = dijkstra(graph, start);
+      if (node.equals(end)) {
 
-        Node end = new Node(grid.length - 1, grid[0].length - 1);
-        for (Node node : resultGraph.adjacencyList.keySet()) {
+        for (Node pathNode : node.shortestPath){
 
-          if (node.equals(end)) {
-
-            for (Node pathNode : node.shortestPath){
-
-              if (!pathNode.equals(start)) {
-                result += pathNode.distance;
-              }
-            }
+          if (!pathNode.equals(start)) {
+            result += pathNode.distance;
           }
         }
-      } else {
-
       }
     }
     System.out.println(result);
