@@ -11,7 +11,14 @@ devenv.local.yaml
 
 # Cargo
 /target/
+
+# Java build and Eclipse/JDT metadata
 **/java/target/
+**/java/.classpath
+**/java/.project
+**/java/.settings/
+
+# Python
 __pycache__/
 .ruff_cache/
 .mypy_cache/
