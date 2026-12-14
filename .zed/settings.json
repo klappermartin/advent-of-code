@@ -1,5 +1,27 @@
 {
+  "languages": {
+    "Python": {
+      "language_servers": ["basedpyright", "ruff"]
+    }
+  },
   "lsp": {
+    "basedpyright": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": [".devenv/profile/bin/basedpyright-langserver", "--stdio"]
+      },
+      "settings": {
+        "python": {
+          "pythonPath": ".devenv/profile/bin/python3"
+        }
+      }
+    },
+    "ruff": {
+      "binary": {
+        "path": "/usr/bin/env",
+        "arguments": [".devenv/profile/bin/ruff", "server"]
+      }
+    },
     "rust-analyzer": {
       "initialization_options": {
         "checkOnSave": true,
