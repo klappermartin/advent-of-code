@@ -14,12 +14,16 @@ in
     pkgs-unstable.git
     pkgs-unstable.just
     pkgs-unstable.secretspec
+    pkgs.python313
+    pkgs.uv
   ];
 
-  profiles = {
-    go.module.languages.go.enable = true;
-    java.module.packages = [ pkgs.jdk21 pkgs.maven ];
-    python.module.packages = [ pkgs.python313 pkgs.uv ];
+  languages.go.enable = true;
+
+  languages.java = {
+    enable = true;
+    jdk.package = pkgs.jdk21;
+    maven.enable = true;
   };
 
   languages.rust = {

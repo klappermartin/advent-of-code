@@ -39,11 +39,7 @@ just check-year 2015  # check one Rust package
 
 ## Run another language
 
-Activate the relevant profile, or combine several in a single shell:
-
-```sh
-devenv --profile java --profile go --profile python shell
-```
+The default `devenv shell` provides all four language toolchains.
 
 ```sh
 just java 2023 01 test
