@@ -2,11 +2,11 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 func validDirection(i int, j int, nRows int, nCols int) bool {
@@ -16,21 +16,9 @@ func validDirection(i int, j int, nRows int, nCols int) bool {
 	return false
 }
 
-func main() {
+func main() { aoc.Run(solve) }
 
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
-
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-		os.Exit(1)
-	}
-
-	file, err := os.Open(flag.Arg(0))
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 	grid := make([][]string, 0)
@@ -56,8 +44,8 @@ func main() {
 	}
 
 	findX := func(i int, j int) bool {
-		toCheckPrimary := [3][2]int{{-1, -1}, {0,0}, {1, 1}}
-		toCheckSecondary := [3][2]int{{-1, 1}, {0,0}, {1, -1}}
+		toCheckPrimary := [3][2]int{{-1, -1}, {0, 0}, {1, 1}}
+		toCheckSecondary := [3][2]int{{-1, 1}, {0, 0}, {1, -1}}
 
 		word := ""
 		for _, direction := range toCheckPrimary {
@@ -87,12 +75,12 @@ func main() {
 	count := 0
 	for i := 0; i < nRows; i++ {
 		for j := 0; j < nCols; j++ {
-			if (*part2 && grid[i][j] == "A") {
+			if part2 && grid[i][j] == "A" {
 				if findX(i, j) {
 					count++
 				}
 			}
-			if (!*part2) {
+			if !part2 {
 				for _, direction := range directions {
 					word := collectWord(i, j, direction[0], direction[1])
 					if word == "XMAS" {

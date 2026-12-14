@@ -2,36 +2,26 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type antinodeSet map[[2]int]struct{}
 
-func(s antinodeSet) add(antinode [2]int) {
+func (s antinodeSet) add(antinode [2]int) {
 	s[antinode] = struct{}{}
 }
 
-func isInBounds(newPosX int, newPosY int, rowSize int, colSize int) bool{
+func isInBounds(newPosX int, newPosY int, rowSize int, colSize int) bool {
 	return newPosX >= 0 && newPosX < rowSize && newPosY >= 0 && newPosY < colSize
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 
@@ -66,7 +56,7 @@ func main() {
 	for _, positions := range locations {
 		for i, pos := range positions {
 			x, y := pos[0], pos[1]
-			restPositions := make([][2]int, 0, len(positions) -1)
+			restPositions := make([][2]int, 0, len(positions)-1)
 
 			// fuck append
 			restPositions = append(restPositions, positions[:i]...)
@@ -75,10 +65,10 @@ func main() {
 			// compare with each other position
 			for _, otherPos := range restPositions {
 				otherPosX, otherPosY := otherPos[0], otherPos[1]
-				diffX, diffY := otherPosX - x, otherPosY - y
-				newPosX, newPosY := otherPosX + diffX, otherPosY + diffY
+				diffX, diffY := otherPosX-x, otherPosY-y
+				newPosX, newPosY := otherPosX+diffX, otherPosY+diffY
 
-				if *part2 {
+				if part2 {
 					// add antinodes if matching is found
 					antinodes.add([2]int{x, y})
 					antinodes.add([2]int{otherPosX, otherPosY})
@@ -88,7 +78,7 @@ func main() {
 						antinodes.add([2]int{newPosX, newPosY})
 
 						otherPosX, otherPosY = newPosX, newPosY
-						newPosX, newPosY = otherPosX + diffX, otherPosY + diffY
+						newPosX, newPosY = otherPosX+diffX, otherPosY+diffY
 					}
 				} else {
 					if isInBounds(newPosX, newPosY, row, colSize) {

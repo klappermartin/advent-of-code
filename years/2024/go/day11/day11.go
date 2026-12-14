@@ -2,37 +2,28 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
+	"io"
 	"log"
-	"os"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type KnownLength struct {
-	rock int
+	rock   int
 	blinks int
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewReader(file)
 
 	input, err := scanner.ReadString('\n')
-	if err != nil {
+	if err != nil && err != io.EOF {
 		log.Fatal("Can't read line")
 	}
 	input = strings.TrimSuffix(input, "\n")
@@ -45,10 +36,9 @@ func main() {
 
 	knownResults := map[KnownLength]int{}
 	maxBlinks := 25
-	if *part2 {
+	if part2 {
 		maxBlinks = 75
 	}
-
 
 	// for each rocks, determine the length of the resulting rocks slice after n blinks
 	// cache the length of the resulting rocks slice for each rock and number of blinks
@@ -73,7 +63,7 @@ func main() {
 		} else {
 			rockString := strconv.Itoa(rock)
 			nDigits := len(rockString)
-			if nDigits % 2 == 0 {
+			if nDigits%2 == 0 {
 				// if the rock has an even number of digits, split it in two
 				middle := nDigits / 2
 				firstPart, _ := strconv.Atoi(rockString[:middle])
@@ -83,7 +73,7 @@ func main() {
 				resultingLength = findLengthAfterNBlinks(firstPart, nBlinks-1) + findLengthAfterNBlinks(secondPart, nBlinks-1)
 			} else {
 				// if odd number of digits, multiply by 2024 and call again
-				resultingLength = findLengthAfterNBlinks(rock * 2024, nBlinks-1)
+				resultingLength = findLengthAfterNBlinks(rock*2024, nBlinks-1)
 			}
 		}
 
@@ -96,6 +86,6 @@ func main() {
 	for _, rock := range rocks {
 		totalLengthAfterSteps += findLengthAfterNBlinks(rock, maxBlinks)
 	}
-	fmt.Println("Cached a total of", len(knownResults), "results")
+
 	fmt.Println(totalLengthAfterSteps)
 }

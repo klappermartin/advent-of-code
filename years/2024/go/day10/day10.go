@@ -2,13 +2,13 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"sort"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type Position struct {
@@ -93,19 +93,9 @@ func findReachableNinesWithPaths(start Position, grid [][]int) int {
 	return result
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 	grid := [][]int{}
@@ -130,12 +120,12 @@ func main() {
 	}
 
 	result := 0
-		for _, zero := range zeros {
-			if *part2 {
-					result += findReachableNinesWithPaths(Position{x: zero[0], y: zero[1]}, grid)
-			} else {
-				reachableNines := findReachableNines(Position{x: zero[0], y: zero[1]}, grid)
-				result += len(reachableNines)
+	for _, zero := range zeros {
+		if part2 {
+			result += findReachableNinesWithPaths(Position{x: zero[0], y: zero[1]}, grid)
+		} else {
+			reachableNines := findReachableNines(Position{x: zero[0], y: zero[1]}, grid)
+			result += len(reachableNines)
 		}
 	}
 

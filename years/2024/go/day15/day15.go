@@ -2,26 +2,20 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
+	"io"
 	"log"
-	"os"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
-func main() {
-	// part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
+func solve(file io.Reader, part2 bool) {
+	if part2 {
+		log.Fatal("part 2 is not implemented")
 	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
 
@@ -66,7 +60,7 @@ func main() {
 			direction = [2]int{0, -1}
 		} else if step == "^" {
 			direction = [2]int{-1, 0}
-		}	else if step == "v" {
+		} else if step == "v" {
 			direction = [2]int{1, 0}
 		}
 
@@ -114,7 +108,7 @@ func main() {
 	for i := 0; i < len(grid[0]); i++ {
 		for j := 0; j < len(grid[1]); j++ {
 			if grid[i][j] == "O" {
-				result += 100 * i + j
+				result += 100*i + j
 			}
 		}
 	}

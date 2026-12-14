@@ -2,35 +2,25 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"slices"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	parseRules := true
 	rules := make(map[int][]int)
 	updates := [][]int{}
 
 	scanner := bufio.NewScanner(file)
-  for scanner.Scan() {
+	for scanner.Scan() {
 
 		if scanner.Text() == "" {
 			parseRules = false
@@ -42,7 +32,7 @@ func main() {
 			before, _ := strconv.Atoi(split[0])
 			after, _ := strconv.Atoi(split[1])
 
-			if (rules[after] == nil) {
+			if rules[after] == nil {
 				rules[after] = make([]int, 0)
 			}
 			rules[after] = append(rules[after], before)
@@ -55,7 +45,6 @@ func main() {
 			updates = append(updates, update)
 		}
 	}
-
 
 	result := 0
 	for _, update := range updates {
@@ -76,11 +65,11 @@ func main() {
 		}
 
 		if isValid {
-			if !*part2 {
+			if !part2 {
 				result += update[len(update)/2]
 			}
 		} else {
-			if *part2 {
+			if part2 {
 				slices.SortFunc(update, func(i int, j int) int {
 					if slices.Contains(rules[j], i) {
 						return -1

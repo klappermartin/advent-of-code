@@ -2,12 +2,12 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"slices"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type Position struct {
@@ -17,102 +17,102 @@ type Position struct {
 
 type seenNode map[Position]struct{}
 
-func(s seenNode) add(node Position) {
+func (s seenNode) add(node Position) {
 	s[node] = struct{}{}
 }
 
-func(s seenNode) has(node Position) bool {
+func (s seenNode) has(node Position) bool {
 	_, ok := s[node]
 	return ok
 }
 
 func findAmountOfSides(garden []Position) int {
-  //                      top     left     bottom right
-  directions := [][2]int{{-1, 0}, {0, -1}, {1, 0}, {0, 1}}
+	//                      top     left     bottom right
+	directions := [][2]int{{-1, 0}, {0, -1}, {1, 0}, {0, 1}}
 
-  // for each row and each column, maintain a map of slices with nodes that are at the edge of the garden
-  // remember which side they are on
-  horizontalSides := map[int]map[int][]Position{}
-  verticalSides := map[int]map[int][]Position{}
+	// for each row and each column, maintain a map of slices with nodes that are at the edge of the garden
+	// remember which side they are on
+	horizontalSides := map[int]map[int][]Position{}
+	verticalSides := map[int]map[int][]Position{}
 
-  for _, position := range garden {
-    for i, direction := range directions {
-      neighborPos := Position{position.x + direction[0], position.y + direction[1]}
+	for _, position := range garden {
+		for i, direction := range directions {
+			neighborPos := Position{position.x + direction[0], position.y + direction[1]}
 
-      // node is on the edge, add to map for which side the edge is on
-      if !slices.Contains(garden, neighborPos) {
+			// node is on the edge, add to map for which side the edge is on
+			if !slices.Contains(garden, neighborPos) {
 
-        // if its a horizontal edge, add to horizontal
-        if i % 2 == 0 {
-          if horizontalSides[position.x] == nil {
-            horizontalSides[position.x] = make(map[int][]Position)
-          }
-          horizontalSides[position.x][i] = append(horizontalSides[position.x][i], position)
-          } else {
-          if verticalSides[position.y] == nil {
-            verticalSides[position.y] = make(map[int][]Position)
-          }
-          verticalSides[position.y][i] = append(verticalSides[position.y][i], position)
-        }
-      }
-    }
-  }
+				// if its a horizontal edge, add to horizontal
+				if i%2 == 0 {
+					if horizontalSides[position.x] == nil {
+						horizontalSides[position.x] = make(map[int][]Position)
+					}
+					horizontalSides[position.x][i] = append(horizontalSides[position.x][i], position)
+				} else {
+					if verticalSides[position.y] == nil {
+						verticalSides[position.y] = make(map[int][]Position)
+					}
+					verticalSides[position.y][i] = append(verticalSides[position.y][i], position)
+				}
+			}
+		}
+	}
 
-  totalSides := 0
+	totalSides := 0
 
-  /*
-    for both horizontal and vertical sides, i.e. every column and every row
-    find the amount of continuos segments for both sides that edges can be on
+	/*
+	   for both horizontal and vertical sides, i.e. every column and every row
+	   find the amount of continuos segments for both sides that edges can be on
 
-    this can be done by getting all edges for both sides of each row or column
-    sorting them ascending and then seeing how many segments there are
-  */
+	   this can be done by getting all edges for both sides of each row or column
+	   sorting them ascending and then seeing how many segments there are
+	*/
 
-  for _, row := range horizontalSides {
-    for _, sideDirection := range row {
-      slices.SortFunc(sideDirection, func(a Position, b Position) int {
-        if a.y > b.y {
-          return 1
-        } else if a.y < b.y {
-          return -1
-        }
-        return 0
-      })
+	for _, row := range horizontalSides {
+		for _, sideDirection := range row {
+			slices.SortFunc(sideDirection, func(a Position, b Position) int {
+				if a.y > b.y {
+					return 1
+				} else if a.y < b.y {
+					return -1
+				}
+				return 0
+			})
 
-      // count the number of continous segments
-      sides := 1
-      for i := 1; i < len(sideDirection); i++ {
-        if sideDirection[i].y > sideDirection[i-1].y + 1 {
-          sides++
-        }
-      }
-      totalSides += sides
-    }
-  }
+			// count the number of continous segments
+			sides := 1
+			for i := 1; i < len(sideDirection); i++ {
+				if sideDirection[i].y > sideDirection[i-1].y+1 {
+					sides++
+				}
+			}
+			totalSides += sides
+		}
+	}
 
-  for _, row := range verticalSides {
-    for _, sideDirection := range row {
-      slices.SortFunc(sideDirection, func(a Position, b Position) int {
-        if a.x > b.x {
-          return 1
-        } else if a.x < b.x {
-          return -1
-        }
-        return 0
-      })
+	for _, row := range verticalSides {
+		for _, sideDirection := range row {
+			slices.SortFunc(sideDirection, func(a Position, b Position) int {
+				if a.x > b.x {
+					return 1
+				} else if a.x < b.x {
+					return -1
+				}
+				return 0
+			})
 
-      // count the number of continous segments
-      sides := 1
-      for i := 1; i < len(sideDirection); i++ {
-        if sideDirection[i].x > sideDirection[i-1].x + 1 {
-          sides++
-        }
-      }
-      totalSides += sides
-    }
-  }
+			// count the number of continous segments
+			sides := 1
+			for i := 1; i < len(sideDirection); i++ {
+				if sideDirection[i].x > sideDirection[i-1].x+1 {
+					sides++
+				}
+			}
+			totalSides += sides
+		}
+	}
 
-  return totalSides
+	return totalSides
 }
 
 func findAmountOfEdges(garden []Position) int {
@@ -120,39 +120,25 @@ func findAmountOfEdges(garden []Position) int {
 	directions := [][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}
 	edges := 0
 
-  for _, position := range garden {
-    for _, direction := range directions {
-      neighborPos := Position{position.x + direction[0], position.y + direction[1]}
+	for _, position := range garden {
+		for _, direction := range directions {
+			neighborPos := Position{position.x + direction[0], position.y + direction[1]}
 
-      if !slices.Contains(garden, neighborPos) {
-        edges++
-      }
-    }
-  }
+			if !slices.Contains(garden, neighborPos) {
+				edges++
+			}
+		}
+	}
 	return edges
 }
 
+func main() { aoc.Run(solve) }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
-
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-	fileName := flag.Arg(0)
+func solve(file io.Reader, part2 bool) {
 	gridSize := 140
-	isTest := fileName == "test.txt"
-	if isTest {
+	if aoc.Sample() {
 		gridSize = 10
 	}
-
-  file, err := os.Open(fileName)
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
 
 	scanner := bufio.NewScanner(file)
 	grid := make([][]string, gridSize)
@@ -199,7 +185,7 @@ func main() {
 			nextPos := Position{position.x + direction[0], position.y + direction[1]}
 
 			// only if move is valid
-			if (nextPos.x >= 0 && nextPos.x < gridSize && nextPos.y >= 0 && nextPos.y < gridSize) {
+			if nextPos.x >= 0 && nextPos.x < gridSize && nextPos.y >= 0 && nextPos.y < gridSize {
 				getGarden(nextPos, position)
 			}
 
@@ -225,13 +211,13 @@ func main() {
 	}
 
 	result := 0
-  for _, garden := range allGardens {
-    if *part2 {
-      result += findAmountOfSides(garden) * len(garden)
-    } else {
-      result += findAmountOfEdges(garden) * len(garden)
-    }
-  }
+	for _, garden := range allGardens {
+		if part2 {
+			result += findAmountOfSides(garden) * len(garden)
+		} else {
+			result += findAmountOfEdges(garden) * len(garden)
+		}
+	}
 
 	fmt.Println(result)
 }

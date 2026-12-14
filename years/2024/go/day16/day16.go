@@ -3,11 +3,11 @@ package main
 import (
 	"bufio"
 	"container/heap"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type State struct {
@@ -16,7 +16,7 @@ type State struct {
 
 type PriorityQueue []*State
 
-func (pq PriorityQueue) Len() int { return len(pq)}
+func (pq PriorityQueue) Len() int { return len(pq) }
 
 func (pq PriorityQueue) Less(i, j int) bool {
 	return pq[i].cost < pq[j].cost
@@ -44,7 +44,6 @@ var directions = [][2]int{
 	{1, 0},  // south
 	{0, -1}, // west
 }
-
 
 func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) int {
 
@@ -78,7 +77,7 @@ func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) int {
 			// if new position is not wall, get the cost of moving there, then add the position to queue
 			if grid[newX][newY] != "#" {
 				moveCost := 1
-				turnCost := (( newDirection - current.direction + 4) % 4) * 1000
+				turnCost := ((newDirection - current.direction + 4) % 4) * 1000
 				// too lazy to fix this
 				if turnCost == 3000 {
 					turnCost = 1000
@@ -128,12 +127,12 @@ func part2dickstra(grid [][]string, start [2]int, target [2]int) (int, map[[3]in
 
 		for newDirection, move := range directions {
 
-			newX, newY := current.x + move[0], current.y + move[1]
+			newX, newY := current.x+move[0], current.y+move[1]
 
 			// if new position is not wall, get the cost of moving there, then add the position to queue
 			if grid[newX][newY] != "#" {
 				moveCost := 1
-				turnCost := (( newDirection - current.direction + 4) % 4) * 1000
+				turnCost := ((newDirection - current.direction + 4) % 4) * 1000
 				// too lazy to fix this
 				if turnCost == 3000 {
 					turnCost = 1000
@@ -155,7 +154,7 @@ func part2dickstra(grid [][]string, start [2]int, target [2]int) (int, map[[3]in
 func findBestPositions(lowestCost int, target [2]int, visited map[[3]int]int, targetWithDirection [3]int) int {
 	targetX, targetY := target[0], target[1]
 
- 	bestPositions := make(map[[2]int]bool)
+	bestPositions := make(map[[2]int]bool)
 
 	queue := []State{{cost: lowestCost, x: targetX, y: targetY, direction: targetWithDirection[2]}}
 
@@ -168,7 +167,7 @@ func findBestPositions(lowestCost int, target [2]int, visited map[[3]int]int, ta
 
 		// check neighbors going backwards
 		for newDirection, move := range directions {
-			newX, newY := current.x - move[0], current.y - move[1] // g
+			newX, newY := current.x-move[0], current.y-move[1] // g
 
 			key := [3]int{newX, newY, newDirection}
 			cost, ok := visited[key]
@@ -195,20 +194,9 @@ func findBestPositions(lowestCost int, target [2]int, visited map[[3]int]int, ta
 	return len(bestPositions)
 }
 
+func main() { aoc.Run(solve) }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
-
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 
@@ -236,11 +224,9 @@ func main() {
 	}
 
 	result := 0
-	if *part2 {
+	if part2 {
 		lowestCost, visited, finalTarget := part2dickstra(grid, pos, target)
-		fmt.Println(lowestCost)
-		fmt.Println(visited)
-		fmt.Println(finalTarget)
+
 		result = findBestPositions(lowestCost, target, visited, finalTarget)
 	} else {
 		result = dijkstraSchmijkstra(grid, pos, target)

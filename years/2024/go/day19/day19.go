@@ -2,11 +2,11 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 // recursively find the amount of ways a target can be built
@@ -38,19 +38,9 @@ func canBuildTowelPatternCount(availableTowels []string, targetTowel string, alr
 	return waysToBuildTarget
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	towels := []string{}
 	targetTowels := []string{}
@@ -78,7 +68,7 @@ func main() {
 		towel := targetTowels[i]
 		waysToBuildTarget := canBuildTowelPatternCount(towels, towel, map[string]int{})
 
-		if *part2 {
+		if part2 {
 			result += waysToBuildTarget
 		} else {
 			if waysToBuildTarget > 0 {

@@ -3,32 +3,26 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"os"
+	"io"
+	"log"
 	"strconv"
 	"strings"
 )
 
-func main() {
-  file, err := os.Open("input.txt")
-
-  if err != nil {
-    fmt.Println("Error reading file")
-    return
-  }
-
+func solvePart2(file io.Reader) {
 	leftList := []int{}
 	rightMap := map[string]int{}
 
 	scanner := bufio.NewScanner(file)
-  for scanner.Scan() {
+	for scanner.Scan() {
 		split := strings.Fields(scanner.Text())
 		leftAppend, errLeft := strconv.Atoi(split[0])
 		rightAppend, errRight := strconv.Atoi(split[1])
 
-    if errLeft != nil || errRight != nil {
-      fmt.Println("Error converting string to int")
-      return
-    }
+		if errLeft != nil || errRight != nil {
+			log.Fatal("Error converting string to int")
+			return
+		}
 
 		leftList = append(leftList, leftAppend)
 

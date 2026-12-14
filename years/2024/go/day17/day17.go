@@ -2,13 +2,13 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
-	"os"
+	"io"
 	"reflect"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 func getComboOperand(operand int, registers map[string]int64) int64 {
@@ -29,7 +29,7 @@ func getComboOperand(operand int, registers map[string]int64) int64 {
 func runProgram(instructionPointer int, program []int, registers map[string]int64) []string {
 	programOutput := []string{}
 	for instructionPointer < len(program) {
-		opCode, operandLiteral := program[instructionPointer], program[instructionPointer + 1]
+		opCode, operandLiteral := program[instructionPointer], program[instructionPointer+1]
 
 		operandCombo := getComboOperand(operandLiteral, registers)
 
@@ -52,11 +52,11 @@ func runProgram(instructionPointer int, program []int, registers map[string]int6
 		} else if opCode == 4 { // bxc
 			registers["B"] = registers["B"] ^ registers["C"]
 		} else if opCode == 5 { // out
-			programOutput = append(programOutput, strconv.Itoa(int(int64(operandCombo) & 0b111)))
+			programOutput = append(programOutput, strconv.Itoa(int(int64(operandCombo)&0b111)))
 		} else if opCode == 6 { // bdv
-			registers["B"] = registers["A"] / ( 1 << operandCombo)
+			registers["B"] = registers["A"] / (1 << operandCombo)
 		} else if opCode == 7 { // cdv
-			registers["C"] = registers["A"] / ( 1 << operandCombo)
+			registers["C"] = registers["A"] / (1 << operandCombo)
 		}
 
 		instructionPointer += 2
@@ -64,19 +64,9 @@ func runProgram(instructionPointer int, program []int, registers map[string]int6
 	return programOutput
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 	registers := map[string]int64{}
@@ -101,9 +91,9 @@ func main() {
 		} else {
 			instructions := strings.Split(strings.Fields(fullLine)[1], ",")
 
-			for i := 0; i < len(instructions) - 1; i += 2 {
+			for i := 0; i < len(instructions)-1; i += 2 {
 				opcode, _ := strconv.Atoi(instructions[i])
-				instr, _ := strconv.Atoi(instructions[i + 1])
+				instr, _ := strconv.Atoi(instructions[i+1])
 
 				program = append(program, opcode)
 				program = append(program, instr)
@@ -112,7 +102,7 @@ func main() {
 	}
 
 	var result []string
-	if !*part2 {
+	if !part2 {
 		result = runProgram(0, program, registers)
 		fmt.Println(strings.Join(result, ","))
 	} else {
@@ -144,17 +134,17 @@ func solvePart2(program []int) int64 {
 
 		for _, possible := range possibles {
 			for j := int64(0); j < 8; j++ {
-				next := int64(possible * 8 + j)
+				next := int64(possible*8 + j)
 				result := runProgram(0, program, map[string]int64{"A": next, "B": 0, "C": 0})
 
-        // FIXME: Ass.
-        lastN := len(programStr) - 2*i - 1
-				fmt.Println(programStr, len(programStr), i, lastN, programStr[lastN:], result)
+				// FIXME: Ass.
+				lastN := len(programStr) - 2*i - 1
+
 				if reflect.DeepEqual(result, programStr[lastN:]) {
-					fmt.Println("reached with", i, next)
+
 					nextPossibles = append(nextPossibles, next)
 
-					if i == len(program) - 1 {
+					if i == len(program)-1 {
 						return next
 					}
 				}

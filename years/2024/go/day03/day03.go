@@ -1,32 +1,26 @@
 package main
 
 import (
-	"flag"
 	"fmt"
+	"io"
 	"log"
-	"os"
 	"regexp"
 	"strconv"
+
+	"aoc2024/internal/aoc"
 )
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-		os.Exit(1)
-	}
+func main() { aoc.Run(solve) }
 
-	content, err := os.ReadFile(flag.Arg(0))
+func solve(file io.Reader, part2 bool) {
+	content, err := io.ReadAll(file)
 	if err != nil {
 		log.Fatal(err)
-		os.Exit(1)
 	}
-
 	result := 0
 	fileContent := string(content)
 
-	if (*part2) {
+	if part2 {
 		// Clean up this mess
 		fileContent := "do()" + fileContent
 		mulMatchIndeces := regexp.MustCompile(`mul\(\d*,\d*\)`).FindAllStringIndex(fileContent, -1)

@@ -2,13 +2,13 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
+	"io"
 	"math"
-	"os"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 type StepInfo struct {
@@ -19,19 +19,9 @@ func canBeCastToIntWithoutDecimals(f float64) bool {
 	return f == float64(math.Floor(float64(f)))
 }
 
-func main() {
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-	flag.Parse()
+func main() { aoc.Run(solve) }
 
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-	}
-
-  file, err := os.Open(flag.Arg(0))
-  if err != nil {
-    log.Fatal("Error reading file")
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 	rowCount := 1
@@ -88,22 +78,22 @@ func main() {
 		aX, aY := prizeInfo.A[0], prizeInfo.A[1]
 		bX, bY := prizeInfo.B[0], prizeInfo.B[1]
 		prizeX, prizeY := prizeInfo.Prize[0], prizeInfo.Prize[1]
-		if *part2 {
-			prizeX, prizeY = prizeInfo.Prize[0] + 10000000000000, prizeInfo.Prize[1] + 10000000000000
+		if part2 {
+			prizeX, prizeY = prizeInfo.Prize[0]+10000000000000, prizeInfo.Prize[1]+10000000000000
 		}
 
 		// funny "simplyfying" - why did i never pay attention in math class?
-		nPressesB := float64(prizeY * aX - prizeX * aY) / float64(bY * aX - bX * aY)
-		nPressesA := float64(float64(prizeX) - float64(bX) * nPressesB) / float64(aX)
+		nPressesB := float64(prizeY*aX-prizeX*aY) / float64(bY*aX-bX*aY)
+		nPressesA := float64(float64(prizeX)-float64(bX)*nPressesB) / float64(aX)
 
-		if !*part2 {
+		if !part2 {
 			if nPressesA >= 100 || nPressesB >= 100 {
 				continue
 			}
 		}
 
 		if nPressesA >= 0 && nPressesB >= 0 && canBeCastToIntWithoutDecimals(nPressesA) && canBeCastToIntWithoutDecimals(nPressesB) {
-			result += int64(nPressesA) * 3 + int64(nPressesB)
+			result += int64(nPressesA)*3 + int64(nPressesB)
 		}
 	}
 

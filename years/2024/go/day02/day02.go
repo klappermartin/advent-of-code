@@ -2,15 +2,15 @@ package main
 
 import (
 	"bufio"
-	"flag"
 	"fmt"
-	"log"
+	"io"
 	"math"
-	"os"
 	"reflect"
 	"sort"
 	"strconv"
 	"strings"
+
+	"aoc2024/internal/aoc"
 )
 
 // asc = true, desc = false
@@ -38,12 +38,12 @@ func isReportSafePart1(levels []int) bool {
 		return false
 	}
 
-	for i := 0; i < len(levels) - 1; i++ {
+	for i := 0; i < len(levels)-1; i++ {
 		current := levels[i]
 		next := levels[i+1]
-			if !isLevelValidPart1(current, next, order) {
-				return false
-			}
+		if !isLevelValidPart1(current, next, order) {
+			return false
+		}
 
 	}
 	return true
@@ -65,33 +65,19 @@ func isReportSafePart2(levels []int) bool {
 		return false
 	}
 
-	for i := 0; i < len(levels) - 1; i++ {
+	for i := 0; i < len(levels)-1; i++ {
 		current := levels[i]
 		next := levels[i+1]
-		if math.Abs(float64(current - next)) < 1 || math.Abs(float64(current - next)) > 3 {
+		if math.Abs(float64(current-next)) < 1 || math.Abs(float64(current-next)) > 3 {
 			return false
 		}
 	}
 	return true
 }
 
+func main() { aoc.Run(solve) }
 
-func main() {
-
-	part2 := flag.Bool("part2", false, "Part 1 or 2")
-
-	flag.Parse()
-
-	if len(flag.Args()) < 1 {
-		log.Fatal("Please provide a file path")
-		os.Exit(1)
-	}
-
-	file, err := os.Open(flag.Arg(0))
-	if err != nil {
-		log.Fatal(err)
-	}
-	defer file.Close()
+func solve(file io.Reader, part2 bool) {
 
 	scanner := bufio.NewScanner(file)
 
@@ -106,13 +92,13 @@ func main() {
 			intArray[i], _ = strconv.Atoi(v)
 		}
 
-		if (*part2) {
+		if part2 {
 			isLineSafe := isReportSafePart2(intArray)
-			if (isLineSafe) {
+			if isLineSafe {
 				count++
 				continue
 			}
-			fmt.Println(intArray)
+
 			for i := 0; i < len(intArray); i++ {
 				subArray := make([]int, len(intArray)-1)
 
@@ -120,7 +106,7 @@ func main() {
 				copy(subArray[i:], intArray[i+1:])
 
 				isLineSafe := isReportSafePart2(subArray)
-				fmt.Println(subArray, isLineSafe)
+
 				if isLineSafe {
 					count++
 					break
