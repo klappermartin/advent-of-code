@@ -6,7 +6,10 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
-public class Day14Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
 
   public static HashMap<List<String>, Long> SEENGRIDS = new HashMap<>();

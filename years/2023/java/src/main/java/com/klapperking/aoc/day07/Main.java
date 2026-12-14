@@ -3,7 +3,10 @@ package com.klapperking.aoc.day07;
 import java.util.*;
 import java.io.*;
 
-public class Day07Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   public static void solve(InputStream inputStream, boolean part1) {
     Day07Parser fileParser = new Day07Parser(inputStream, part1);

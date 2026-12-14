@@ -3,7 +3,10 @@ package com.klapperking.aoc.day13;
 import java.io.InputStream;
 import java.util.*;
 
-public class Day13Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   static int SMUDGES = 0;
 

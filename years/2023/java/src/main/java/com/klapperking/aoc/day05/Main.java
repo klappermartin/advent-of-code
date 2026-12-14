@@ -3,7 +3,11 @@ package com.klapperking.aoc.day05;
 import java.util.*;
 import java.io.*;
 
-public class Day05Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
+
   public static void solve(InputStream inputStream, boolean part1) {
     if (part1) throw new UnsupportedOperationException("Day 05 part 1 is not implemented");
 

@@ -12,7 +12,7 @@ and Python. Each implementation lives in `years/<year>/<language>/`.
 | 2026 | [01–12](years/2026/rust) | — | — | — |
 
 Ranges show days with source code, including unfinished attempts. Some days
-have only one part; request it explicitly, e.g. `just run 2025 10 test 1 python`.
+have only one part; request it explicitly, e.g. `just python 2025 10 test 1`.
 
 ## Start a Rust puzzle
 
@@ -46,15 +46,26 @@ devenv --profile java --profile go --profile python shell
 ```
 
 ```sh
-just run 2023 01 test both java
-just run 2024 01 input 2 go
-just run 2025 01 test 1 python
+just java 2023 01 test
+just go 2024 01 input 2
+just python 2025 01 test 1
+just rust 2026 01 test
 ```
 
-`just run YEAR DAY FILE [PART] [LANGUAGE]` defaults to `both` and `rust`.
+Use `just LANGUAGE YEAR DAY FILE [PART]` for any language. Omit the part
+to run both. `just run YEAR DAY FILE [PART] [LANGUAGE]` still defaults to
+`both` and `rust`.
+
+The root [justfile](justfile) handles validation and input selection.
+Each language's [recipe file](just/) defines how to launch a day.
 The runner passes the input on stdin and an optional `1` or `2` argument.
 Print one answer per line to stdout and diagnostics to stderr. `just submit`
 also accepts a language after the part.
+
+For Java, add `dayDD/Main.java` in the year's `com.klapperking.aoc` package.
+Follow [day 01](years/2023/java/src/main/java/com/klapperking/aoc/day01/Main.java):
+`main` calls `Runner.run(args, Main::solve)`. Only the requested day and its
+dependencies are compiled. There's no day registry to update.
 
 ## Shared inputs
 

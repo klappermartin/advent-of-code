@@ -7,7 +7,10 @@ import java.util.List;
 import java.util.HashMap;
 
 
-public class Day16Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   public static void solve(InputStream inputStream, boolean part1) {
     Day16Parser parser = new Day16Parser(inputStream);

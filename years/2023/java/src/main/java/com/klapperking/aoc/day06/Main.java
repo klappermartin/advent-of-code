@@ -3,7 +3,10 @@ package com.klapperking.aoc.day06;
 import java.util.*;
 import java.io.*;
 
-public class Day06Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
   public static void solve(InputStream inputStream, boolean part1) {
     Day06Parser fileParser = new Day06Parser(inputStream, part1);
     Map<String, Long[]> raceInfo = fileParser.getRaceInfo();

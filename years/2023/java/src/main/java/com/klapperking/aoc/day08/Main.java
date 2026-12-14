@@ -3,7 +3,10 @@ package com.klapperking.aoc.day08;
 import java.io.*;
 import java.math.BigInteger;
 
-public class Day08Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   public static void solve(InputStream inputStream, boolean part1) {
     Day08Parser parser = new Day08Parser(inputStream);

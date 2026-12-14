@@ -6,7 +6,11 @@ import java.util.LinkedList;
 import java.util.Set;
 import java.util.Map;
 
-public class Day17Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
+
   public static void solve(InputStream inputStream, boolean part1) {
     if (!part1) throw new UnsupportedOperationException("Day 17 part 2 is not implemented");
     Day17Parser parser = new Day17Parser(inputStream);

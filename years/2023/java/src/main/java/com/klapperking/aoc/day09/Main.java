@@ -5,7 +5,10 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
 
-public class Day09Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   public static void solve(InputStream inputStream, boolean part1) {
     Day09Parser parser = new Day09Parser(inputStream);

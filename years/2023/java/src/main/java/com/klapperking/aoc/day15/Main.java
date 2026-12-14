@@ -4,7 +4,10 @@ import java.io.InputStream;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
-public class Day15Solution {
+public class Main {
+  public static void main(String[] args) throws java.io.IOException {
+    com.klapperking.aoc.Runner.run(args, Main::solve);
+  }
 
   public static void solve(InputStream inputStream, boolean part1) {
     Day15Parser parser = new Day15Parser(inputStream);
