@@ -74,10 +74,12 @@ Each day is run and checked separately so helper names can be reused.
 For Python, add `python/dayDD.py` with `part1` and `part2` functions.
 The [runner](years/2025/python/run.py) passes each the full input string.
 
-For Java, add `dayDD/Main.java` in the year's `com.klapperking.aoc` package.
-Follow [day 01](years/2023/java/src/main/java/com/klapperking/aoc/day01/Main.java):
-`main` calls `Runner.run(args, Main::solve)`. Only the requested day and its
-dependencies are compiled. There's no day registry to update.
+For Java, add `java/src/main/java/DayDD.java` with no package declaration.
+Follow [day 01](years/2023/java/src/main/java/Day01.java): `main` calls
+`Runner.run(args, DayDD::part1, DayDD::part2)`. Each part takes the input
+as a string and returns an answer for the [runner](years/2023/java/src/main/java/Runner.java)
+to print. Keep day-specific types inside the day's class. Only the requested
+day and its dependencies are compiled.
 
 ## Shared inputs
 
