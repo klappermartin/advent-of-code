@@ -2,7 +2,7 @@ default:
     @just --list
 
 _validate $year $day:
-    @echo "$year/$day" | grep -Exq '20[0-9]{2}/(0[1-9]|1[0-9]|2[0-5])' || { echo 'Expected YYYY DD (01–25)' >&2; exit 1; }
+    @case "$year/$day" in 20[0-9][0-9]/0[1-9]|20[0-9][0-9]/1[0-9]|20[0-9][0-9]/2[0-5]) ;; *) echo 'Expected YYYY DD (01–25)' >&2; exit 1 ;; esac
 
 # Create a Rust day offline, including its workspace package if needed.
 new $year $day: (_validate year day)
@@ -36,7 +36,7 @@ run $year $day $file $part="both" $language="rust": (_validate year day)
     esac
     export AOC_SAMPLE=0
     case "$file" in
-        test*) export AOC_SAMPLE=1 ;;
+        test|test[0-9]) export AOC_SAMPLE=1 ;;
         input) ;;
         *) echo "Expected input or test" >&2; exit 1 ;;
     esac
@@ -47,7 +47,7 @@ run $year $day $file $part="both" $language="rust": (_validate year day)
         python) python3 "years/$year/python/run.py" "$day" "$@" ;;
         java)
             cd "years/$year/java"
-            javac -d target/classes $(find src/main/java -name '*.java') </dev/null
+            javac -d target/classes -sourcepath src/main/java src/main/java/com/klapperking/aoc/Runner.java </dev/null
             java -cp target/classes com.klapperking.aoc.Runner "$day" "$@"
             ;;
         *) echo "Unknown language: $language" >&2; exit 1 ;;
