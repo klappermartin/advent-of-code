@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"log"
 	"strconv"
@@ -19,7 +18,7 @@ type KnownLength struct {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewReader(file)
 
 	input, err := scanner.ReadString('\n')
@@ -87,5 +86,5 @@ func solve(file io.Reader, part2 bool) {
 		totalLengthAfterSteps += findLengthAfterNBlinks(rock, maxBlinks)
 	}
 
-	fmt.Println(totalLengthAfterSteps)
+	return totalLengthAfterSteps
 }

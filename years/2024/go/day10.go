@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"sort"
 	"strconv"
@@ -96,7 +95,7 @@ func findReachableNinesWithPaths(start Position, grid [][]int) int {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewScanner(file)
 	grid := [][]int{}
 	zeros := [][]int{}
@@ -129,5 +128,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }

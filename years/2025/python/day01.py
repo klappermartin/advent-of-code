@@ -1,4 +1,4 @@
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     solution = 0
     counter = 50
     for line in input_data.splitlines():
@@ -12,10 +12,10 @@ def part1(input_data: str) -> None:
         if counter == 0:
             solution += 1
 
-    print(solution)
+    return solution
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     total_zeros = 0
     dial_position = 50
     for line in input_data.splitlines():
@@ -26,4 +26,4 @@ def part2(input_data: str) -> None:
         total_zeros += (offset + distance) // 100
         dial_position = (dial_position + direction * distance) % 100
 
-    print(total_zeros)
+    return total_zeros

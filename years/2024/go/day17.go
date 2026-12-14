@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"reflect"
 	"strconv"
@@ -67,7 +66,7 @@ func runProgram(instructionPointer int, program []int, registers map[string]int6
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) string {
 	scanner := bufio.NewScanner(file)
 	registers := map[string]int64{}
 	program := []int{}
@@ -104,7 +103,7 @@ func solve(file io.Reader, part2 bool) {
 	var result []string
 	if !part2 {
 		result = runProgram(0, program, registers)
-		fmt.Println(strings.Join(result, ","))
+		return strings.Join(result, ",")
 	} else {
 		// register A is only ever re-assigned with a right-shift of 3
 		// the program only exits on jnz instruction, only if A is 0
@@ -116,7 +115,7 @@ func solve(file io.Reader, part2 bool) {
 		// so we can try those too and move backwards int the program output
 		// for all possible values of A from the previous iteration that the next iteration works
 		// only keep the smallest one and discard the rest
-		fmt.Println(solvePart2(program))
+		return strconv.FormatInt(solvePart2(program), 10)
 	}
 }
 

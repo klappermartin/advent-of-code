@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -19,7 +18,7 @@ func validDirection(i, j, nRows, nCols int) bool {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewScanner(file)
 	grid := make([][]string, 0)
 	for scanner.Scan() {
@@ -90,5 +89,5 @@ func solve(file io.Reader, part2 bool) {
 			}
 		}
 	}
-	fmt.Println(count)
+	return count
 }

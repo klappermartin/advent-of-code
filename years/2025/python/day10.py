@@ -68,7 +68,7 @@ def find_minimum_presses_to_reach_target(target: int, buttons: list[int]) -> int
     return 0
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     parsed = parse_input(input_data)
     transformed = transform_input_to_bin(parsed)
 
@@ -77,4 +77,4 @@ def part1(input_data: str) -> None:
         presses = find_minimum_presses_to_reach_target(target, buttons)
         total_presses += presses
 
-    print(total_presses)
+    return total_presses

@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"math"
 	"reflect"
@@ -77,7 +76,7 @@ func isReportSafePart2(levels []int) bool {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewScanner(file)
 
 	count := 0
@@ -120,5 +119,5 @@ func solve(file io.Reader, part2 bool) {
 
 	}
 
-	fmt.Println(count)
+	return count
 }

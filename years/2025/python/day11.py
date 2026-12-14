@@ -46,15 +46,13 @@ def count_paths_from_start_to_target(
     return count_from_start_to_target(start, frozenset[str]())
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     graph = parse_input(input_data)
-    n_paths_to_target = count_paths_from_start_to_target(graph, "you", "out")
-    print(n_paths_to_target)
+    return count_paths_from_start_to_target(graph, "you", "out")
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     graph = parse_input(input_data)
-    n_paths_to_target = count_paths_from_start_to_target(
+    return count_paths_from_start_to_target(
         graph, start="svr", target="out", required={"dac", "fft"}
     )
-    print(n_paths_to_target)

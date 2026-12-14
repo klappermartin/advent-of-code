@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"slices"
 	"strings"
@@ -133,7 +132,7 @@ func findAmountOfEdges(garden []Position) int {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	gridSize := 140
 	if aoc.Sample() {
 		gridSize = 10
@@ -217,5 +216,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }

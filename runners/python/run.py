@@ -14,7 +14,7 @@ def main() -> None:
         solve = getattr(solution, f"part{part}", None)
         if solve is None:
             parser.error(f"day {args.day} part {part} is not implemented")
-        solve(data)
+        print(solve(data))
 
 
 if __name__ == "__main__":

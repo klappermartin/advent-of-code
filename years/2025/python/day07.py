@@ -67,13 +67,11 @@ def count_paths_from_position(rows: list[list[str]]) -> int:
     return count_from(start[0], start[1])
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     grid = parse_input(input_data)
-    result = get_n_splits(grid)
-    print(result)
+    return get_n_splits(grid)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     grid = parse_input(input_data)
-    result = count_paths_from_position(grid)
-    print(result)
+    return count_paths_from_position(grid)

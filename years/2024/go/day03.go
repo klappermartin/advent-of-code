@@ -3,8 +3,7 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
-	"fmt"
+	"aoc/runners/go/aoc"
 	"io"
 	"log"
 	"regexp"
@@ -13,7 +12,7 @@ import (
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	content, err := io.ReadAll(file)
 	if err != nil {
 		log.Fatal(err)
@@ -62,5 +61,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }

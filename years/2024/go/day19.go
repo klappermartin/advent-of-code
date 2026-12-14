@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -40,7 +39,7 @@ func canBuildTowelPatternCount(availableTowels []string, targetTowel string, alr
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	towels := []string{}
 	targetTowels := []string{}
 
@@ -76,5 +75,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }

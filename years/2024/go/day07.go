@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"strconv"
 	"strings"
@@ -36,7 +35,7 @@ func canBuildTarget(target int64, numbers []int64, current int64, i int, part2 b
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int64 {
 	scanner := bufio.NewScanner(file)
 	var result int64 = 0
 	for scanner.Scan() {
@@ -54,5 +53,5 @@ func solve(file io.Reader, part2 bool) {
 			result += target
 		}
 	}
-	fmt.Println(result)
+	return result
 }

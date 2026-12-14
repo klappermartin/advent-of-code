@@ -64,20 +64,24 @@ to run both. `just run YEAR DAY FILE [PART] [LANGUAGE]` still defaults to
 
 The root [justfile](justfile) handles validation and input selection.
 Each language's [recipe file](just/) defines how to launch a day.
-The runner passes the input on stdin and an optional `1` or `2` argument.
-Print one answer per line to stdout and diagnostics to stderr. `just submit`
+Each language has one runner shared by all years. It reads stdin, handles
+the optional `1` or `2` argument and prints one returned answer per line.
+Send diagnostics to stderr. `just submit`
 also accepts a language after the part.
 
 For Go, follow [day 01](years/2024/go/day01.go): start `go/dayDD.go` with
 `//go:build ignore` and give it its own `main` calling `aoc.Run(solve)`.
-Each day is run and checked separately so helper names can be reused.
+Import the [runner](runners/go/aoc/run.go) as `"aoc/runners/go/aoc"` from
+the root Go module. `solve` takes an `io.Reader` and a `part2` flag and
+returns the answer. Each day is run and checked separately.
+
 For Python, add `python/dayDD.py` with `part1` and `part2` functions.
-The [runner](years/2025/python/run.py) passes each the full input string.
+The [runner](runners/python/run.py) passes each the full input string.
 
 For Java, add `java/src/main/java/DayDD.java` with no package declaration.
 Follow [day 01](years/2023/java/src/main/java/Day01.java): `main` calls
 `Runner.run(args, DayDD::part1, DayDD::part2)`. Each part takes the input
-as a string and returns an answer for the [runner](years/2023/java/src/main/java/Runner.java)
+as a string and returns an answer for the [runner](runners/java/Runner.java)
 to print. Keep day-specific types inside the day's class. Only the requested
 day and its dependencies are compiled.
 

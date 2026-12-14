@@ -40,13 +40,11 @@ def calculate_solution(ranges: list[tuple[int, int]], check_valid_id: Callable[[
     return solution
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     ranges = parse_input(input_data)
-    result = calculate_solution(ranges, is_invalid_id)
-    print(result)
+    return calculate_solution(ranges, is_invalid_id)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     ranges = parse_input(input_data)
-    result = calculate_solution(ranges, is_invalid_id_p2)
-    print(result)
+    return calculate_solution(ranges, is_invalid_id_p2)

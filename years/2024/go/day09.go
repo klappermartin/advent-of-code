@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"log"
 	"strconv"
@@ -14,7 +13,7 @@ import (
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewReader(file)
 
 	input, err := scanner.ReadString('\n')
@@ -145,7 +144,7 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }
 
 // TODO: Implement Part 2 here.

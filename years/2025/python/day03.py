@@ -18,13 +18,11 @@ def calculate_solution(banks: list[list[int]], battery_sequence_size: int = 2) -
     return joltage
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     battery_banks = parse_input(input_data)
-    result = calculate_solution(battery_banks)
-    print(result)
+    return calculate_solution(battery_banks)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     battery_banks = parse_input(input_data)
-    result = calculate_solution(battery_banks, 12)
-    print(result)
+    return calculate_solution(battery_banks, 12)

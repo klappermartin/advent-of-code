@@ -3,7 +3,8 @@ _run-go $year $day $part="":
     @go -C "years/$year/go" run "day$day.go" {{part}}
 
 fmt-go:
-    bash scripts/for-years.sh go bash -c 'golangci-lint fmt day??.go ./internal/...'
+    golangci-lint fmt ./runners/go/...
+    bash scripts/for-years.sh go bash -c 'golangci-lint fmt day??.go'
 
 check-go:
-    bash scripts/for-years.sh go bash -ec 'for target in ./internal/... day??.go; do golangci-lint run "$target"; go test -vet=all "$target"; done'
+    for target in ./runners/go/... years/*/go/day??.go; do golangci-lint run "$target"; go test -vet=all "$target"; done

@@ -3,6 +3,7 @@ package aoc
 
 import (
 	"bytes"
+	"fmt"
 	"io"
 	"log"
 	"os"
@@ -18,7 +19,7 @@ func Must[T any](value T, err error) T {
 
 func Sample() bool { return os.Getenv("AOC_SAMPLE") == "1" }
 
-func Run(solve func(io.Reader, bool)) {
+func Run[T any](solve func(io.Reader, bool) T) {
 	part := ""
 	if len(os.Args) > 1 {
 		part = os.Args[1]
@@ -31,9 +32,9 @@ func Run(solve func(io.Reader, bool)) {
 		log.Fatal(err)
 	}
 	if part != "2" {
-		solve(bytes.NewReader(input), false)
+		fmt.Println(solve(bytes.NewReader(input), false))
 	}
 	if part != "1" {
-		solve(bytes.NewReader(input), true)
+		fmt.Println(solve(bytes.NewReader(input), true))
 	}
 }

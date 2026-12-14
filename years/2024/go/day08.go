@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -22,7 +21,7 @@ func isInBounds(newPosX, newPosY, rowSize, colSize int) bool {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewScanner(file)
 
 	locations := make(map[string][][2]int)
@@ -88,5 +87,5 @@ func solve(file io.Reader, part2 bool) {
 			}
 		}
 	}
-	fmt.Println(len(antinodes))
+	return len(antinodes)
 }

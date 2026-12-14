@@ -50,13 +50,11 @@ def solve_part2(ranges: list[tuple[int, int]]) -> int:
     return result + prev_high - prev_low + 1
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     ranges, ids = parse_input(input_data)
-    result = find_fresh_ingredients_in_ranges(ranges, ids)
-    print(result)
+    return find_fresh_ingredients_in_ranges(ranges, ids)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     ranges, _ = parse_input(input_data)
-    result = solve_part2(ranges)
-    print(result)
+    return solve_part2(ranges)

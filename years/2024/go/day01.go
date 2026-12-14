@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"sort"
 	"strconv"
@@ -14,7 +13,7 @@ import (
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	leftList := []int{}
 	rightList := []int{}
 
@@ -34,8 +33,7 @@ func solve(file io.Reader, part2 bool) {
 		for _, left := range leftList {
 			sum += left * counts[left]
 		}
-		fmt.Println(sum)
-		return
+		return sum
 	}
 
 	// sort both lists in ascending order
@@ -54,5 +52,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(sum)
+	return sum
 }

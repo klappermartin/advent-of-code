@@ -69,13 +69,11 @@ def prepare_p2(nums: list[tuple[int, ...]]) -> list[tuple[int, ...]]:
     return combinations
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     nums, operations = parse_input(input_data)
-    result = get_results(nums, operations)
-    print(result)
+    return get_results(nums, operations)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     nums, operations = parse_input_p2(input_data)
-    result = get_results(nums, operations)
-    print(result)
+    return get_results(nums, operations)

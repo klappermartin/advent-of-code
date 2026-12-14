@@ -3,9 +3,8 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
-	"fmt"
 	"io"
 	"math"
 	"strconv"
@@ -22,7 +21,7 @@ func canBeCastToIntWithoutDecimals(f float64) bool {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int64 {
 	scanner := bufio.NewScanner(file)
 	rowCount := 1
 	parsedBlocks := 0
@@ -96,5 +95,5 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	fmt.Println(result)
+	return result
 }

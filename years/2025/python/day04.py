@@ -75,13 +75,11 @@ def remove_papers(
     return total_removed
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     rows = parse_input(input_data)
-    result = calculate_solution(rows, single_pass=True)
-    print(result)
+    return calculate_solution(rows, single_pass=True)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     rows = parse_input(input_data)
-    result = calculate_solution(rows, single_pass=False)
-    print(result)
+    return calculate_solution(rows, single_pass=False)

@@ -85,7 +85,7 @@ def calculate_result(circuit_sizes: list[int]) -> int:
     return circuit_sizes[0] * circuit_sizes[1] * circuit_sizes[2]
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     positions, edges = prepare_sorted_edges(input_data)
 
     length = len(positions)
@@ -96,12 +96,10 @@ def part1(input_data: str) -> None:
         connect_circuits(parent, size, node1, node2)
 
     circuit_sizes = get_circuit_sizes(parent, size)
-    result = calculate_result(circuit_sizes)
-
-    print(result)
+    return calculate_result(circuit_sizes)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     positions, edges = prepare_sorted_edges(input_data)
 
     length = len(positions)
@@ -123,6 +121,4 @@ def part2(input_data: str) -> None:
     if last_connected_pair is None:
         raise ValueError("Could not connect all nodes into one circuit")
 
-    result = positions[last_connected_pair[0]][0] * positions[last_connected_pair[1]][0]
-
-    print(result)
+    return positions[last_connected_pair[0]][0] * positions[last_connected_pair[1]][0]

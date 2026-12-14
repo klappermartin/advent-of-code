@@ -3,10 +3,9 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
 	"container/heap"
-	"fmt"
 	"io"
 	"strings"
 )
@@ -204,7 +203,7 @@ func findBestPositions(lowestCost int, target [2]int, visited map[[3]int]int, ta
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	scanner := bufio.NewScanner(file)
 
 	grid := [][]string{}
@@ -238,7 +237,7 @@ func solve(file io.Reader, part2 bool) {
 	} else {
 		result = dijkstraSchmijkstra(grid, pos, target)
 	}
-	fmt.Println(result)
+	return result
 }
 
 // TODO: Implement Part2 here!

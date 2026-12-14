@@ -125,13 +125,11 @@ def find_largest_area_rectangle_with_green_tiles(
     return 0
 
 
-def part1(input_data: str) -> None:
+def part1(input_data: str) -> int:
     red_tiles = parse_input(input_data)
-    result = find_largest_area_rectangle(red_tiles)
-    print(result)
+    return find_largest_area_rectangle(red_tiles)
 
 
-def part2(input_data: str) -> None:
+def part2(input_data: str) -> int:
     red_tiles = parse_input(input_data)
-    result = find_largest_area_rectangle_with_green_tiles(red_tiles)
-    print(result)
+    return find_largest_area_rectangle_with_green_tiles(red_tiles)

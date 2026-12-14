@@ -3,7 +3,7 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
 	"container/heap"
 	"fmt"
@@ -155,7 +155,7 @@ func allSingularWalls(grid [][]string) [][2]int {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) int {
 	if part2 {
 		log.Fatal("part 2 is not implemented")
 	}
@@ -193,43 +193,40 @@ func solve(file io.Reader, part2 bool) {
 		rowCount++
 	}
 
-	if !part2 {
-		gridCopy := make([][]string, gridSize)
-		for i := range grid {
-			gridCopy[i] = append([]string(nil), grid[i]...)
-		}
-
-		result := 0
-		original := dijkstraSchmijkstra(grid, start, target)
-		singleWalls, doubleWalls := allSingularWalls(grid), doubleWalls(grid)
-
-		for _, single := range singleWalls {
-			grid[single[0]][single[1]] = "."
-			newPathLength := dijkstraSchmijkstra(grid, start, target)
-			if newPathLength < original {
-				result += 1
-			}
-
-			for i := range gridCopy {
-				grid[i] = append([]string(nil), gridCopy[i]...)
-			}
-		}
-
-		for _, double := range doubleWalls {
-			grid[double[0][0]][double[0][1]] = "."
-			grid[double[1][0]][double[1][1]] = "."
-
-			newPathLength := dijkstraSchmijkstra(grid, start, target)
-			if newPathLength < original {
-				result += 1
-			}
-
-			for i := range gridCopy {
-				grid[i] = append([]string(nil), gridCopy[i]...)
-			}
-		}
-
-		fmt.Println(result)
-
+	gridCopy := make([][]string, gridSize)
+	for i := range grid {
+		gridCopy[i] = append([]string(nil), grid[i]...)
 	}
+
+	result := 0
+	original := dijkstraSchmijkstra(grid, start, target)
+	singleWalls, doubleWalls := allSingularWalls(grid), doubleWalls(grid)
+
+	for _, single := range singleWalls {
+		grid[single[0]][single[1]] = "."
+		newPathLength := dijkstraSchmijkstra(grid, start, target)
+		if newPathLength < original {
+			result += 1
+		}
+
+		for i := range gridCopy {
+			grid[i] = append([]string(nil), gridCopy[i]...)
+		}
+	}
+
+	for _, double := range doubleWalls {
+		grid[double[0][0]][double[0][1]] = "."
+		grid[double[1][0]][double[1][1]] = "."
+
+		newPathLength := dijkstraSchmijkstra(grid, start, target)
+		if newPathLength < original {
+			result += 1
+		}
+
+		for i := range gridCopy {
+			grid[i] = append([]string(nil), gridCopy[i]...)
+		}
+	}
+
+	return result
 }

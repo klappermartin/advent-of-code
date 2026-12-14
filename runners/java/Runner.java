@@ -1,6 +1,7 @@
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
+/** Reads stdin once and prints the requested puzzle answers. */
 final class Runner {
   @FunctionalInterface
   interface Solver {

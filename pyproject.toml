@@ -1,5 +1,5 @@
 [tool.basedpyright]
-include = ["years/*/python/**/*.py"]
+include = ["runners/python", "years/*/python/**/*.py"]
 pythonVersion = "3.13"
 typeCheckingMode = "strict"
 

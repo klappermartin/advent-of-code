@@ -3,7 +3,7 @@
 package main
 
 import (
-	"aoc2024/internal/aoc"
+	"aoc/runners/go/aoc"
 	"bufio"
 	"container/heap"
 	"fmt"
@@ -100,7 +100,7 @@ func dijkstraSchmijkstra(grid [][]string, start, target [2]int) int {
 
 func main() { aoc.Run(solve) }
 
-func solve(file io.Reader, part2 bool) {
+func solve(file io.Reader, part2 bool) string {
 	rowCountMax := 1024
 	gridSize := 71
 	if aoc.Sample() {
@@ -140,8 +140,7 @@ func solve(file io.Reader, part2 bool) {
 			result := dijkstraSchmijkstra(grid, [2]int{0, 0}, [2]int{gridSize - 1, gridSize - 1})
 
 			if result == 0 {
-				fmt.Printf("%d,%d\n", y, x)
-				return
+				return fmt.Sprintf("%d,%d", y, x)
 			}
 		}
 
@@ -149,5 +148,5 @@ func solve(file io.Reader, part2 bool) {
 	}
 
 	result := dijkstraSchmijkstra(grid, [2]int{0, 0}, [2]int{gridSize - 1, gridSize - 1})
-	fmt.Println(result)
+	return strconv.Itoa(result)
 }
