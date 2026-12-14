@@ -3,7 +3,7 @@
 Working through 2015–2026 in Rust, alongside earlier solutions in Java, Go
 and Python. Each implementation lives in `years/<year>/<language>/`.
 
-See [verified progress by year, day, part and language](docs/progress.md).
+See [progress by year, day and language](docs/progress.md).
 
 Some days have only one part; request it explicitly, e.g. `just python 2025 10 test 1`.
 
