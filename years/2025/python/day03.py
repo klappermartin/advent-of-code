@@ -6,35 +6,14 @@ def calculate_solution(banks: list[list[int]], battery_sequence_size: int = 2) -
     joltage = 0
 
     for bank in banks:
-        joltage_components: list[int] = []
-        remaining = battery_sequence_size
-
-        check_num = 9
-        check_offset = 0
-
-        while remaining >= 1:
-            found_idx = (
-                bank[check_offset:].index(check_num) if check_num in bank[check_offset:] else -1
-            )
-
-            # if not found, go to next number
-            if found_idx == -1:
-                check_num -= 1
-                continue
-
-            # if found but not enough remaining space, check next number
-            if len(bank[check_offset:]) - found_idx < remaining:
-                check_num -= 1
-                continue
-
-            # if enough space, change offest and continue
-            joltage_components.append(check_num)
-
-            check_offset += found_idx + 1
-            check_num = 9
-            remaining -= 1
-
-        joltage += int("".join([str(x) for x in joltage_components]))
+        value = 0
+        start = 0
+        for remaining in range(battery_sequence_size, 0, -1):
+            # Pick the earliest maximum that leaves room for the remaining digits.
+            digit = max(bank[start : len(bank) - remaining + 1])
+            start = bank.index(digit, start) + 1
+            value = value * 10 + digit
+        joltage += value
 
     return joltage
 

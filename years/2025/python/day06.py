@@ -5,8 +5,8 @@ def parse_input(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
     lines = input_data.splitlines()
 
     num_lines = lines[:-1]
-    nums = [[int(x.strip()) for x in line.split(" ") if x] for line in num_lines]
-    operations = [x.strip() for x in lines[-1].split(" ") if x]
+    nums = [[int(x) for x in line.split()] for line in num_lines]
+    operations = lines[-1].split()
 
     numbers: list[tuple[int, ...]] = list(zip(*nums, strict=True))
 
@@ -15,48 +15,22 @@ def parse_input(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
 
 def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
     lines = input_data.splitlines()
-    operations = [x.strip() for x in lines[-1].split(" ") if x]
+    operations = lines[-1].split()
     num_lines = lines[:-1]
-
-    helper_nums = [[int(x.strip()) for x in line.split(" ") if x] for line in num_lines]
-
-    parsed_matrix: list[list[list[str]]] = []
-
-    start_idx = 0
-    start_idx_ops = 0
-    while start_idx_ops < len(operations):
-        max_len = 0
-
-        # for each line, get the number at the idx
-        for line in helper_nums:
-            num = line[start_idx_ops]
-            max_len = max(len(str(num)), max_len)
-
-        processed_nums: list[list[str]] = []
-
-        for line in num_lines:
-            candidate = line[start_idx : start_idx + max_len]
-
-            processed: list[str] = []
-
-            for el in candidate:
-                if el == " ":
-                    processed.append("")
-                else:
-                    processed.append(el)
-
-            processed_nums.append(processed)
-
-        start_idx += max_len + 1
-        start_idx_ops += 1
-
-        parsed_matrix.append(processed_nums)
-
-    finished = [
-        tuple(int("".join(x)) for x in zip(*matrix, strict=False)) for matrix in parsed_matrix
-    ]
-
-    return (finished, operations)
+    # Pad with a final separator so the last problem ends like every other one.
+    width = max(map(len, num_lines)) + 1
+    columns = zip(*(line.ljust(width) for line in num_lines), strict=True)
+    numbers: list[tuple[int, ...]] = []
+    current: list[int] = []
+    # Each blank column separates two problems.
+    for column in columns:
+        digits = "".join(column).replace(" ", "")
+        if digits:
+            current.append(int(digits))
+        elif current:
+            numbers.append(tuple(current))
+            current.clear()
+    return numbers, operations
 
 
 def get_results(nums: list[tuple[int, ...]], operations: list[str]) -> int:

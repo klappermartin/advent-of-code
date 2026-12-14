@@ -1,6 +1,13 @@
 from collections import deque
 
 
+def parse_button(button: str, size: int) -> list[int]:
+    result = [0] * size
+    for press in button[1:-1].split(","):
+        result[int(press)] = 1
+    return result
+
+
 def parse_input(input_data: str) -> list[tuple[list[int], list[list[int]]]]:
     result: list[tuple[list[int], list[list[int]]]] = []
     for line in input_data.splitlines():
@@ -9,14 +16,7 @@ def parse_input(input_data: str) -> list[tuple[list[int], list[list[int]]]]:
         desired_raw, buttons_raw, _ = split[0], split[1:-1], split[-1]
 
         desired = [0 if val == "." else 1 for val in list(desired_raw)[1:-1]]
-        buttons: list[list[int]] = []
-
-        for buttons_str in buttons_raw:
-            button_result = [0] * len(desired)
-            for press in buttons_str[1:-1].split(","):
-                button_result[int(press)] = 1
-
-            buttons.append(button_result)
+        buttons = [parse_button(button, len(desired)) for button in buttons_raw]
 
         result.append((desired, buttons))
 

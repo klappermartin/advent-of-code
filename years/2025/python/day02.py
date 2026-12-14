@@ -17,14 +17,7 @@ def is_invalid_id_p2(num: int) -> bool:
         if length % sample_size != 0:
             continue
 
-        # compare candidate of sample_size with the str up to each repetition of candidate
-        is_repeating = True
-        for i in range(sample_size, length, sample_size):
-            if num_str[i : i + sample_size] != num_str[:sample_size]:
-                is_repeating = False
-                break
-
-        if is_repeating:
+        if num_str[:sample_size] * (length // sample_size) == num_str:
             return True
 
     return False

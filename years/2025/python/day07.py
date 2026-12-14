@@ -1,4 +1,3 @@
-from collections import deque
 from functools import cache
 
 
@@ -15,44 +14,31 @@ def get_start_pos(rows: list[list[str]]) -> tuple[int, int] | None:
     return None
 
 
+def advance_beams(row: list[str], beams: set[int]) -> tuple[set[int], int]:
+    next_beams: set[int] = set()
+    splits = 0
+    for x in beams:
+        if row[x] == ".":
+            next_beams.add(x)
+        elif row[x] == "^":
+            next_beams.update((x - 1, x + 1))
+            splits += 1
+    next_beams.discard(-1)
+    next_beams.discard(len(row))
+    return next_beams, splits
+
+
 def get_n_splits(rows: list[list[str]]) -> int:
-    result = 0
-
-    checked: set[tuple[int, int]] = set()
-    queued: deque[tuple[int, int]] = deque()
-
     start = get_start_pos(rows)
     if start is None:
         raise ValueError("Start position not found, input invalid")
-    queued.append(start)
 
-    while queued:
-        check = queued.popleft()
-
-        if check in checked:
-            continue
-
-        checked.add(check)
-
-        y, x = check[0], check[1]
-
-        grid_value = rows[y][x]
-
-        new_positions: list[tuple[int, int]] = []
-
-        if grid_value == ".":
-            new_positions = [(y + 1, x)]
-        elif grid_value == "^":
-            new_positions = [(y + 1, x - 1), (y + 1, x + 1)]
-            result += 1
-
-        for pos in new_positions:
-            if pos[0] < 0 or pos[0] >= len(rows) or pos[1] < 0 or pos[1] >= len(rows[0]):
-                continue
-
-            if pos not in checked:
-                queued.append(pos)
-
+    y, x = start
+    beams = {x}
+    result = 0
+    for row in rows[y:]:
+        beams, splits = advance_beams(row, beams)
+        result += splits
     return result
 
 

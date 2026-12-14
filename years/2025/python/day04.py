@@ -15,7 +15,7 @@ def get_neighbor_papers(
     for x, y in CHECK_POSITIONS:
         neighbor_x, neighbor_y = row_idx + x, col_idx + y
 
-        if neighbor_x < 0 or neighbor_x >= height or neighbor_y < 0 or neighbor_y >= width:
+        if not (0 <= neighbor_x < height and 0 <= neighbor_y < width):
             continue
 
         if rows[neighbor_x][neighbor_y] == "@":
@@ -25,27 +25,10 @@ def get_neighbor_papers(
 
 
 def is_movable(rows: list[list[str]], row_idx: int, col_idx: int, height: int, width: int) -> bool:
-    adjacent = 0
-
-    for x, y in CHECK_POSITIONS:
-        check_row = row_idx + x
-        check_col = col_idx + y
-
-        if check_row < 0 or check_row >= height or check_col < 0 or check_col >= width:
-            continue
-
-        if rows[check_row][check_col] == "@":
-            adjacent += 1
-            if adjacent >= 4:
-                return False
-
-    return True
+    return len(get_neighbor_papers(rows, row_idx, col_idx, height, width)) < 4
 
 
-def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
-    height = len(rows)
-    width = len(rows[0]) if height > 0 else 0
-
+def movable_papers(rows: list[list[str]], height: int, width: int) -> deque[tuple[int, int]]:
     queue: deque[tuple[int, int]] = deque()
 
     for row_idx in range(height):
@@ -53,13 +36,24 @@ def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
             if rows[row_idx][col_idx] == "@" and is_movable(rows, row_idx, col_idx, height, width):
                 queue.append((row_idx, col_idx))
 
-    # part 1 -> return
+    return queue
+
+
+def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
+    if not rows:
+        return 0
+    height, width = len(rows), len(rows[0])
+    queue = movable_papers(rows, height, width)
     if single_pass:
         return len(queue)
 
-    # part 2: do until nothing gets removed
-    total_removed = 0
+    return remove_papers(rows, queue, height, width)
 
+
+def remove_papers(
+    rows: list[list[str]], queue: deque[tuple[int, int]], height: int, width: int
+) -> int:
+    total_removed = 0
     while queue:
         row_idx, col_idx = queue.popleft()
 
@@ -67,8 +61,8 @@ def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
         if rows[row_idx][col_idx] != "@":
             continue
 
-        # can it be moved?
-        if not is_movable(rows, row_idx, col_idx, height, width):
+        neighbors = get_neighbor_papers(rows, row_idx, col_idx, height, width)
+        if len(neighbors) >= 4:
             continue
 
         # move it
@@ -76,8 +70,7 @@ def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
         total_removed += 1
 
         # queue its paper neighbors for checking
-        for neighbor in get_neighbor_papers(rows, row_idx, col_idx, height, width):
-            queue.append(neighbor)
+        queue.extend(neighbors)
 
     return total_removed
 

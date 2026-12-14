@@ -39,32 +39,15 @@ def solve_part2(ranges: list[tuple[int, int]]) -> int:
         return 0
 
     result = 0
-    res_ranges: list[tuple[int, int]] = []
-
-    prev_low, prev_high = sorted_ranges[0][0], sorted_ranges[0][1]
-    for i in range(1, len(sorted_ranges)):
-        low, high = sorted_ranges[i][0], sorted_ranges[i][1]
-
-        # completely ignore sub-intervals
-        if low >= prev_low and high <= prev_high:
-            continue
-
+    prev_low, prev_high = sorted_ranges[0]
+    for low, high in sorted_ranges[1:]:
         if low <= prev_high:
-            # if overlapping, adjust prev range
             prev_high = max(prev_high, high)
         else:
-            # otherwise, append and move to next
-            res_ranges.append((prev_low, prev_high))
+            result += prev_high - prev_low + 1
+            prev_low, prev_high = low, high
 
-            prev_low = low
-            prev_high = high
-
-    res_ranges.append((prev_low, prev_high))
-
-    for low, high in res_ranges:
-        result += high - low + 1
-
-    return result
+    return result + prev_high - prev_low + 1
 
 
 def part1(input_data: str) -> None:

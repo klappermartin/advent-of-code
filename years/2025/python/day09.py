@@ -8,12 +8,13 @@ def parse_input(input_data: str) -> list[tuple[int, int]]:
 
 def compress_coordinates(red_tiles: list[tuple[int, int]]) -> list[tuple[int, int]]:
     # sort all x and y ascending
-    all_x = sorted({x for x, _ in red_tiles})
-    all_y = sorted({y for _, y in red_tiles})
+    if not red_tiles:
+        return []
+    xs, ys = zip(*red_tiles, strict=True)
 
     # map original position values to their compressed counterparts
-    x_map = {x: i for i, x in enumerate(all_x)}
-    y_map = {y: i for i, y in enumerate(all_y)}
+    x_map = {x: i for i, x in enumerate(sorted(set(xs)))}
+    y_map = {y: i for i, y in enumerate(sorted(set(ys)))}
 
     # for original order, "replace" coordinates with the compressed equivalent
     return [(x_map[x], y_map[y]) for x, y in red_tiles]
@@ -21,28 +22,13 @@ def compress_coordinates(red_tiles: list[tuple[int, int]]) -> list[tuple[int, in
 
 def point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> bool:
     x, y = point
-    length = len(polygon)
-
     inside = False
 
     # check all edges of polygon for intersection
-    p1x, p1y = polygon[0]
-    for i in range(1, length + 1):
-        p2x, p2y = polygon[i % length]
-
-        # skip if point is below or above edge (2d coordinate system)
-        if not (y > min(p1y, p2y) and y <= max(p1y, p2y)):
-            p1x, p1y = p2x, p2y
-            continue
-
-        # skip if on the right of this edge
-        if x > max(p1x, p2x):
-            p1x, p1y = p2x, p2y
-            continue
-
-        # skip horizontal edge
-        if p1y == p2y:
-            p1x, p1y = p2x, p2y
+    for i, (p2x, p2y) in enumerate(polygon):
+        p1x, p1y = polygon[i - 1]
+        # A half-open interval excludes horizontal edges and avoids double-counting vertices.
+        if not min(p1y, p2y) < y <= max(p1y, p2y):
             continue
 
         # get intersection x of horizontal ray and edge
@@ -52,12 +38,10 @@ def point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> 
         if x <= intersection_point:
             inside = not inside
 
-        p1x, p1y = p2x, p2y
-
     return inside
 
 
-def build_green_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
+def build_edge_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
     # Build edge tiles
     edge_tiles: set[tuple[int, int]] = set()
     for i in range(len(red_tiles)):
@@ -72,26 +56,19 @@ def build_green_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
             # add horizontal
             edge_tiles.update((x, y1) for x in range(min(x1, x2), max(x1, x2) + 1))
 
-    # fill interior tiles
-    all_x = {x for x, _ in red_tiles}
-    all_y = {y for _, y in red_tiles}
+    return edge_tiles
 
-    min_x, max_x = min(all_x), max(all_x)
-    min_y, max_y = min(all_y), max(all_y)
 
-    interior: set[tuple[int, int]] = set()
-    red_set = set(red_tiles)
-    for x in range(min_x, max_x + 1):
-        for y in range(min_y, max_y + 1):
+def build_green_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
+    tiles = build_edge_tiles(red_tiles)
+    xs, ys = zip(*red_tiles, strict=True)
+    for x in range(min(xs), max(xs) + 1):
+        for y in range(min(ys), max(ys) + 1):
             point = (x, y)
-            if (
-                point not in edge_tiles
-                and point not in red_set
-                and point_in_polygon(point, red_tiles)
-            ):
-                interior.add(point)
+            if point not in tiles and point_in_polygon(point, red_tiles):
+                tiles.add(point)
 
-    return edge_tiles | interior
+    return tiles
 
 
 def calc_area(pos1: tuple[int, int], pos2: tuple[int, int]) -> int:
@@ -106,17 +83,9 @@ def is_rectangle_valid(
     x1, x2 = sorted((pos1[0], pos2[0]))
     y1, y2 = sorted((pos1[1], pos2[1]))
 
-    # Check top and bottom edges
-    for x in range(x1, x2 + 1):
-        if (x, y1) not in valid_tiles or (x, y2) not in valid_tiles:
-            return False
-
-    # Check left and right edges
-    for y in range(y1, y2 + 1):
-        if (x1, y) not in valid_tiles or (x2, y) not in valid_tiles:
-            return False
-
-    return True
+    horizontal = (valid_tiles.issuperset(((x, y1), (x, y2))) for x in range(x1, x2 + 1))
+    vertical = (valid_tiles.issuperset(((x1, y), (x2, y))) for y in range(y1, y2 + 1))
+    return all(horizontal) and all(vertical)
 
 
 def find_largest_area_rectangle(positions: list[tuple[int, int]]) -> int:
