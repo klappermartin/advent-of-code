@@ -31,11 +31,21 @@ the year's Cargo package if needed and refuse to overwrite a solution.
 Edit `years/2015/rust/src/bin/day01.rs`. The shared [runner](crates/aoc/src/lib.rs)
 calls `part1` and `part2` with the same input.
 
-```sh
-just fmt              # format the Rust workspace
-just check            # check formatting, Clippy and tests
-just check-year 2015  # check one Rust package
-```
+## Format and check
+
+`just check` runs all four checks without rewriting source files. `just fmt`
+formats all languages. To target one language, use `just check-go`,
+`just fmt-python`, etc.
+
+| Command | Checks |
+| --- | --- |
+| `just check-rust` | rustfmt, Clippy with warnings denied, workspace tests |
+| `just check-go` | gofumpt with extra rules, goimports, golangci-lint with all Govet and Staticcheck checks, Go tests with `-vet=all` |
+| `just check-java` | google-java-format, Java 21 compilation with all lint warnings treated as errors |
+| `just check-python` | Ruff formatting and linting, Refurb, strict BasedPyright, Vulture at 100% confidence, Radon complexity report (B and above) |
+
+Radon reports complexity without enforcing a threshold. `just check-year 2026`
+checks a single Rust package.
 
 ## Run another language
 

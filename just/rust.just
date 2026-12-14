@@ -12,7 +12,7 @@ begin $year $day:
     @bash scripts/validate.sh puzzle "$year" "$day"
     @bash scripts/begin-rust.sh "$year" "$day"
 
-fmt:
+fmt-rust:
     cargo fmt --all
 
 lint:
@@ -21,7 +21,7 @@ lint:
 test:
     cargo test --workspace --all-targets
 
-check:
+check-rust:
     cargo fmt --all -- --check
     just lint
     just test

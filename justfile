@@ -6,6 +6,12 @@ import 'just/go.just'
 import 'just/python.just'
 import 'just/java.just'
 
+# Check every language without rewriting sources.
+check: check-rust check-go check-java check-python
+
+# Format every language.
+fmt: fmt-rust fmt-go fmt-java fmt-python
+
 _validate $year $day:
     @bash scripts/validate.sh puzzle "$year" "$day"
 
