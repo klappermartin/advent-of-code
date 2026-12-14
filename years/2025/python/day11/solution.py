@@ -2,7 +2,7 @@ from functools import cache
 
 
 def parse_input(input_data: str) -> dict[str, list[str]]:
-    graph = {}
+    graph: dict[str, list[str]] = {}
     for line in input_data.strip().splitlines():
         parts = line.split()
         name, children = parts[0][:-1], parts[1:]
@@ -29,8 +29,7 @@ def count_paths_from_start_to_target(
             # or all required nodes have been seen
             if not required_frozen or seen_required == required_frozen:
                 return 1
-            else:
-                return 0
+            return 0
 
         # if this is a required node, mark it as seen
         new_seen = seen_required
@@ -44,7 +43,7 @@ def count_paths_from_start_to_target(
 
         return total
 
-    return count_from_start_to_target(start, frozenset())
+    return count_from_start_to_target(start, frozenset[str]())
 
 
 def part1(input_data: str) -> None:

@@ -3,7 +3,7 @@ import sys
 from importlib import import_module
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("day", type=int)
     parser.add_argument("part", nargs="?", choices=["1", "2"])

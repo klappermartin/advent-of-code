@@ -1,3 +1,6 @@
+from operator import itemgetter
+
+
 def parse_input(input_data: str) -> tuple[list[tuple[int, int]], list[int]]:
     ranges: list[tuple[int, int]] = []
     ids: list[int] = []
@@ -17,9 +20,7 @@ def parse_input(input_data: str) -> tuple[list[tuple[int, int]], list[int]]:
     return (ranges, ids)
 
 
-def find_fresh_ingredients_in_ranges(
-    ranges: list[tuple[int, int]], ids: list[int]
-) -> int:
+def find_fresh_ingredients_in_ranges(ranges: list[tuple[int, int]], ids: list[int]) -> int:
     fresh_count = 0
 
     for id in ids:
@@ -32,13 +33,13 @@ def find_fresh_ingredients_in_ranges(
 
 
 def solve_part2(ranges: list[tuple[int, int]]) -> int:
-    sorted_ranges = sorted(ranges, key=lambda r: r[0])
+    sorted_ranges = sorted(ranges, key=itemgetter(0))
 
-    if len(sorted_ranges) == 0:
+    if not sorted_ranges:
         return 0
 
     result = 0
-    res_ranges = []
+    res_ranges: list[tuple[int, int]] = []
 
     prev_low, prev_high = sorted_ranges[0][0], sorted_ranges[0][1]
     for i in range(1, len(sorted_ranges)):

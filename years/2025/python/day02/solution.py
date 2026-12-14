@@ -1,4 +1,4 @@
-from typing import Callable
+from collections.abc import Callable
 
 
 def is_invalid_id(num: int) -> bool:
@@ -17,7 +17,6 @@ def is_invalid_id_p2(num: int) -> bool:
         if length % sample_size != 0:
             continue
 
-        
         # compare candidate of sample_size with the str up to each repetition of candidate
         is_repeating = True
         for i in range(sample_size, length, sample_size):
@@ -32,16 +31,14 @@ def is_invalid_id_p2(num: int) -> bool:
 
 
 def parse_input(input_data: str) -> list[tuple[int, int]]:
-    ranges = []
+    ranges: list[tuple[int, int]] = []
     for range_str in input_data.split(","):
         start, end = [int(x) for x in range_str.split("-")]
         ranges.append((start, end))
     return ranges
 
 
-def calculate_solution(
-    ranges: list[tuple[int, int]], check_valid_id: Callable[[int], bool]
-) -> int:
+def calculate_solution(ranges: list[tuple[int, int]], check_valid_id: Callable[[int], bool]) -> int:
     solution = 0
     for start, end in ranges:
         for num in range(start, end + 1):

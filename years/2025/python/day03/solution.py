@@ -1,10 +1,5 @@
 def parse_input(input_data: str) -> list[list[int]]:
-    banks: list[list[int]] = []
-
-    for line in input_data.splitlines():
-        banks.append([int(x) for x in list(line)])
-
-    return banks
+    return [[int(x) for x in line] for line in input_data.splitlines()]
 
 
 def calculate_solution(banks: list[list[int]], battery_sequence_size: int = 2) -> int:
@@ -19,9 +14,7 @@ def calculate_solution(banks: list[list[int]], battery_sequence_size: int = 2) -
 
         while remaining >= 1:
             found_idx = (
-                bank[check_offset:].index(check_num)
-                if check_num in bank[check_offset:]
-                else -1
+                bank[check_offset:].index(check_num) if check_num in bank[check_offset:] else -1
             )
 
             # if not found, go to next number

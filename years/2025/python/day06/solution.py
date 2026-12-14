@@ -8,7 +8,7 @@ def parse_input(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
     nums = [[int(x.strip()) for x in line.split(" ") if x] for line in num_lines]
     operations = [x.strip() for x in lines[-1].split(" ") if x]
 
-    numbers: list[tuple[int, ...]] = list(zip(*nums))
+    numbers: list[tuple[int, ...]] = list(zip(*nums, strict=True))
 
     return (numbers, operations)
 
@@ -20,7 +20,7 @@ def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
 
     helper_nums = [[int(x.strip()) for x in line.split(" ") if x] for line in num_lines]
 
-    parsed_matrix = []
+    parsed_matrix: list[list[list[str]]] = []
 
     start_idx = 0
     start_idx_ops = 0
@@ -32,12 +32,12 @@ def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
             num = line[start_idx_ops]
             max_len = max(len(str(num)), max_len)
 
-        processed_nums = []
+        processed_nums: list[list[str]] = []
 
         for line in num_lines:
             candidate = line[start_idx : start_idx + max_len]
 
-            processed = []
+            processed: list[str] = []
 
             for el in candidate:
                 if el == " ":
@@ -53,7 +53,7 @@ def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
         parsed_matrix.append(processed_nums)
 
     finished = [
-        tuple(int("".join(x)) for x in zip(*matrix)) for matrix in parsed_matrix
+        tuple(int("".join(x)) for x in zip(*matrix, strict=False)) for matrix in parsed_matrix
     ]
 
     return (finished, operations)
@@ -62,7 +62,7 @@ def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
 def get_results(nums: list[tuple[int, ...]], operations: list[str]) -> int:
     result = 0
 
-    for i in range(0, len(operations)):
+    for i in range(len(operations)):
         numbers = nums[i]
         operation = operations[i]
 
@@ -88,9 +88,9 @@ def prepare_p2(nums: list[tuple[int, ...]]) -> list[tuple[int, ...]]:
             transformed_num = str(num) + "0" * (max_length - len(str(num)))
             transformed.append(transformed_num)
 
-        mega_mind = tuple(int("".join(position)) for position in zip(*transformed))
+        mega_mind = tuple(int("".join(position)) for position in zip(*transformed, strict=False))
 
-        combinations.append(tuple(mega_mind))
+        combinations.append(mega_mind)
 
     return combinations
 

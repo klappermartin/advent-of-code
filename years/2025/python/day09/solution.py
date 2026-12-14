@@ -1,5 +1,5 @@
 def parse_input(input_data: str) -> list[tuple[int, int]]:
-    result = []
+    result: list[tuple[int, int]] = []
     for line in input_data.splitlines():
         x, y = map(int, line.split(","))
         result.append((x, y))
@@ -8,8 +8,8 @@ def parse_input(input_data: str) -> list[tuple[int, int]]:
 
 def compress_coordinates(red_tiles: list[tuple[int, int]]) -> list[tuple[int, int]]:
     # sort all x and y ascending
-    all_x = sorted(set(x for x, y in red_tiles))
-    all_y = sorted(set(y for x, y in red_tiles))
+    all_x = sorted({x for x, _ in red_tiles})
+    all_y = sorted({y for _, y in red_tiles})
 
     # map original position values to their compressed counterparts
     x_map = {x: i for i, x in enumerate(all_x)}
@@ -59,7 +59,7 @@ def point_in_polygon(point: tuple[int, int], polygon: list[tuple[int, int]]) -> 
 
 def build_green_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
     # Build edge tiles
-    edge_tiles = set()
+    edge_tiles: set[tuple[int, int]] = set()
     for i in range(len(red_tiles)):
         x1, y1 = red_tiles[i]
         # account for last edge wrapping around
@@ -67,32 +67,34 @@ def build_green_tiles(red_tiles: list[tuple[int, int]]) -> set[tuple[int, int]]:
 
         if x1 == x2:
             # add vertical line
-            for y in range(min(y1, y2), max(y1, y2) + 1):
-                edge_tiles.add((x1, y))
+            edge_tiles.update((x1, y) for y in range(min(y1, y2), max(y1, y2) + 1))
         else:
             # add horizontal
-            for x in range(min(x1, x2), max(x1, x2) + 1):
-                edge_tiles.add((x, y1))
+            edge_tiles.update((x, y1) for x in range(min(x1, x2), max(x1, x2) + 1))
 
     # fill interior tiles
-    all_x = set(x for x, _ in red_tiles)
-    all_y = set(y for _, y in red_tiles)
+    all_x = {x for x, _ in red_tiles}
+    all_y = {y for _, y in red_tiles}
 
     min_x, max_x = min(all_x), max(all_x)
     min_y, max_y = min(all_y), max(all_y)
 
-    interior = set()
+    interior: set[tuple[int, int]] = set()
+    red_set = set(red_tiles)
     for x in range(min_x, max_x + 1):
         for y in range(min_y, max_y + 1):
             point = (x, y)
-            if point not in edge_tiles and point not in set(red_tiles):
-                if point_in_polygon(point, red_tiles):
-                    interior.add(point)
+            if (
+                point not in edge_tiles
+                and point not in red_set
+                and point_in_polygon(point, red_tiles)
+            ):
+                interior.add(point)
 
     return edge_tiles | interior
 
 
-def calc_area(pos1: tuple[int, int], pos2: tuple[int, int]):
+def calc_area(pos1: tuple[int, int], pos2: tuple[int, int]) -> int:
     return (abs(pos2[0] - pos1[0]) + 1) * (abs(pos2[1] - pos1[1]) + 1)
 
 

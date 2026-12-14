@@ -7,8 +7,8 @@ def parse_input(input_data: str) -> list[list[str]]:
 
 
 def get_start_pos(rows: list[list[str]]) -> tuple[int, int] | None:
-    for row_idx in range(0, len(rows)):
-        for col_idx in range(0, len(rows[0])):
+    for row_idx in range(len(rows)):
+        for col_idx in range(len(rows[0])):
             if rows[row_idx][col_idx] == "S":
                 return (row_idx + 1, col_idx)
 
@@ -26,7 +26,7 @@ def get_n_splits(rows: list[list[str]]) -> int:
         raise ValueError("Start position not found, input invalid")
     queued.append(start)
 
-    while len(queued) > 0:
+    while queued:
         check = queued.popleft()
 
         if check in checked:
@@ -47,12 +47,7 @@ def get_n_splits(rows: list[list[str]]) -> int:
             result += 1
 
         for pos in new_positions:
-            if (
-                pos[0] < 0
-                or pos[0] >= len(rows)
-                or pos[1] < 0
-                or pos[1] >= len(rows[0])
-            ):
+            if pos[0] < 0 or pos[0] >= len(rows) or pos[1] < 0 or pos[1] >= len(rows[0]):
                 continue
 
             if pos not in checked:

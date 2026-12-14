@@ -1,5 +1,5 @@
-import os
 import math
+import os
 
 PART1_MAX_CONNECTIONS = 10 if os.getenv("AOC_SAMPLE") == "1" else 1000
 PART1_MIN_CIRCUITS = 3
@@ -17,11 +17,9 @@ def parse_input(input_data: str) -> list[tuple[int, int, int]]:
     return positions
 
 
-def euclidian_distance(start: tuple[int, int, int], end: tuple[int, int, int]):
+def euclidian_distance(start: tuple[int, int, int], end: tuple[int, int, int]) -> float:
     # sqrt needed?
-    return math.sqrt(
-        (start[0] - end[0]) ** 2 + (start[1] - end[1]) ** 2 + (start[2] - end[2]) ** 2
-    )
+    return math.sqrt((start[0] - end[0]) ** 2 + (start[1] - end[1]) ** 2 + (start[2] - end[2]) ** 2)
 
 
 def find_circuit_root(parent: list[int], x: int) -> int:
@@ -52,25 +50,20 @@ def connect_circuits(
 
 
 def get_circuit_sizes(parent: list[int], size: list[int]) -> list[int]:
-    roots = set()
+    roots: set[int] = set()
 
     for i in range(len(parent)):
         root = find_circuit_root(parent, i)
         roots.add(root)
 
-    circuit_sizes = []
-    for root in roots:
-        circuit_sizes.append(size[root])
-
-    return circuit_sizes
+    return [size[root] for root in roots]
 
 
 def generate_edges(positions: list[tuple[int, int, int]]) -> list[tuple[int, int]]:
     edges: list[tuple[int, int]] = []
 
     for i in range(len(positions)):
-        for j in range(i + 1, len(positions)):
-            edges.append((i, j))
+        edges.extend((i, j) for j in range(i + 1, len(positions)))
 
     return edges
 
@@ -80,9 +73,7 @@ def prepare_sorted_edges(
 ) -> tuple[list[tuple[int, int, int]], list[tuple[int, int]]]:
     positions = parse_input(input_data)
     edges = generate_edges(positions)
-    edges.sort(
-        key=lambda edge: euclidian_distance(positions[edge[0]], positions[edge[1]])
-    )
+    edges.sort(key=lambda edge: euclidian_distance(positions[edge[0]], positions[edge[1]]))
     return positions, edges
 
 
@@ -101,13 +92,8 @@ def part1(input_data: str) -> None:
     parent = list(range(length))
     size = [1] * length
 
-    pairs_processed = 0
-    for node1, node2 in edges:
-        if pairs_processed >= PART1_MAX_CONNECTIONS:
-            break
-
+    for node1, node2 in edges[:PART1_MAX_CONNECTIONS]:
         connect_circuits(parent, size, node1, node2)
-        pairs_processed += 1
 
     circuit_sizes = get_circuit_sizes(parent, size)
     result = calculate_result(circuit_sizes)

@@ -9,7 +9,7 @@ def parse_input(input_data: str) -> list[tuple[list[int], list[list[int]]]]:
         desired_raw, buttons_raw, _ = split[0], split[1:-1], split[-1]
 
         desired = [0 if val == "." else 1 for val in list(desired_raw)[1:-1]]
-        buttons = []
+        buttons: list[list[int]] = []
 
         for buttons_str in buttons_raw:
             button_result = [0] * len(desired)
@@ -46,7 +46,7 @@ def find_minimum_presses_to_reach_target(target: int, buttons: list[int]) -> int
     queue = deque([(0, 0)])
 
     # memo seen light switch positions, so we can skip them
-    visited = set()
+    visited: set[int] = set()
     visited.add(0)
 
     while queue:

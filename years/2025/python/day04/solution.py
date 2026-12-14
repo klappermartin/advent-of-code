@@ -4,28 +4,18 @@ CHECK_POSITIONS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0),
 
 
 def parse_input(input_data: str) -> list[list[str]]:
-    rows: list[list[str]] = []
-
-    for line in input_data.splitlines():
-        rows.append(list(line))
-
-    return rows
+    return [list(line) for line in input_data.splitlines()]
 
 
 def get_neighbor_papers(
     rows: list[list[str]], row_idx: int, col_idx: int, height: int, width: int
 ) -> list[tuple[int, int]]:
-    neighbors = []
+    neighbors: list[tuple[int, int]] = []
 
     for x, y in CHECK_POSITIONS:
         neighbor_x, neighbor_y = row_idx + x, col_idx + y
 
-        if (
-            neighbor_x < 0
-            or neighbor_x >= height
-            or neighbor_y < 0
-            or neighbor_y >= width
-        ):
+        if neighbor_x < 0 or neighbor_x >= height or neighbor_y < 0 or neighbor_y >= width:
             continue
 
         if rows[neighbor_x][neighbor_y] == "@":
@@ -34,9 +24,7 @@ def get_neighbor_papers(
     return neighbors
 
 
-def is_movable(
-    rows: list[list[str]], row_idx: int, col_idx: int, height: int, width: int
-) -> bool:
+def is_movable(rows: list[list[str]], row_idx: int, col_idx: int, height: int, width: int) -> bool:
     adjacent = 0
 
     for x, y in CHECK_POSITIONS:
@@ -62,9 +50,7 @@ def calculate_solution(rows: list[list[str]], single_pass: bool) -> int:
 
     for row_idx in range(height):
         for col_idx in range(width):
-            if rows[row_idx][col_idx] == "@" and is_movable(
-                rows, row_idx, col_idx, height, width
-            ):
+            if rows[row_idx][col_idx] == "@" and is_movable(rows, row_idx, col_idx, height, width):
                 queue.append((row_idx, col_idx))
 
     # part 1 -> return
