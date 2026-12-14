@@ -1,7 +1,3 @@
-import argparse
-import sys
-
-
 def parse_input(input_data: str) -> list[tuple[int, int]]:
     result = []
     for line in input_data.splitlines():
@@ -168,17 +164,3 @@ def part2(input_data: str) -> None:
     red_tiles = parse_input(input_data)
     result = find_largest_area_rectangle_with_green_tiles(red_tiles)
     print(result)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=[1, 2], type=int, required=True)
-
-    args = parser.parse_args()
-
-    input_data = sys.stdin.read()
-
-    if args.part == 1:
-        part1(input_data)
-    else:
-        part2(input_data)

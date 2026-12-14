@@ -1,8 +1,7 @@
-import argparse
+import os
 import math
-import sys
 
-PART1_MAX_CONNECTIONS = 1000
+PART1_MAX_CONNECTIONS = 10 if os.getenv("AOC_SAMPLE") == "1" else 1000
 PART1_MIN_CIRCUITS = 3
 
 
@@ -141,17 +140,3 @@ def part2(input_data: str) -> None:
     result = positions[last_connected_pair[0]][0] * positions[last_connected_pair[1]][0]
 
     print(result)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=[1, 2], type=int, required=True)
-
-    args = parser.parse_args()
-
-    input_data = sys.stdin.read()
-
-    if args.part == 1:
-        part1(input_data)
-    else:
-        part2(input_data)

@@ -1,6 +1,4 @@
-import argparse
 import math
-import sys
 
 
 def parse_input(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
@@ -57,7 +55,6 @@ def parse_input_p2(input_data: str) -> tuple[list[tuple[int, ...]], list[str]]:
     finished = [
         tuple(int("".join(x)) for x in zip(*matrix)) for matrix in parsed_matrix
     ]
-    print(finished)
 
     return (finished, operations)
 
@@ -108,17 +105,3 @@ def part2(input_data: str) -> None:
     nums, operations = parse_input_p2(input_data)
     result = get_results(nums, operations)
     print(result)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=[1, 2], type=int, required=True)
-
-    args = parser.parse_args()
-
-    input_data = sys.stdin.read()
-
-    if args.part == 1:
-        part1(input_data)
-    else:
-        part2(input_data)

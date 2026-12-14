@@ -1,5 +1,3 @@
-import argparse
-import sys
 from collections import deque
 from functools import cache
 
@@ -98,17 +96,3 @@ def part2(input_data: str) -> None:
     grid = parse_input(input_data)
     result = count_paths_from_position(grid)
     print(result)
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--part", choices=[1, 2], type=int, required=True)
-
-    args = parser.parse_args()
-
-    input_data = sys.stdin.read()
-
-    if args.part == 1:
-        part1(input_data)
-    else:
-        part2(input_data)
