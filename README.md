@@ -19,6 +19,20 @@ have only one part; request it explicitly, e.g. `just python 2025 10 test 1`.
 Enter `devenv shell` at the repository root or use `direnv allow`. Run `just`
 to list the recipes. Use a four-digit year and a two-digit day.
 
+On puzzle days (December 1–12 in 2026), omit all arguments to use today's
+puzzle in `America/New_York`, where puzzles unlock at midnight.
+
+```sh
+just begin   # fetch missing files, scaffold Rust and show today's puzzle
+just run     # run both Rust parts on today's sample
+just submit  # run Rust part 1 on today's personal input and submit the answer
+```
+
+For an existing solution, use `just lang=python run` or `just lang=python submit`
+to select a language (`rust`, `go`, `python`, `java`). `begin` only scaffolds Rust.
+
+For another puzzle or outside the event, specify the year and day:
+
 ```sh
 just begin 2015 01        # fetch missing files, scaffold Rust and show the puzzle
 just run 2015 01 test     # both parts on the sample

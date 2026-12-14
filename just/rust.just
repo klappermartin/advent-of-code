@@ -7,8 +7,9 @@ new $year $day:
     @bash scripts/validate.sh puzzle "$year" "$day"
     @bash scripts/new-rust.sh "$year" "$day"
 
-# Fetch missing files, create the Rust solution and read the puzzle.
-begin $year $day:
+# Fetch missing files, create the Rust solution and read the puzzle (default: today).
+begin $year=today_year $day=puzzle_day $language=lang:
+    @test "$language" = rust || { echo 'begin only supports Rust scaffolding' >&2; exit 1; }
     @bash scripts/validate.sh puzzle "$year" "$day"
     @bash scripts/begin-rust.sh "$year" "$day"
 

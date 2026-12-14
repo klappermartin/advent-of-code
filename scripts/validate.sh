@@ -15,6 +15,7 @@ if [[ $mode == part ]]; then
 fi
 
 [[ $1 =~ ^20[0-9]{2}$ ]] || fail 'Expected a four-digit year (2000–2099)'
+[[ -n $2 ]] || fail 'No Advent of Code puzzle today (Eastern time). Specify YEAR DAY explicitly.'
 [[ $2 =~ ^(0[1-9]|1[0-9]|2[0-5])$ ]] || fail 'Expected a two-digit day (01–25)'
 
 if [[ $mode == run ]]; then
