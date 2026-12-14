@@ -3,16 +3,9 @@
 Working through 2015–2026 in Rust, alongside earlier solutions in Java, Go
 and Python. Each implementation lives in `years/<year>/<language>/`.
 
-| Year | Rust | Java | Go | Python |
-| --- | --- | --- | --- | --- |
-| 2015–2022 | — | — | — | — |
-| 2023 | — | [01–17](years/2023/java) | — | — |
-| 2024 | — | — | [01–20](years/2024/go) | — |
-| 2025 | — | — | — | [01–11](years/2025/python) |
-| 2026 | [01–12](years/2026/rust) | — | — | — |
+See [verified progress by year, day, part and language](docs/progress.md).
 
-Ranges show days with source code, including unfinished attempts. Some days
-have only one part; request it explicitly, e.g. `just python 2025 10 test 1`.
+Some days have only one part; request it explicitly, e.g. `just python 2025 10 test 1`.
 
 ## Start a Rust puzzle
 
