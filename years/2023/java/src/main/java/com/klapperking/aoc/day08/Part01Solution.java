@@ -20,7 +20,6 @@ public class Part01Solution {
           stopFlag = false;
           break;
         }
-
       }
     }
     return stepCounter;

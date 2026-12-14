@@ -11,7 +11,6 @@ public class Main {
     com.klapperking.aoc.Runner.run(args, Main::solve);
   }
 
-
   public static HashMap<List<String>, Long> SEENGRIDS = new HashMap<>();
 
   public static void solve(InputStream inputStream, boolean part1) {
@@ -42,14 +41,12 @@ public class Main {
     long result = 0;
 
     for (int i = 0; i < grid.size(); i++) {
-      result += String.join("", grid.get(i)).chars().filter(ch -> ch == 'O').count() * (grid.size() - i);
+      result +=
+          String.join("", grid.get(i)).chars().filter(ch -> ch == 'O').count() * (grid.size() - i);
     }
 
     System.out.println(result);
   }
-
-
-
 
   private static List<List<String>> nwseCycle(List<List<String>> grid) {
 
@@ -68,8 +65,6 @@ public class Main {
     return grid;
   }
 
-
-
   private static List<List<String>> rotateRight(List<List<String>> grid) {
 
     int rows = grid.size();
@@ -79,9 +74,9 @@ public class Main {
     List<List<String>> transposedGrid = new ArrayList<>();
     for (int j = 0; j < cols; j++) {
 
-      List<String> column  = new ArrayList<>();
+      List<String> column = new ArrayList<>();
 
-      for (int i= 0; i < rows; i++) {
+      for (int i = 0; i < rows; i++) {
 
         column.add(String.valueOf(grid.get(i).get(j)));
       }
@@ -101,11 +96,10 @@ public class Main {
     return transposedGrid;
   }
 
-
-
   private static List<List<String>> rollRocksUp(List<List<String>> grid) {
 
-    // {index: rowNumbers} for each index that is empty, empty list if #; otherwise move rock and remove and add
+    // {index: rowNumbers} for each index that is empty, empty list if #; otherwise move rock and
+    // remove and add
     HashMap<Integer, List<Integer>> indexEmptyRows = new HashMap<>();
 
     for (int j = 0; j < grid.size(); j++) {
@@ -123,14 +117,15 @@ public class Main {
             indexEmptyRows.put(i, new ArrayList<>(Arrays.asList(j)));
           }
 
-        // if a # is hit, nothing can move to a smaller row than the next one
+          // if a # is hit, nothing can move to a smaller row than the next one
         } else if (row.get(i).equals("#")) {
 
           if (indexEmptyRows.containsKey(i)) {
             indexEmptyRows.put(i, new ArrayList<>());
           }
 
-        // if a rollable rock is hit, move it to the smallest position, occupy this one, then mark its prev as clear
+          // if a rollable rock is hit, move it to the smallest position, occupy this one, then mark
+          // its prev as clear
         } else {
 
           if (indexEmptyRows.containsKey(i)) {
@@ -140,7 +135,7 @@ public class Main {
               continue;
             }
 
-            int smallestRow  = indexEmptyRows.get(i).get(0);
+            int smallestRow = indexEmptyRows.get(i).get(0);
 
             // set to 0
             grid.get(smallestRow).set(i, "O");
@@ -150,7 +145,6 @@ public class Main {
             indexEmptyRows.get(i).remove(0);
             indexEmptyRows.get(i).add(j);
           }
-
         }
       }
     }

@@ -38,7 +38,7 @@ public class Main {
 
             boxes.get(boxNumber).put(label, focalLength);
 
-          // else create the box with this lens
+            // else create the box with this lens
           } else {
 
             LinkedHashMap<String, Integer> lenses = new LinkedHashMap<>();
@@ -47,7 +47,7 @@ public class Main {
             boxes.put(boxNumber, lenses);
           }
 
-        // if is -
+          // if is -
         } else {
 
           if (boxes.containsKey(boxNumber)) {

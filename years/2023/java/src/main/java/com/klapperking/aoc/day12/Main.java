@@ -88,7 +88,8 @@ public class Main {
     return true;
   }
 
-  private static int countCombinations(String currentSprings, List<String> groupInfo, int currentPosition)  {
+  private static int countCombinations(
+      String currentSprings, List<String> groupInfo, int currentPosition) {
 
     // else start recursion
     int count = 0;
@@ -108,13 +109,15 @@ public class Main {
     // if its a ?, it can be either . or #;
     if (String.valueOf(currentSprings.charAt(currentPosition)).equals("?")) {
 
-      String brokenString = currentSprings.substring(0, currentPosition)
-                          + "#"
-                          + currentSprings.substring(currentPosition + 1, currentSprings.length());
+      String brokenString =
+          currentSprings.substring(0, currentPosition)
+              + "#"
+              + currentSprings.substring(currentPosition + 1, currentSprings.length());
 
-      String workingString = currentSprings.substring(0, currentPosition)
-                          + "."
-                          + currentSprings.substring(currentPosition + 1, currentSprings.length());
+      String workingString =
+          currentSprings.substring(0, currentPosition)
+              + "."
+              + currentSprings.substring(currentPosition + 1, currentSprings.length());
 
       int brokenCount = countCombinations(brokenString, groupInfo, currentPosition + 1);
       int workingCount = countCombinations(workingString, groupInfo, currentPosition + 1);

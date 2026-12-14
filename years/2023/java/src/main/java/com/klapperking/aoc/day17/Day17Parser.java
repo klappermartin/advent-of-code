@@ -12,16 +12,10 @@ public class Day17Parser {
   public Integer[][] grid;
   public Graph graph;
 
-
-
-
   public Day17Parser(InputStream inputStream) {
     parseLines(inputStream);
     buildGraph();
   }
-
-
-
 
   private void parseLines(InputStream inputStream) {
 
@@ -46,9 +40,6 @@ public class Day17Parser {
       e.printStackTrace();
     }
   }
-
-
-
 
   private void buildGraph() {
 
@@ -84,13 +75,13 @@ public class Day17Parser {
 
             // again: if the node is known, dont add it again
 
-            Node adjNode = new Node(i+k, j+l);
+            Node adjNode = new Node(i + k, j + l);
             if (!graph.adjacencyList.containsKey(adjNode)) {
               graph.addNode(adjNode);
             }
 
             // add edge
-            graph.addEdge(node, adjNode, grid[i+k][j+l]);
+            graph.addEdge(node, adjNode, grid[i + k][j + l]);
           }
         }
       }

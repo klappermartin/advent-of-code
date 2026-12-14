@@ -1,7 +1,6 @@
 package com.klapperking.aoc.day04.solution.part01;
 
 import java.util.ArrayList;
-
 import java.util.List;
 
 public class CardParser {

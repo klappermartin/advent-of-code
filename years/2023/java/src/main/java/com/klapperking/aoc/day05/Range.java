@@ -16,7 +16,8 @@ public class Range {
     List<Range> newRanges = new ArrayList<>();
 
     Range lowPart = new Range(this.start, Math.min(inputRange.start, this.end));
-    Range intersection = new Range(Math.max(this.start, inputRange.start), Math.min(this.end, inputRange.end));
+    Range intersection =
+        new Range(Math.max(this.start, inputRange.start), Math.min(this.end, inputRange.end));
     Range highPart = new Range(Math.max(this.start, inputRange.end), this.end);
 
     newRanges.add(lowPart);
@@ -25,5 +26,4 @@ public class Range {
 
     return newRanges;
   }
-
 }

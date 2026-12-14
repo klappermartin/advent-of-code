@@ -32,12 +32,7 @@ public class Main {
     }
 
     System.out.println(result);
-
   }
-
-
-
-
 
   private static long findVerticalSplit(List<String> grid) {
 
@@ -70,10 +65,6 @@ public class Main {
 
     return transposed;
   }
-
-
-
-
 
   private static long findHorizontalSplit(List<String> grid, boolean horizontal) {
 
@@ -113,14 +104,10 @@ public class Main {
       } else {
         result += horizontalSplit.get(horizontalSplit.size() - 1);
       }
-
     }
-
 
     return result;
   }
-
-
 
   private static boolean isMirrored(List<String> grid, int i, int middlePlusI) {
 

@@ -16,6 +16,13 @@ in
     pkgs-unstable.secretspec
     pkgs.python313
     pkgs.uv
+    pkgs-unstable.ruff
+    pkgs-unstable.basedpyright
+    pkgs-unstable.refurb
+    pkgs-unstable.python3Packages.vulture
+    pkgs-unstable.python3Packages.radon
+    pkgs-unstable.golangci-lint
+    pkgs-unstable.google-java-format
   ];
 
   languages.go.enable = true;

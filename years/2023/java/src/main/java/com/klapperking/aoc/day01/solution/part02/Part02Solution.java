@@ -5,7 +5,7 @@ public class Part02Solution {
   public static String extractOriginal(String lineContent) {
 
     String digits = filterNonDigits(lineContent);
-    int lastIndex = digits.length() - 1 ;
+    int lastIndex = digits.length() - 1;
 
     String original = "" + digits.charAt(0) + digits.charAt(lastIndex);
     return original;
@@ -13,7 +13,9 @@ public class Part02Solution {
 
   private static String filterNonDigits(String input) {
 
-    String[] digit_representations = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"};
+    String[] digit_representations = {
+      "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"
+    };
 
     StringBuilder result = new StringBuilder();
     StringBuilder considerStack = new StringBuilder();
@@ -36,7 +38,8 @@ public class Part02Solution {
           if (considerStack.toString().contains(digit_representations[i])) {
             result.append(Integer.toString(i));
 
-            // keep the last character of a found digit word-repr, since it could be used as 0th char in next word-repr
+            // keep the last character of a found digit word-repr, since it could be used as 0th
+            // char in next word-repr
             considerStack.delete(0, considerStack.length() - 1);
           }
         }
@@ -46,5 +49,4 @@ public class Part02Solution {
     }
     return result.toString();
   }
-
 }

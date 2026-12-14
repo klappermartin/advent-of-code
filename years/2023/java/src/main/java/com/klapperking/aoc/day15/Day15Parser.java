@@ -14,7 +14,6 @@ public class Day15Parser {
     this.initSequence = parseInput(inputStream);
   }
 
-
   private String[] parseInput(InputStream inputStream) {
 
     String[] initSequence = {};
@@ -29,6 +28,5 @@ public class Day15Parser {
       e.printStackTrace();
     }
     return initSequence;
-
   }
 }

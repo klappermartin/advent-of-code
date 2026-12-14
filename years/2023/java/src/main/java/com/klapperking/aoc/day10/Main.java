@@ -68,12 +68,12 @@ public class Main {
           nextPos.add(startPos.get(0) - 1);
           nextPos.add(startPos.get(1));
           cameFrom = "below";
-        // below
+          // below
         } else if (valids.get(posToCheck[3]).contains(below) && !cameFrom.equals("below")) {
           nextPos.add(startPos.get(0) + 1);
           nextPos.add(startPos.get(1));
           cameFrom = "above";
-        // left
+          // left
         } else if (valids.get(posToCheck[0]).contains(left) && !cameFrom.equals("left")) {
           nextPos.add(startPos.get(0));
           nextPos.add(startPos.get(1) - 1);
@@ -84,7 +84,7 @@ public class Main {
           cameFrom = "left";
         }
 
-      // if not on start, there are only 2 directions
+        // if not on start, there are only 2 directions
       } else {
 
         Node current = grid.get(startPos.get(0)).get(startPos.get(1));
@@ -111,7 +111,7 @@ public class Main {
           nextPos.add(startPos.get(0) - 1);
           nextPos.add(startPos.get(1));
           cameFrom = "below";
-        } else if (possibilities.get(0).equals("below")){
+        } else if (possibilities.get(0).equals("below")) {
           nextPos.add(startPos.get(0) + 1);
           nextPos.add(startPos.get(1));
           cameFrom = "above";
@@ -155,6 +155,5 @@ public class Main {
     }
 
     System.out.println(result);
-
   }
 }

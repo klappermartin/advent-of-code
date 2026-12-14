@@ -1,9 +1,9 @@
 package com.klapperking.aoc.day05;
 
-import java.util.*;
 import java.io.*;
+import java.util.*;
 
-public class Day05Parser {
+public final class Day05Parser {
 
   public List<Long> seedNumbers;
   public List<Layer> converterLayers;
@@ -60,5 +60,4 @@ public class Day05Parser {
       e.printStackTrace();
     }
   }
-
 }

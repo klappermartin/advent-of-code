@@ -10,6 +10,7 @@ import java.util.List;
 public class Day16Parser {
 
   public List<String[]> grid;
+
   public Day16Parser(InputStream inputStream) {
 
     this.grid = new ArrayList<>();

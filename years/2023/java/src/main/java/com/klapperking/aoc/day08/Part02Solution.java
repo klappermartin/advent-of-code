@@ -1,9 +1,8 @@
 package com.klapperking.aoc.day08;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
-
-import java.math.BigInteger;
 
 public class Part02Solution {
 

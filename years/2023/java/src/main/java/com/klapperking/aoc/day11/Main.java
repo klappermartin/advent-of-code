@@ -20,7 +20,9 @@ public class Main {
       for (int j = i + 1; j < galaxies.size(); j++) {
 
         // find path to another galaxy
-        int lengthBetweenGalaxies = Math.abs(galaxies.get(j).x - galaxies.get(i).x) + Math.abs(galaxies.get(j).y - galaxies.get(i).y);
+        int lengthBetweenGalaxies =
+            Math.abs(galaxies.get(j).x - galaxies.get(i).x)
+                + Math.abs(galaxies.get(j).y - galaxies.get(i).y);
         galaxies.get(i).shortestTo = galaxies.get(j);
 
         result += lengthBetweenGalaxies;

@@ -1,10 +1,9 @@
 package com.klapperking.aoc.day08;
 
-import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
+import java.util.Map;
 import java.util.concurrent.*;
 
 public class Graph {
@@ -27,7 +26,6 @@ public class Graph {
     }
 
     adjacencyList.get(parent).add(child);
-
   }
 
   public List<Node> getChildren(Node node) {
@@ -42,7 +40,6 @@ public class Graph {
       if (existingNode.value.equals(nodeValue)) {
         return existingNode;
       }
-
     }
     return null;
   }

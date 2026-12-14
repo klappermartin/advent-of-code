@@ -63,5 +63,4 @@ public class Day06Parser {
   public Map<String, Long[]> getRaceInfo() {
     return this.raceInfo;
   }
-
 }

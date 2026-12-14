@@ -1,6 +1,5 @@
 package com.klapperking.aoc.day01;
 
-
 import com.klapperking.aoc.day01.solution.part01.Part01Solution;
 import com.klapperking.aoc.day01.solution.part02.Part02Solution;
 

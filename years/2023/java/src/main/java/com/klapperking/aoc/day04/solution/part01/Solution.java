@@ -13,14 +13,13 @@ public class Solution {
 
     if (part1 == true) {
 
-      for ( ScratchCard card : cards) {
-       result += card.score;
+      for (ScratchCard card : cards) {
+        result += card.score;
       }
 
     } else {
 
       result = part02CardCounter(cards);
-
     }
     return result;
   }

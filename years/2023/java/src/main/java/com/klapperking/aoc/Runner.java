@@ -16,6 +16,7 @@ public class Runner {
     }
     byte[] data = System.in.readAllBytes();
     if (args.length == 0 || args[0].equals("1")) solver.solve(new ByteArrayInputStream(data), true);
-    if (args.length == 0 || args[0].equals("2")) solver.solve(new ByteArrayInputStream(data), false);
+    if (args.length == 0 || args[0].equals("2"))
+      solver.solve(new ByteArrayInputStream(data), false);
   }
 }

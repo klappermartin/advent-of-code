@@ -11,13 +11,10 @@ public class Node {
 
   public LinkedList<Node> shortestPath = new LinkedList<>();
 
-
   public Node(int x, int y) {
     this.x = x;
     this.y = y;
   }
-
-
 
   @Override
   public boolean equals(Object o) {
@@ -38,12 +35,9 @@ public class Node {
     return false;
   }
 
-
-
-
   @Override
   public final int hashCode() {
 
-    return 31 * (x +  7 * y);
+    return 31 * (x + 7 * y);
   }
 }

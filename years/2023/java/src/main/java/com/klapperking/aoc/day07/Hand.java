@@ -55,7 +55,6 @@ public class Hand {
     return this.bid;
   }
 
-
   private void calcType(List<Integer> cards) {
 
     if (this.jValue == 1) {
@@ -73,7 +72,6 @@ public class Hand {
         }
         cards.set(jIndex, this.jValue);
       }
-
     }
 
     HashMap<Integer, Integer> counts = new HashMap<>();
@@ -129,7 +127,7 @@ public class Hand {
 
       int cardComparison = Integer.compare(cards1.get(i), cards2.get(i));
 
-      if (cardComparison != 0 ) {
+      if (cardComparison != 0) {
         return cardComparison;
       }
     }
@@ -153,5 +151,4 @@ public class Hand {
       return typeComparison;
     }
   }
-
 }

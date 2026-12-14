@@ -7,6 +7,5 @@ public class Node {
   public Node(String value) {
 
     this.value = value;
-
   }
 }

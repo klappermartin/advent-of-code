@@ -11,15 +11,9 @@ public class Graph {
     this.adjacencyList = new HashMap<>();
   }
 
-
-
-
   public void addNode(Node node) {
     this.adjacencyList.put(node, new HashMap<>());
   }
-
-
-
 
   public void addEdge(Node parent, Node child, int distance) {
 

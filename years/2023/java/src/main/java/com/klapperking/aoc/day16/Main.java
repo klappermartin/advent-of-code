@@ -3,9 +3,8 @@ package com.klapperking.aoc.day16;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import java.util.HashMap;
-
+import java.util.List;
 
 public class Main {
   public static void main(String[] args) throws java.io.IOException {
@@ -72,7 +71,10 @@ public class Main {
       Integer[] currentPos = toVisit.get(toVisit.size() - 1);
       toVisit.remove(toVisit.size() - 1);
 
-      if (currentPos[0] < 0 || currentPos[0] >= grid.size() || currentPos[1] < 0 || currentPos[1] >= grid.get(0).length) {
+      if (currentPos[0] < 0
+          || currentPos[0] >= grid.size()
+          || currentPos[1] < 0
+          || currentPos[1] >= grid.get(0).length) {
         continue;
       }
 
@@ -95,7 +97,7 @@ public class Main {
       if (current.equals("/")) {
 
         switch (currentPos[2]) {
-          case 0 :
+          case 0:
             currentPos[0] -= 1;
             currentPos[2] = 2;
             break;
@@ -118,7 +120,7 @@ public class Main {
       } else if (current.equals("\\")) {
 
         switch (currentPos[2]) {
-          case 0 :
+          case 0:
             currentPos[0] += 1;
             currentPos[2] = 3;
             break;
@@ -138,7 +140,7 @@ public class Main {
 
         toVisit.add(currentPos);
 
-      // only do something if hitting the splitter, otherwise "." behaviour
+        // only do something if hitting the splitter, otherwise "." behaviour
       } else if (current.equals("|") && (currentPos[2] == 0 || currentPos[2] == 1)) {
 
         Integer[] option1 = currentPos.clone();

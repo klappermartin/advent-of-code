@@ -13,7 +13,6 @@ public class EnginePart {
 
   public void addDigit(int row, int col, String digitString) {
 
-
     this.rowIndex = row;
 
     if (colIndexleftBound == -1) {

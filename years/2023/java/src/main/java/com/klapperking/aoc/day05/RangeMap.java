@@ -10,5 +10,4 @@ public class RangeMap {
     this.sourceRange = new Range(sourceStart, sourceStart + length);
     this.destRange = new Range(destStart, destStart + length);
   }
-
 }

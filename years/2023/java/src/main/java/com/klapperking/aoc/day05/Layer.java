@@ -7,7 +7,7 @@ public class Layer {
   public String sourceName;
   public String destName;
 
-  private List<RangeMap> rangeMaps = new ArrayList<>();;
+  private List<RangeMap> rangeMaps = new ArrayList<>();
 
   public Layer(String sourceName, String destName) {
     this.sourceName = sourceName;
@@ -49,10 +49,10 @@ public class Layer {
         // intersection ranges to next layer directly
         if (intersection.end > intersection.start) {
 
-          Range mappedRange = new Range(
-            intersection.start - rangeMap.sourceRange.start + rangeMap.destRange.start,
-            intersection.end - rangeMap.sourceRange.start + rangeMap.destRange.start
-            );
+          Range mappedRange =
+              new Range(
+                  intersection.start - rangeMap.sourceRange.start + rangeMap.destRange.start,
+                  intersection.end - rangeMap.sourceRange.start + rangeMap.destRange.start);
 
           passThrough.add(mappedRange);
         }

@@ -1,15 +1,15 @@
 package com.klapperking.aoc.day02.solution.part02;
 
-import java.util.HashMap;
-
 import com.klapperking.aoc.day02.solution.part01.Part01Solution;
+import java.util.HashMap;
 
 public class Part02Solution {
 
   public static int powerOfMinimumCubesToGame(String lineContent) {
 
     // get Game info
-    HashMap<String, HashMap<String, HashMap<String, Integer>>> gameInfo = Part01Solution.parseLine(lineContent);
+    HashMap<String, HashMap<String, HashMap<String, Integer>>> gameInfo =
+        Part01Solution.parseLine(lineContent);
 
     HashMap<String, Integer> minimumValues = new HashMap<String, Integer>();
     minimumValues.put("red", 0);
@@ -17,7 +17,8 @@ public class Part02Solution {
     minimumValues.put("blue", 0);
 
     // find minimum value for each color per draw per game
-    for (HashMap.Entry<String, HashMap<String, HashMap<String, Integer>>> game : gameInfo.entrySet()) {
+    for (HashMap.Entry<String, HashMap<String, HashMap<String, Integer>>> game :
+        gameInfo.entrySet()) {
 
       HashMap<String, HashMap<String, Integer>> draws = game.getValue();
 

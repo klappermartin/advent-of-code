@@ -1,6 +1,5 @@
 package com.klapperking.aoc.day03;
 
-
 import com.klapperking.aoc.day03.solution.part01.Part01Solution;
 
 public class Main {

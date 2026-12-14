@@ -1,7 +1,7 @@
 package com.klapperking.aoc.day07;
 
-import java.util.*;
 import java.io.*;
+import java.util.*;
 
 public class Main {
   public static void main(String[] args) throws java.io.IOException {

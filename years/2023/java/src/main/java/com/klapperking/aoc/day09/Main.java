@@ -1,9 +1,9 @@
 package com.klapperking.aoc.day09;
 
 import java.io.InputStream;
-import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 public class Main {
   public static void main(String[] args) throws java.io.IOException {
@@ -13,7 +13,6 @@ public class Main {
   public static void solve(InputStream inputStream, boolean part1) {
     Day09Parser parser = new Day09Parser(inputStream);
     List<List<Long>> allReadings = parser.allReadings;
-
 
     long finalResult = 0;
     // part1
@@ -54,5 +53,4 @@ public class Main {
 
     System.out.println(finalResult);
   }
-
 }

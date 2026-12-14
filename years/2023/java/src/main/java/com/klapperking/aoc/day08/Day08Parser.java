@@ -19,8 +19,8 @@ public class Day08Parser {
   }
 
   public String[] getMoveInstructions() {
-      return moveInstructions;
-    }
+    return moveInstructions;
+  }
 
   public Graph getGraph() {
     return graph;

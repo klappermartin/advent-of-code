@@ -1,7 +1,7 @@
 package com.klapperking.aoc.day03.solution.part01;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Part01Solution {
   public static long solution(String input, boolean part1) {
@@ -37,7 +37,7 @@ public class Part01Solution {
 
           currentEnginePart.addDigit(rowIndex, colIndex, character);
 
-        // if not a digit and part exists, part is complete
+          // if not a digit and part exists, part is complete
         } else {
 
           if (currentEnginePart != null) {
@@ -51,7 +51,6 @@ public class Part01Solution {
 
           SpecialChar special = new SpecialChar(rowIndex, colIndex, character);
           specials.add(special);
-
         }
 
         colIndex += 1;
@@ -70,7 +69,9 @@ public class Part01Solution {
             continue;
           }
 
-          for (int colPos = part.colIndexleftBound - 1; colPos <= part.colIndexRightBound + 1; colPos++) {
+          for (int colPos = part.colIndexleftBound - 1;
+              colPos <= part.colIndexRightBound + 1;
+              colPos++) {
 
             if ((colPos < 0) || (colPos > lineLength)) {
               continue;
@@ -127,7 +128,6 @@ public class Part01Solution {
                     gear.add(part);
                     break;
                   }
-
                 }
               }
             }
@@ -135,7 +135,9 @@ public class Part01Solution {
         }
 
         if (gear.size() == 2) {
-          result += (Integer.parseInt(gear.get(0).numberString) * Integer.parseInt(gear.get(1).numberString));
+          result +=
+              (Integer.parseInt(gear.get(0).numberString)
+                  * Integer.parseInt(gear.get(1).numberString));
         }
         gear = new ArrayList<>();
       }

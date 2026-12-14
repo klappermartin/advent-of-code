@@ -17,7 +17,8 @@ public class Part01Solution {
     possible.put("blue", 14);
 
     // if the game is possible, return its id, otherwise 0
-    for (HashMap.Entry<String, HashMap<String, HashMap<String, Integer>>> game : gameInfo.entrySet()) {
+    for (HashMap.Entry<String, HashMap<String, HashMap<String, Integer>>> game :
+        gameInfo.entrySet()) {
 
       gameId = Integer.parseInt(game.getKey());
 
@@ -40,15 +41,18 @@ public class Part01Solution {
     return gameId;
   }
 
-  public static HashMap<String, HashMap<String, HashMap<String, Integer>>> parseLine(String lineContent) {
+  public static HashMap<String, HashMap<String, HashMap<String, Integer>>> parseLine(
+      String lineContent) {
 
-    HashMap<String, HashMap<String, HashMap<String, Integer>>> gameInfo = new HashMap<String, HashMap<String, HashMap<String, Integer>>>();
+    HashMap<String, HashMap<String, HashMap<String, Integer>>> gameInfo =
+        new HashMap<String, HashMap<String, HashMap<String, Integer>>>();
 
     // Get GameId and gameInfo
     String[] idInfoSplit = lineContent.split(":");
     String gameId = idInfoSplit[0].replaceAll("[^0-9]", "");
     String[] gameResults = idInfoSplit[1].split(";");
-    HashMap<String, HashMap<String, Integer>> drawInfo = new HashMap<String, HashMap<String, Integer>>();
+    HashMap<String, HashMap<String, Integer>> drawInfo =
+        new HashMap<String, HashMap<String, Integer>>();
 
     int drawCount = 0;
     for (String gameDraw : gameResults) {

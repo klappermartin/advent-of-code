@@ -1,7 +1,7 @@
 package com.klapperking.aoc.day05;
 
-import java.util.*;
 import java.io.*;
+import java.util.*;
 
 public class Main {
   public static void main(String[] args) throws java.io.IOException {
@@ -44,6 +44,5 @@ public class Main {
     }
 
     System.out.println(result);
-
   }
 }

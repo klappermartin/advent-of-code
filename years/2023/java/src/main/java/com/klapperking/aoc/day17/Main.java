@@ -3,8 +3,8 @@ package com.klapperking.aoc.day17;
 import java.io.InputStream;
 import java.util.HashSet;
 import java.util.LinkedList;
-import java.util.Set;
 import java.util.Map;
+import java.util.Set;
 
 public class Main {
   public static void main(String[] args) throws java.io.IOException {
@@ -28,7 +28,7 @@ public class Main {
 
       if (node.equals(end)) {
 
-        for (Node pathNode : node.shortestPath){
+        for (Node pathNode : node.shortestPath) {
 
           if (!pathNode.equals(start)) {
             result += pathNode.distance;
@@ -38,7 +38,6 @@ public class Main {
     }
     System.out.println(result);
   }
-
 
   private static Node getLowestDistanceNode(Set<Node> unsettledNodes) {
 
@@ -61,9 +60,6 @@ public class Main {
     return lowestDistanceNode;
   }
 
-
-
-
   private static void calculateMinDistance(Node node, int edgeWeight, Node source) {
 
     if (source.distance + edgeWeight < node.distance) {
@@ -72,7 +68,6 @@ public class Main {
         node.distance = edgeWeight;
       } else {
         node.distance += edgeWeight;
-
       }
 
       LinkedList<Node> shortestPath = new LinkedList<>(source.shortestPath);
@@ -80,8 +75,6 @@ public class Main {
       node.shortestPath = shortestPath;
     }
   }
-
-
 
   public static Graph dijkstra(Graph graph, Node startNode) {
 
@@ -103,7 +96,6 @@ public class Main {
           calculateMinDistance(adjacentNode, edgeWeight, current);
           unsettled.add(adjacentNode);
         }
-
       }
       settled.add(current);
     }

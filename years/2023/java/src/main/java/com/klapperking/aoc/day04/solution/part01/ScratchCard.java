@@ -1,7 +1,7 @@
 package com.klapperking.aoc.day04.solution.part01;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class ScratchCard {
 
@@ -23,7 +23,6 @@ public class ScratchCard {
     return new ScratchCard(copyInstance.id);
   }
 
-
   public void addWinningNumber(int winningNumber) {
     this.winningNumbers.add(winningNumber);
   }
@@ -37,7 +36,6 @@ public class ScratchCard {
       this.matches++;
       updateScore();
     }
-
   }
 
   private void updateScore() {

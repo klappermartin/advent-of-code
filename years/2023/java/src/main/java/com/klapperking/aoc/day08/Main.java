@@ -23,6 +23,5 @@ public class Main {
       BigInteger stepCounter = Part02Solution.solution(graph, moves);
       System.out.println(stepCounter);
     }
-
   }
 }
