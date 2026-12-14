@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"container/heap"
 	"fmt"
 	"io"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type State struct {
@@ -16,10 +15,10 @@ type State struct {
 
 type PriorityQueue []*State
 
-func (pq PriorityQueue) Len() int { return len(pq) }
+func (pq *PriorityQueue) Len() int { return len(*pq) }
 
-func (pq PriorityQueue) Less(i, j int) bool {
-	return pq[i].cost < pq[j].cost
+func (pq *PriorityQueue) Less(i, j int) bool {
+	return (*pq)[i].cost < (*pq)[j].cost
 }
 
 func (pq *PriorityQueue) Swap(i, j int) {
@@ -27,7 +26,15 @@ func (pq *PriorityQueue) Swap(i, j int) {
 }
 
 func (pq *PriorityQueue) Push(x interface{}) {
-	*pq = append(*pq, x.(*State))
+	*pq = append(*pq, mustState(x))
+}
+
+func mustState(x any) *State {
+	state, ok := x.(*State)
+	if !ok {
+		panic("priority queue expects *State")
+	}
+	return state
 }
 
 func (pq *PriorityQueue) Pop() interface{} {
@@ -45,8 +52,7 @@ var directions = [][2]int{
 	{0, -1}, // west
 }
 
-func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) int {
-
+func dijkstraSchmijkstra(grid [][]string, start, target [2]int) int {
 	startX, startY, targetX, targetY := start[0], start[1], target[0], target[1]
 
 	// min-heap for positions
@@ -58,7 +64,7 @@ func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) int {
 
 	for queue.Len() > 0 {
 
-		current := heap.Pop(queue).(*State)
+		current := mustState(heap.Pop(queue))
 
 		// stop if path is found
 		if current.x == targetX && current.y == targetY {
@@ -95,7 +101,7 @@ func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) int {
 	return 0
 }
 
-func part2dickstra(grid [][]string, start [2]int, target [2]int) (int, map[[3]int]int, [3]int) {
+func part2dickstra(grid [][]string, start, target [2]int) (int, map[[3]int]int, [3]int) {
 	startX, startY, targetX, targetY := start[0], start[1], target[0], target[1]
 
 	// min-heap for positions
@@ -107,7 +113,7 @@ func part2dickstra(grid [][]string, start [2]int, target [2]int) (int, map[[3]in
 	visited := make(map[[3]int]int)
 
 	for queue.Len() > 0 {
-		current := heap.Pop(queue).(*State)
+		current := mustState(heap.Pop(queue))
 
 		// stop if path is found
 		if current.x == targetX && current.y == targetY {
@@ -197,7 +203,6 @@ func findBestPositions(lowestCost int, target [2]int, visited map[[3]int]int, ta
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 
 	grid := [][]string{}
@@ -223,7 +228,7 @@ func solve(file io.Reader, part2 bool) {
 		rowCount++
 	}
 
-	result := 0
+	var result int
 	if part2 {
 		lowestCost, visited, finalTarget := part2dickstra(grid, pos, target)
 

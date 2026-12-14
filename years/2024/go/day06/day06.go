@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"log"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
@@ -29,13 +28,14 @@ func solve(file io.Reader, part2 bool) {
 	for scanner.Scan() {
 		text := strings.Split(scanner.Text(), "")
 		for col, c := range text {
-			if c == "v" {
+			switch c {
+			case "v":
 				x, y, dir = row, col, 0
-			} else if c == "^" {
+			case "^":
 				x, y, dir = row, col, 1
-			} else if c == "<" {
+			case "<":
 				x, y, dir = row, col, 2
-			} else if c == ">" {
+			case ">":
 				x, y, dir = row, col, 3
 			}
 
@@ -71,7 +71,6 @@ func solve(file io.Reader, part2 bool) {
 	}
 
 	moveGuard := func() {
-
 		switch dir {
 		case 0:
 			x++

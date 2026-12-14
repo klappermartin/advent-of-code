@@ -1,20 +1,18 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"log"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewReader(file)
 
 	input, err := scanner.ReadString('\n')
@@ -27,12 +25,11 @@ func solve(file io.Reader, part2 bool) {
 	// convert all strings to int64
 	numbers := make([]int, len(numStrings))
 	for i, str := range numStrings {
-		num, _ := strconv.Atoi(str)
-		numbers[i] = num
+		numbers[i] = aoc.Must(strconv.Atoi(str))
 	}
 
 	lastToFill := 0
-	fileId := 0
+	fileID := 0
 	fillNumsP1 := []int{}
 	fillNumsP2 := [][2]string{}
 	res := []int{}
@@ -45,26 +42,26 @@ func solve(file io.Reader, part2 bool) {
 		if isFileNumber {
 			if part2 {
 				var newNum strings.Builder
-				for j := 0; j < num; j++ {
-					newNum.WriteString(strconv.Itoa(fileId))
+				for range num {
+					newNum.WriteString(strconv.Itoa(fileID))
 				}
 
-				fillNumsP2 = append(fillNumsP2, [2]string{newNum.String(), strconv.Itoa(fileId)})
+				fillNumsP2 = append(fillNumsP2, [2]string{newNum.String(), strconv.Itoa(fileID)})
 			}
 
-			for count := 0; count < num; count++ {
+			for range num {
 				if !part2 {
-					fillNumsP1 = append(fillNumsP1, fileId)
+					fillNumsP1 = append(fillNumsP1, fileID)
 				}
-				res = append(res, fileId)
+				res = append(res, fileID)
 				lastToFill++
 			}
-			fileId++
+			fileID++
 		} else {
 			if part2 {
 				empties = append(empties, [2]int{lastToFill, num})
 			}
-			for count := 0; count < num; count++ {
+			for range num {
 				if !part2 {
 					empties = append(empties, [2]int{lastToFill, num})
 				}
@@ -76,7 +73,7 @@ func solve(file io.Reader, part2 bool) {
 
 	fillIdx := 0
 	if part2 {
-		for i := 0; i < len(empties); i++ {
+		for i := range empties {
 			fillIdx = 0
 
 			emptyStartIndex := empties[i][0]
@@ -89,7 +86,7 @@ func solve(file io.Reader, part2 bool) {
 				fillSize := len(fillCandidate[0])
 
 				if emptySize >= fillSize {
-					for j := 0; j < fillSize; j++ {
+					for j := range fillSize {
 						res[emptyStartIndex] = int(fillCandidate[0][j] - '0')
 						emptyStartIndex++
 						emptySize--
@@ -104,12 +101,11 @@ func solve(file io.Reader, part2 bool) {
 						if end > len(fillCandidate[0]) {
 							end = len(fillCandidate[0])
 						}
-						new, _ := strconv.Atoi(fillCandidate[0][o:end])
-						removals = append(removals, new)
+						removals = append(removals, aoc.Must(strconv.Atoi(fillCandidate[0][o:end])))
 					}
 
 					removalCount := 0
-					for i := 0; i < len(removals); i++ {
+					for i := range removals {
 						for j := len(res) - 1; j >= 0; j-- {
 							if res[j] == removals[i] && removalCount < len(removals) {
 								removalCount++
@@ -123,7 +119,7 @@ func solve(file io.Reader, part2 bool) {
 			}
 		}
 	} else {
-		for i := 0; i < lastToFill; i++ {
+		for i := range lastToFill {
 			if res[i] == -1 {
 				res[i] = fillNumsP1[len(fillNumsP1)-1-fillIdx]
 				fillIdx++

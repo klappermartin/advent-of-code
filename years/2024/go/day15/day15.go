@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"log"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
@@ -51,16 +50,17 @@ func solve(file io.Reader, part2 bool) {
 	}
 
 	// for each step, check the direcoitn and if there is space between next # and the boxes
-	for i := 0; i < len(steps); i++ {
+	for i := range steps {
 		step := steps[i]
 
 		direction := [2]int{0, 1}
 
-		if step == "<" {
+		switch step {
+		case "<":
 			direction = [2]int{0, -1}
-		} else if step == "^" {
+		case "^":
 			direction = [2]int{-1, 0}
-		} else if step == "v" {
+		case "v":
 			direction = [2]int{1, 0}
 		}
 
@@ -105,8 +105,8 @@ func solve(file io.Reader, part2 bool) {
 	}
 
 	result := 0
-	for i := 0; i < len(grid[0]); i++ {
-		for j := 0; j < len(grid[1]); j++ {
+	for i := range len(grid[0]) {
+		for j := range len(grid[1]) {
 			if grid[i][j] == "O" {
 				result += 100*i + j
 			}

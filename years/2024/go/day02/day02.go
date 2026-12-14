@@ -1,6 +1,7 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
@@ -9,13 +10,11 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 // asc = true, desc = false
-func isLevelValidPart1(a int, b int, order bool) bool {
-	diff := 0
+func isLevelValidPart1(a, b int, order bool) bool {
+	var diff int
 	if order {
 		diff = b - a
 	} else {
@@ -38,7 +37,7 @@ func isReportSafePart1(levels []int) bool {
 		return false
 	}
 
-	for i := 0; i < len(levels)-1; i++ {
+	for i := range len(levels) - 1 {
 		current := levels[i]
 		next := levels[i+1]
 		if !isLevelValidPart1(current, next, order) {
@@ -50,7 +49,6 @@ func isReportSafePart1(levels []int) bool {
 }
 
 func isReportSafePart2(levels []int) bool {
-
 	sortedLevels := make([]int, len(levels))
 	copy(sortedLevels, levels)
 	sort.Ints(sortedLevels)
@@ -65,7 +63,7 @@ func isReportSafePart2(levels []int) bool {
 		return false
 	}
 
-	for i := 0; i < len(levels)-1; i++ {
+	for i := range len(levels) - 1 {
 		current := levels[i]
 		next := levels[i+1]
 		if math.Abs(float64(current-next)) < 1 || math.Abs(float64(current-next)) > 3 {
@@ -78,18 +76,17 @@ func isReportSafePart2(levels []int) bool {
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 
 	count := 0
 	for scanner.Scan() {
 
 		plainText := scanner.Text()
-		split := strings.Split(plainText, " ")
+		split := strings.Fields(plainText)
 
 		intArray := make([]int, len(split))
 		for i, v := range split {
-			intArray[i], _ = strconv.Atoi(v)
+			intArray[i] = aoc.Must(strconv.Atoi(v))
 		}
 
 		if part2 {
@@ -99,7 +96,7 @@ func solve(file io.Reader, part2 bool) {
 				continue
 			}
 
-			for i := 0; i < len(intArray); i++ {
+			for i := range intArray {
 				subArray := make([]int, len(intArray)-1)
 
 				copy(subArray, intArray[:i])

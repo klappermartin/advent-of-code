@@ -36,7 +36,7 @@ func solvePart2(file io.Reader) {
 	}
 
 	sum := 0
-	for i := 0; i < len(leftList); i++ {
+	for i := range leftList {
 		compLeft := leftList[i]
 		countRight, ok := rightMap[strconv.Itoa(compLeft)]
 

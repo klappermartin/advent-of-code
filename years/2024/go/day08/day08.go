@@ -1,12 +1,11 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type antinodeSet map[[2]int]struct{}
@@ -15,14 +14,13 @@ func (s antinodeSet) add(antinode [2]int) {
 	s[antinode] = struct{}{}
 }
 
-func isInBounds(newPosX int, newPosY int, rowSize int, colSize int) bool {
+func isInBounds(newPosX, newPosY, rowSize, colSize int) bool {
 	return newPosX >= 0 && newPosX < rowSize && newPosY >= 0 && newPosY < colSize
 }
 
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 
 	locations := make(map[string][][2]int)

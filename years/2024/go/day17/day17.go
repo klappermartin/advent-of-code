@@ -1,14 +1,13 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"reflect"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func getComboOperand(operand int, registers map[string]int64) int64 {
@@ -45,14 +44,14 @@ func runProgram(instructionPointer int, program []int, registers map[string]int6
 		} else if opCode == 2 { // bst
 			registers["B"] = operandCombo & 0b111
 		} else if opCode == 3 { // jnz
-			if !(registers["A"] == 0) {
+			if registers["A"] != 0 {
 				instructionPointer = operandLiteral
 				continue
 			}
 		} else if opCode == 4 { // bxc
 			registers["B"] = registers["B"] ^ registers["C"]
 		} else if opCode == 5 { // out
-			programOutput = append(programOutput, strconv.Itoa(int(int64(operandCombo)&0b111)))
+			programOutput = append(programOutput, strconv.Itoa(int(operandCombo&0b111)))
 		} else if opCode == 6 { // bdv
 			registers["B"] = registers["A"] / (1 << operandCombo)
 		} else if opCode == 7 { // cdv
@@ -67,7 +66,6 @@ func runProgram(instructionPointer int, program []int, registers map[string]int6
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 	registers := map[string]int64{}
 	program := []int{}
@@ -84,7 +82,7 @@ func solve(file io.Reader, part2 bool) {
 		if !isProgram {
 			split := strings.Split(fullLine, ":")
 			register, initStr := strings.Fields(split[0])[1], strings.Trim(split[1], " ")
-			initVal, _ := strconv.ParseInt(initStr, 0, 64)
+			initVal := aoc.Must(strconv.ParseInt(initStr, 0, 64))
 
 			registers[register] = initVal
 
@@ -92,8 +90,8 @@ func solve(file io.Reader, part2 bool) {
 			instructions := strings.Split(strings.Fields(fullLine)[1], ",")
 
 			for i := 0; i < len(instructions)-1; i += 2 {
-				opcode, _ := strconv.Atoi(instructions[i])
-				instr, _ := strconv.Atoi(instructions[i+1])
+				opcode := aoc.Must(strconv.Atoi(instructions[i]))
+				instr := aoc.Must(strconv.Atoi(instructions[i+1]))
 
 				program = append(program, opcode)
 				program = append(program, instr)
@@ -118,7 +116,6 @@ func solve(file io.Reader, part2 bool) {
 		// only keep the smallest one and discard the rest
 		fmt.Println(solvePart2(program))
 	}
-
 }
 
 func solvePart2(program []int) int64 {
@@ -129,12 +126,12 @@ func solvePart2(program []int) int64 {
 	}
 
 	possibles := []int64{0}
-	for i := 0; i < len(program); i++ {
+	for i := range program {
 		nextPossibles := []int64{}
 
 		for _, possible := range possibles {
-			for j := int64(0); j < 8; j++ {
-				next := int64(possible*8 + j)
+			for j := range int64(8) {
+				next := possible*8 + j
 				result := runProgram(0, program, map[string]int64{"A": next, "B": 0, "C": 0})
 
 				// FIXME: Ass.

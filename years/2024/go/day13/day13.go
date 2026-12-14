@@ -1,14 +1,13 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"math"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type StepInfo struct {
@@ -22,7 +21,6 @@ func canBeCastToIntWithoutDecimals(f float64) bool {
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 	rowCount := 1
 	parsedBlocks := 0
@@ -45,12 +43,12 @@ func solve(file io.Reader, part2 bool) {
 		if lineNum == 1 || lineNum == 2 {
 			for i, buttonInfo := range strings.Split(lineStrings[1], ",") {
 				stepStrings := strings.Split(buttonInfo, "+")
-				stepSize, _ := strconv.Atoi(stepStrings[1])
-				steps[i] = stepSize
+				steps[i] = aoc.Must(strconv.Atoi(stepStrings[1]))
 			}
-			if lineNum == 1 {
+			switch lineNum {
+			case 1:
 				currentSteps[0] = steps
-			} else if lineNum == 2 {
+			case 2:
 				currentSteps[1] = steps
 			}
 
@@ -58,8 +56,7 @@ func solve(file io.Reader, part2 bool) {
 			prizePos := [2]int{}
 			for i, buttonInfo := range strings.Split(lineStrings[1], ",") {
 				stepStrings := strings.Split(buttonInfo, "=")
-				prizePosPart, _ := strconv.Atoi(stepStrings[1])
-				prizePos[i] = prizePosPart
+				prizePos[i] = aoc.Must(strconv.Atoi(stepStrings[1]))
 			}
 
 			stepInfo[parsedBlocks] = StepInfo{currentSteps[0], currentSteps[1], prizePos}

@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"fmt"
 	"io"
 	"log"
 	"regexp"
 	"strconv"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
@@ -22,11 +21,11 @@ func solve(file io.Reader, part2 bool) {
 
 	if part2 {
 		// Clean up this mess
-		fileContent := "do()" + fileContent
+		fileContent = "do()" + fileContent
 		mulMatchIndeces := regexp.MustCompile(`mul\(\d*,\d*\)`).FindAllStringIndex(fileContent, -1)
 		instructionMatchIndeces := regexp.MustCompile(`do\(\)|don't\(\)`).FindAllStringIndex(fileContent, -1)
 
-		for i := 0; i < len(instructionMatchIndeces); i++ {
+		for i := range instructionMatchIndeces {
 			currentInstructionIndeces := instructionMatchIndeces[i]
 
 			nextInstructionIndeces := []int{len(fileContent) - 1, len(fileContent) - 1}
@@ -46,8 +45,8 @@ func solve(file io.Reader, part2 bool) {
 
 			for _, match := range rangeMatches {
 				numbers := regexp.MustCompile(`\d+`).FindAllString(match, -1)
-				num1, _ := strconv.Atoi(numbers[0])
-				num2, _ := strconv.Atoi(numbers[1])
+				num1 := aoc.Must(strconv.Atoi(numbers[0]))
+				num2 := aoc.Must(strconv.Atoi(numbers[1]))
 				result += num1 * num2
 			}
 		}
@@ -55,8 +54,8 @@ func solve(file io.Reader, part2 bool) {
 		matches := regexp.MustCompile(`mul\((\d+),(\d+)\)`).FindAllSubmatch(content, -1)
 
 		for _, match := range matches {
-			num1, _ := strconv.Atoi(string(match[1]))
-			num2, _ := strconv.Atoi(string(match[2]))
+			num1 := aoc.Must(strconv.Atoi(string(match[1])))
+			num2 := aoc.Must(strconv.Atoi(string(match[2])))
 			result += num1 * num2
 		}
 	}

@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func canBuildTarget(target int64, numbers []int64, current int64, i int, part2 bool) bool {
@@ -27,8 +26,8 @@ func canBuildTarget(target int64, numbers []int64, current int64, i int, part2 b
 
 	if part2 {
 		concat := strconv.FormatInt(current, 10) + strconv.FormatInt(nextNum, 10)
-		concatNum, _ := strconv.ParseInt(concat, 10, 64)
-		return canBuildTarget(target, numbers, concatNum, i+1, part2)
+		concatNum, err := strconv.ParseInt(concat, 10, 64)
+		return err == nil && canBuildTarget(target, numbers, concatNum, i+1, part2)
 	}
 	return false
 }
@@ -36,17 +35,16 @@ func canBuildTarget(target int64, numbers []int64, current int64, i int, part2 b
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 	var result int64 = 0
 	for scanner.Scan() {
 
 		text := strings.Split(scanner.Text(), ":")
-		target, _ := strconv.ParseInt(text[0], 10, 64)
+		target := aoc.Must(strconv.ParseInt(text[0], 10, 64))
 
 		numbers := []int64{}
 		for _, num := range strings.Fields(text[1]) {
-			converted, _ := strconv.ParseInt(num, 10, 64)
+			converted := aoc.Must(strconv.ParseInt(num, 10, 64))
 			numbers = append(numbers, converted)
 		}
 

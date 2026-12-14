@@ -1,14 +1,13 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"sort"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type Position struct {
@@ -58,8 +57,8 @@ func findReachableNinesWithPaths(start Position, grid [][]int) int {
 	ways[start] = 1
 
 	positions := []Position{}
-	for x := 0; x < len(grid); x++ {
-		for y := 0; y < len(grid[0]); y++ {
+	for x := range grid {
+		for y := range len(grid[0]) {
 			positions = append(positions, Position{x: x, y: y})
 		}
 	}
@@ -96,7 +95,6 @@ func findReachableNinesWithPaths(start Position, grid [][]int) int {
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 	grid := [][]int{}
 	zeros := [][]int{}
@@ -105,8 +103,8 @@ func solve(file io.Reader, part2 bool) {
 	for scanner.Scan() {
 		lineStrings := strings.Split(scanner.Text(), "")
 		numbers := []int{}
-		for j := 0; j < len(lineStrings); j++ {
-			num, _ := strconv.Atoi(lineStrings[j])
+		for j := range lineStrings {
+			num := aoc.Must(strconv.Atoi(lineStrings[j]))
 
 			if num == 0 {
 				zeros = append(zeros, []int{i, j})

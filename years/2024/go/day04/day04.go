@@ -1,15 +1,14 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
-func validDirection(i int, j int, nRows int, nCols int) bool {
+func validDirection(i, j, nRows, nCols int) bool {
 	if i >= 0 && i < nRows && j >= 0 && j < nCols {
 		return true
 	}
@@ -19,7 +18,6 @@ func validDirection(i int, j int, nRows int, nCols int) bool {
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	scanner := bufio.NewScanner(file)
 	grid := make([][]string, 0)
 	for scanner.Scan() {
@@ -30,9 +28,9 @@ func solve(file io.Reader, part2 bool) {
 
 	directions := [8][2]int{{0, 1}, {1, 0}, {0, -1}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}}
 
-	collectWord := func(i int, j int, dirMoveX int, dirMoveY int) string {
+	collectWord := func(i, j, dirMoveX, dirMoveY int) string {
 		word := ""
-		for k := 0; k < 4; k++ {
+		for range 4 {
 			if !validDirection(i, j, nRows, nCols) {
 				break
 			}
@@ -43,7 +41,7 @@ func solve(file io.Reader, part2 bool) {
 		return word
 	}
 
-	findX := func(i int, j int) bool {
+	findX := func(i, j int) bool {
 		toCheckPrimary := [3][2]int{{-1, -1}, {0, 0}, {1, 1}}
 		toCheckSecondary := [3][2]int{{-1, 1}, {0, 0}, {1, -1}}
 
@@ -73,8 +71,8 @@ func solve(file io.Reader, part2 bool) {
 	}
 
 	count := 0
-	for i := 0; i < nRows; i++ {
-		for j := 0; j < nCols; j++ {
+	for i := range nRows {
+		for j := range nCols {
 			if part2 && grid[i][j] == "A" {
 				if findX(i, j) {
 					count++

@@ -1,13 +1,12 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"slices"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type Position struct {
@@ -41,7 +40,6 @@ func findAmountOfSides(garden []Position) int {
 
 			// node is on the edge, add to map for which side the edge is on
 			if !slices.Contains(garden, neighborPos) {
-
 				// if its a horizontal edge, add to horizontal
 				if i%2 == 0 {
 					if horizontalSides[position.x] == nil {
@@ -62,7 +60,7 @@ func findAmountOfSides(garden []Position) int {
 
 	/*
 	   for both horizontal and vertical sides, i.e. every column and every row
-	   find the amount of continuos segments for both sides that edges can be on
+	   find the amount of continuous segments for both sides that edges can be on
 
 	   this can be done by getting all edges for both sides of each row or column
 	   sorting them ascending and then seeing how many segments there are
@@ -70,7 +68,7 @@ func findAmountOfSides(garden []Position) int {
 
 	for _, row := range horizontalSides {
 		for _, sideDirection := range row {
-			slices.SortFunc(sideDirection, func(a Position, b Position) int {
+			slices.SortFunc(sideDirection, func(a, b Position) int {
 				if a.y > b.y {
 					return 1
 				} else if a.y < b.y {
@@ -79,7 +77,7 @@ func findAmountOfSides(garden []Position) int {
 				return 0
 			})
 
-			// count the number of continous segments
+			// count the number of continuous segments
 			sides := 1
 			for i := 1; i < len(sideDirection); i++ {
 				if sideDirection[i].y > sideDirection[i-1].y+1 {
@@ -92,7 +90,7 @@ func findAmountOfSides(garden []Position) int {
 
 	for _, row := range verticalSides {
 		for _, sideDirection := range row {
-			slices.SortFunc(sideDirection, func(a Position, b Position) int {
+			slices.SortFunc(sideDirection, func(a, b Position) int {
 				if a.x > b.x {
 					return 1
 				} else if a.x < b.x {
@@ -101,7 +99,7 @@ func findAmountOfSides(garden []Position) int {
 				return 0
 			})
 
-			// count the number of continous segments
+			// count the number of continuous segments
 			sides := 1
 			for i := 1; i < len(sideDirection); i++ {
 				if sideDirection[i].x > sideDirection[i-1].x+1 {
@@ -116,7 +114,6 @@ func findAmountOfSides(garden []Position) int {
 }
 
 func findAmountOfEdges(garden []Position) int {
-
 	directions := [][2]int{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}
 	edges := 0
 
@@ -168,8 +165,7 @@ func solve(file io.Reader, part2 bool) {
 
 	// heavy closure abuse
 	var getGarden func(Position, Position)
-	getGarden = func(position Position, previousPosition Position) {
-
+	getGarden = func(position, previousPosition Position) {
 		doesNotBelongToGardenAnymore := grid[position.x][position.y] != grid[previousPosition.x][previousPosition.y]
 		// if node not part of garden or has been seen already, return
 		if doesNotBelongToGardenAnymore || seenPositions.has(position) {
@@ -192,8 +188,8 @@ func solve(file io.Reader, part2 bool) {
 		}
 	}
 
-	for row := 0; row < gridSize; row++ {
-		for col := 0; col < gridSize; col++ {
+	for row := range gridSize {
+		for col := range gridSize {
 			gridPos := Position{row, col}
 
 			// if position has been consumed, skip

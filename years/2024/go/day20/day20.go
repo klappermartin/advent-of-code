@@ -1,27 +1,25 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"container/heap"
 	"fmt"
 	"io"
 	"log"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 type State struct {
 	cost, x, y, direction int
-	history               [][2]int
 }
 
 type PriorityQueue []*State
 
-func (pq PriorityQueue) Len() int { return len(pq) }
+func (pq *PriorityQueue) Len() int { return len(*pq) }
 
-func (pq PriorityQueue) Less(i, j int) bool {
-	return pq[i].cost < pq[j].cost
+func (pq *PriorityQueue) Less(i, j int) bool {
+	return (*pq)[i].cost < (*pq)[j].cost
 }
 
 func (pq *PriorityQueue) Swap(i, j int) {
@@ -29,7 +27,15 @@ func (pq *PriorityQueue) Swap(i, j int) {
 }
 
 func (pq *PriorityQueue) Push(x interface{}) {
-	*pq = append(*pq, x.(*State))
+	*pq = append(*pq, mustState(x))
+}
+
+func mustState(x any) *State {
+	state, ok := x.(*State)
+	if !ok {
+		panic("priority queue expects *State")
+	}
+	return state
 }
 
 func (pq *PriorityQueue) Pop() interface{} {
@@ -47,24 +53,23 @@ var directions = [][2]int{
 	{0, -1}, // west
 }
 
-func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) (int, [][2]int) {
-
+func dijkstraSchmijkstra(grid [][]string, start, target [2]int) int {
 	startX, startY, targetX, targetY := start[0], start[1], target[0], target[1]
 
 	// min-heap for positions
 	queue := &PriorityQueue{}
 	heap.Init(queue)
-	heap.Push(queue, &State{cost: 0, x: startX, y: startY, direction: 0, history: [][2]int{}})
+	heap.Push(queue, &State{cost: 0, x: startX, y: startY, direction: 0})
 
 	visited := make(map[[3]int]bool)
 
 	for queue.Len() > 0 {
 
-		current := heap.Pop(queue).(*State)
+		current := mustState(heap.Pop(queue))
 
 		// stop if path is found
 		if current.x == targetX && current.y == targetY {
-			return current.cost, append(current.history, [2]int{current.x, current.y})
+			return current.cost
 		}
 
 		// if already visited, don't treat again
@@ -80,10 +85,7 @@ func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) (int, [][
 			if grid[newX][newY] != "#" {
 				totalCost := current.cost + 1
 
-				newHistory := append([][2]int(nil), current.history...)
-				newHistory = append(newHistory, [2]int{current.x, current.y})
-
-				heap.Push(queue, &State{cost: totalCost, x: newX, y: newY, direction: newDirection, history: newHistory})
+				heap.Push(queue, &State{cost: totalCost, x: newX, y: newY, direction: newDirection})
 			}
 		}
 		// mark position as seen
@@ -91,7 +93,7 @@ func dijkstraSchmijkstra(grid [][]string, start [2]int, target [2]int) (int, [][
 	}
 
 	// if there is no path, result is 0
-	return 0, [][2]int{}
+	return 0
 }
 
 func doubleWalls(grid [][]string) [][2][2]int {
@@ -196,12 +198,12 @@ func solve(file io.Reader, part2 bool) {
 		}
 
 		result := 0
-		original, _ := dijkstraSchmijkstra(grid, start, target)
+		original := dijkstraSchmijkstra(grid, start, target)
 		singleWalls, doubleWalls := allSingularWalls(grid), doubleWalls(grid)
 
 		for _, single := range singleWalls {
 			grid[single[0]][single[1]] = "."
-			newPathLength, _ := dijkstraSchmijkstra(grid, start, target)
+			newPathLength := dijkstraSchmijkstra(grid, start, target)
 			if newPathLength < original {
 				result += 1
 			}
@@ -215,7 +217,7 @@ func solve(file io.Reader, part2 bool) {
 			grid[double[0][0]][double[0][1]] = "."
 			grid[double[1][0]][double[1][1]] = "."
 
-			newPathLength, _ := dijkstraSchmijkstra(grid, start, target)
+			newPathLength := dijkstraSchmijkstra(grid, start, target)
 			if newPathLength < original {
 				result += 1
 			}
@@ -228,72 +230,4 @@ func solve(file io.Reader, part2 bool) {
 		fmt.Println(result)
 
 	}
-}
-
-// can't b
-func longestBalanced(s string) int {
-	biggestPossible := len(s) - 1
-	done := false
-
-	for !done {
-		if biggestPossible == 1 {
-			break
-		}
-
-		// slide window, check if the condition is true for it
-		for i := 0; i < (len(s) - biggestPossible); i++ {
-			isBalanced := true
-			window := s[i : i+biggestPossible]
-
-			// populate balanced map
-			charsCount := make(map[byte]int)
-			for j := 0; j < len(window); j++ {
-				char := window[j]
-				existing, ok := charsCount[char]
-				if ok {
-					charsCount[char] = existing + 1
-				} else {
-					charsCount[char] = 1
-				}
-			}
-
-			var values []int
-			for _, value := range charsCount {
-				values = append(values, value)
-			}
-
-			for k := 1; k < len(values); k++ {
-				if values[k] != values[0] {
-					isBalanced = false
-					break
-				}
-			}
-
-			if isBalanced == true {
-				done = true
-				break
-			}
-		}
-
-		// no balanced substrings for windows, decrease window size
-		biggestPossible = biggestPossible - 1
-	}
-
-	return biggestPossible
-}
-
-func getConcatenation(nums []int) []int {
-	solution := make([]int, 0, len(nums)*2)
-	offset := len(nums) / 2
-	if len(nums)%2 != 0 {
-		offset += 1
-	}
-
-	for i, num := range nums {
-		println(i, num)
-		solution[i] = num
-		solution[i+offset] = num
-	}
-
-	return solution
 }

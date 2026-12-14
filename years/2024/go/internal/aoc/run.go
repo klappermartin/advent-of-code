@@ -1,3 +1,4 @@
+// Package aoc provides the shared input and part-selection helpers.
 package aoc
 
 import (
@@ -6,6 +7,14 @@ import (
 	"log"
 	"os"
 )
+
+// Must returns a parsed input value or stops on malformed puzzle data.
+func Must[T any](value T, err error) T {
+	if err != nil {
+		log.Fatal(err)
+	}
+	return value
+}
 
 func Sample() bool { return os.Getenv("AOC_SAMPLE") == "1" }
 

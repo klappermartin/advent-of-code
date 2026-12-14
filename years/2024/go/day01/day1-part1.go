@@ -1,6 +1,7 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
@@ -8,8 +9,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
@@ -43,7 +42,7 @@ func solve(file io.Reader, part2 bool) {
 	sort.Ints(rightList)
 
 	sum := 0
-	for i := 0; i < len(leftList); i++ {
+	for i := range leftList {
 		compLeft := leftList[i]
 		compRight := rightList[i]
 

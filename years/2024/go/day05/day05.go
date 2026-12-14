@@ -1,20 +1,18 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"slices"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	parseRules := true
 	rules := make(map[int][]int)
 	updates := [][]int{}
@@ -29,8 +27,8 @@ func solve(file io.Reader, part2 bool) {
 
 		if parseRules {
 			split := strings.Split(scanner.Text(), "|")
-			before, _ := strconv.Atoi(split[0])
-			after, _ := strconv.Atoi(split[1])
+			before := aoc.Must(strconv.Atoi(split[0]))
+			after := aoc.Must(strconv.Atoi(split[1]))
 
 			if rules[after] == nil {
 				rules[after] = make([]int, 0)
@@ -40,7 +38,7 @@ func solve(file io.Reader, part2 bool) {
 			split := strings.Split(scanner.Text(), ",")
 			update := make([]int, len(split))
 			for i, s := range split {
-				update[i], _ = strconv.Atoi(s)
+				update[i] = aoc.Must(strconv.Atoi(s))
 			}
 			updates = append(updates, update)
 		}
@@ -70,7 +68,7 @@ func solve(file io.Reader, part2 bool) {
 			}
 		} else {
 			if part2 {
-				slices.SortFunc(update, func(i int, j int) int {
+				slices.SortFunc(update, func(i, j int) int {
 					if slices.Contains(rules[j], i) {
 						return -1
 					} else if rules[j] == nil {

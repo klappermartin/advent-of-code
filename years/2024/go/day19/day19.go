@@ -1,18 +1,16 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 // recursively find the amount of ways a target can be built
 // keep track of known patterns for speed
 func canBuildTowelPatternCount(availableTowels []string, targetTowel string, alreadyBuiltTowels map[string]int) int {
-
 	// already know how to build this one
 	if existing, ok := alreadyBuiltTowels[targetTowel]; ok {
 		return existing
@@ -33,7 +31,7 @@ func canBuildTowelPatternCount(availableTowels []string, targetTowel string, alr
 		}
 	}
 
-	// if there is no match for any towel, or we looked at all the combinations, set this as known result adn return
+	// if there is no match for any towel, or we looked at all the combinations, set this as known result and return
 	alreadyBuiltTowels[targetTowel] = waysToBuildTarget
 	return waysToBuildTarget
 }
@@ -41,7 +39,6 @@ func canBuildTowelPatternCount(availableTowels []string, targetTowel string, alr
 func main() { aoc.Run(solve) }
 
 func solve(file io.Reader, part2 bool) {
-
 	towels := []string{}
 	targetTowels := []string{}
 

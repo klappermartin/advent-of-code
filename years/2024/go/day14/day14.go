@@ -1,14 +1,13 @@
 package main
 
 import (
+	"aoc2024/internal/aoc"
 	"bufio"
 	"fmt"
 	"io"
 	"log"
 	"strconv"
 	"strings"
-
-	"aoc2024/internal/aoc"
 )
 
 func main() { aoc.Run(solve) }
@@ -33,10 +32,10 @@ func solve(file io.Reader, part2 bool) {
 
 		lineStrings := strings.Fields(scanner.Text())
 		posInfo, moveInfo := strings.Split(lineStrings[0], "=")[1], strings.Split(lineStrings[1], "=")[1]
-		posX, _ := strconv.Atoi(strings.Split(posInfo, ",")[0])
-		posY, _ := strconv.Atoi(strings.Split(posInfo, ",")[1])
-		moveX, _ := strconv.Atoi(strings.Split(moveInfo, ",")[0])
-		moveY, _ := strconv.Atoi(strings.Split(moveInfo, ",")[1])
+		posX := aoc.Must(strconv.Atoi(strings.Split(posInfo, ",")[0]))
+		posY := aoc.Must(strconv.Atoi(strings.Split(posInfo, ",")[1]))
+		moveX := aoc.Must(strconv.Atoi(strings.Split(moveInfo, ",")[0]))
+		moveY := aoc.Must(strconv.Atoi(strings.Split(moveInfo, ",")[1]))
 
 		// move each robots 100 times
 		finalX := (posX + (moveX+gridSize[0])*nSteps) % gridSize[0]
