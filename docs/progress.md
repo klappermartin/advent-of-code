@@ -25,7 +25,7 @@ an answer to verify. The Rust row therefore shows one star for that day.
 | Language | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Java |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| [Go](../years/2024/go) | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] |  | ![Part 2][p2] | ![Part 2][p2] | ![Part 1][p1] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 1][p1] | ![Part 1][p1] | ![Part 1][p1] | ![Part 1][p1] | ![Part 2][p2] | ![Part 2][p2] |  |  |  |  |  |  |
+| [Go](../years/2024/go) | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 1][p1] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 2][p2] | ![Part 1][p1] | ![Part 1][p1] | ![Part 1][p1] | ![Part 1][p1] | ![Part 2][p2] | ![Part 2][p2] |  |  |  |  |  |  |
 | Python |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Rust |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 
@@ -50,7 +50,7 @@ an answer to verify. The Rust row therefore shows one star for that day.
 ## Runs that returned incorrect answers
 
 - **2023 Java:** Day 17 part 1.
-- **2024 Go:** Days 06 and 20 part 1; days 09, 16 and 17 part 2.
+- **2024 Go:** Day 20 part 1; days 09, 16 and 17 part 2.
 
 For 2023 day 17 and 2024 day 20, the puzzle pages had no accepted answers.
 Independent checks found a lower heat loss for day 17 and fewer qualifying

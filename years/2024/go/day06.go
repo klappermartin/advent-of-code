@@ -12,111 +12,71 @@ import (
 
 func main() { aoc.Run(solve) }
 
+type position struct{ row, col int }
+
 func solve(file io.Reader, part2 bool) int {
-	if part2 {
-		log.Fatal("part 2 is not implemented")
-	}
-	gridSize := 130
-	if aoc.Sample() {
-		gridSize = 10
-	}
-
+	var grid []string
+	var start position
+	startDir := -1
 	scanner := bufio.NewScanner(file)
-
-	grid := make([][]int, gridSize)
-	x, y, dir := 0, 0, 0
-	row := 0
 	for scanner.Scan() {
-		text := strings.Split(scanner.Text(), "")
-		for col, c := range text {
-			switch c {
-			case "v":
-				x, y, dir = row, col, 0
-			case "^":
-				x, y, dir = row, col, 1
-			case "<":
-				x, y, dir = row, col, 2
-			case ">":
-				x, y, dir = row, col, 3
-			}
+		line := scanner.Text()
+		if col := strings.IndexAny(line, "^>v<"); col >= 0 {
+			start = position{len(grid), col}
+			startDir = strings.IndexByte("^>v<", line[col])
+		}
+		grid = append(grid, line)
+	}
+	if err := scanner.Err(); err != nil {
+		log.Fatal(err)
+	}
+	if startDir < 0 {
+		log.Fatal("missing guard")
+	}
 
-			if c == "#" {
-				grid[row] = append(grid[row], 1)
+	steps := [...]position{{-1, 0}, {0, 1}, {1, 0}, {0, -1}}
+	// Tag states by run so each obstacle trial can reuse the same storage.
+	seen := make([][][4]int, len(grid))
+	for row, line := range grid {
+		seen[row] = make([][4]int, len(line))
+	}
+	var route []position
+	walk := func(obstacle position, run int) bool {
+		pos, dir := start, startDir
+		for {
+			state := &seen[pos.row][pos.col]
+			if state[dir] == run {
+				return true
+			}
+			if run == 1 && *state == [4]int{} {
+				route = append(route, pos)
+			}
+			state[dir] = run
+
+			step := steps[dir]
+			next := position{pos.row + step.row, pos.col + step.col}
+			if next.row < 0 || next.row >= len(grid) || next.col < 0 || next.col >= len(grid[next.row]) {
+				return false
+			}
+			if next == obstacle || grid[next.row][next.col] == '#' {
+				dir = (dir + 1) % len(steps)
 			} else {
-				grid[row] = append(grid[row], 0)
-			}
-		}
-		row++
-	}
-
-	nextPosInGrid := func() bool {
-		switch dir {
-		case 0:
-			if x == gridSize-1 {
-				return false
-			}
-		case 1:
-			if x == 0 {
-				return false
-			}
-		case 2:
-			if y == 0 {
-				return false
-			}
-		case 3:
-			if y == gridSize-1 {
-				return false
-			}
-		}
-		return true
-	}
-
-	moveGuard := func() {
-		switch dir {
-		case 0:
-			x++
-		case 1:
-			x--
-		case 2:
-			y--
-		case 3:
-			y++
-		}
-	}
-
-	determineDirection := func() {
-		switch dir {
-		case 0:
-			if grid[x+1][y] == 1 {
-				dir = 2
-			}
-		case 1:
-			if grid[x-1][y] == 1 {
-				dir = 3
-			}
-		case 2:
-			if grid[x][y-1] == 1 {
-				dir = 1
-			}
-		case 3:
-			if grid[x][y+1] == 1 {
-				dir = 0
+				pos = next
 			}
 		}
 	}
 
-	for nextPosInGrid() {
-		determineDirection()
-		moveGuard()
+	walk(position{-1, -1}, 1)
+	if !part2 {
+		return len(route)
 	}
-	result := 0
 
-	for _, row := range grid {
-		for _, cell := range row {
-			if cell == 2 {
-				result++
-			}
+	// Only obstacles on the original route can alter it. Skip the start.
+	loops := 0
+	for i, obstacle := range route[1:] {
+		if walk(obstacle, i+2) {
+			loops++
 		}
 	}
-	return result + 1
+	return loops
 }
