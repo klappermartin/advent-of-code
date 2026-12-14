@@ -14,8 +14,8 @@ pub fn run<A: Display, B: Display>(
         (Some("1"), None) => println!("{}", part1(&input)),
         (Some("2"), None) => println!("{}", part2(&input)),
         (None, None) => {
-            println!("Part 1: {}", part1(&input));
-            println!("Part 2: {}", part2(&input));
+            println!("{}", part1(&input));
+            println!("{}", part2(&input));
         }
         _ => {
             return Err(io::Error::new(

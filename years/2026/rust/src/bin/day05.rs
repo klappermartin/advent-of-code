@@ -114,5 +114,5 @@ fn part2(input: &str) -> usize {
 }
 
 fn main() -> std::io::Result<()> {
-    aoc2026::run(part1, part2)
+    aoc::run(part1, part2)
 }

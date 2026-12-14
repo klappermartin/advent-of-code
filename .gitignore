@@ -11,3 +11,5 @@ devenv.local.yaml
 
 # Cargo
 /target/
+**/java/target/
+__pycache__/

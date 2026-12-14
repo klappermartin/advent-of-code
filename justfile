@@ -1,59 +1,100 @@
 default:
     @just --list
 
-# Download the sample and input, create the day's solution, then read the puzzle.
-begin $day:
-    @{{assert(path_exists('src/bin/day' + day + '.rs') == 'false', 'Solution already exists for day ' + day)}}
-    @{{assert(path_exists('inputs/day' + day + '-test.txt') == 'false', 'Sample already exists for day ' + day)}}
-    @{{assert(path_exists('inputs/day' + day + '-input.txt') == 'false', 'Input already exists for day ' + day)}}
-    just sample "$day"
-    just download "$day"
-    cp templates/day.rs "src/bin/day$day.rs"
-    just read "$day"
+_validate $year $day:
+    @echo "$year/$day" | grep -Exq '20[0-9]{2}/(0[1-9]|1[0-9]|2[0-5])' || { echo 'Expected YYYY DD (01–25)' >&2; exit 1; }
 
-# Run both parts, or pass 1 or 2 to print just that answer.
-run $day $file $part="":
-    cargo run --quiet --bin "day$day" -- ${part:+"$part"} < "inputs/day$day-$file.txt"
+# Create a Rust day offline, including its workspace package if needed.
+new $year $day: (_validate year day)
+    #!/usr/bin/env bash
+    set -eu
+    dir="years/$year/rust"
+    mkdir -p "$dir/src/bin"
+    set -C
+    if [[ ! -e "$dir/Cargo.toml" ]]; then
+        sed "s/YEAR/$year/" templates/Cargo.toml > "$dir/Cargo.toml"
+    fi
+    cat templates/day.rs > "$dir/src/bin/day$day.rs"
+    cargo metadata --format-version 1 >/dev/null
 
-# Read the puzzle statement (defaults to the latest unlocked day during Advent).
-read $day="":
-    secretspec run --reason "Read puzzle statement" -- \
-        aoc read --year 2026 ${day:+--day "$day"}
+# Fetch missing files, create the Rust solution and read the puzzle.
+begin $year $day: (_validate year day)
+    @test ! -e "years/$year/rust/src/bin/day$day.rs" || { echo 'Solution already exists' >&2; exit 1; }
+    @test -f "inputs/$year/day$day-test.txt" || just sample "$year" "$day"
+    @test -f "inputs/$year/day$day-input.txt" || just download "$year" "$day"
+    @just new "$year" "$day"
+    @just read "$year" "$day"
 
-# Download the day's puzzle input to inputs/dayNN-input.txt.
-download $day:
-    mkdir -p inputs
-    secretspec run --reason "Download puzzle input" -- \
-        aoc download --year 2026 --day "$day" --input-only --overwrite --input-file "inputs/day$day-input.txt"
+# Run one or both parts. Use "both" before an explicit language.
+run $year $day $file $part="both" $language="rust": (_validate year day)
+    #!/usr/bin/env bash
+    set -eu
+    case "$part" in
+        both|"") set -- ;;
+        1|2) set -- "$part" ;;
+        *) echo "Expected 1, 2 or both" >&2; exit 1 ;;
+    esac
+    export AOC_SAMPLE=0
+    case "$file" in
+        test*) export AOC_SAMPLE=1 ;;
+        input) ;;
+        *) echo "Expected input or test" >&2; exit 1 ;;
+    esac
+    exec < "inputs/$year/day$day-$file.txt"
+    case "$language" in
+        rust) cargo run --quiet -p "aoc$year" --bin "day$day" -- "$@" ;;
+        go) cd "years/$year/go"; go run "./day$day" "$@" ;;
+        python) python3 "years/$year/python/run.py" "$day" "$@" ;;
+        java)
+            cd "years/$year/java"
+            javac -d target/classes $(find src/main/java -name '*.java') </dev/null
+            java -cp target/classes com.klapperking.aoc.Runner "$day" "$@"
+            ;;
+        *) echo "Unknown language: $language" >&2; exit 1 ;;
+    esac
 
-sample_work := "target/sample-" + uuid()
+read $year $day: (_validate year day)
+    @secretspec run --reason "Read puzzle statement" -- aoc read --year "$year" --day "$day"
 
-# Download the puzzle and extract a sample (1-based code block).
-sample day block="1":
-    mkdir -p inputs {{sample_work}}
+download $year $day: (_validate year day)
+    @mkdir -p "inputs/$year"
+    @secretspec run --reason "Download puzzle input" -- aoc download --year "$year" --day "$day" --input-only --overwrite --input-file "inputs/$year/day$day-input.txt"
+
+# Extract a sample by 1-based Markdown code block number.
+sample $year $day $block="1": (_validate year day)
+    #!/usr/bin/env bash
+    set -eu
+    mkdir -p "inputs/$year" target
+    work=$(mktemp -d target/sample.XXXXXX)
+    trap 'rm -rf "$work"' EXIT
     secretspec run --reason "Fetch puzzle statement for sample extraction" -- \
-        aoc download --year 2026 --day {{quote(day)}} --puzzle-only --overwrite --puzzle-file {{sample_work}}/puzzle.md
-    cargo run --quiet --example sample -- {{quote(block)}} < {{sample_work}}/puzzle.md > {{sample_work}}/sample.txt
-    mv {{sample_work}}/sample.txt inputs/day{{quote(day)}}-test.txt
-    rm -r {{sample_work}}
+        aoc download --year "$year" --day "$day" --puzzle-only --overwrite --puzzle-file "$work/puzzle.md"
+    cargo run --quiet -p aoc --example sample -- "$block" < "$work/puzzle.md" > "$work/sample.txt"
+    mv "$work/sample.txt" "inputs/$year/day$day-test.txt"
 
-# Run one part against the personal input and submit its answer.
-submit day part:
-    answer=$(just run {{quote(day)}} input {{quote(part)}}) && \
-        secretspec run --reason "Submit puzzle answer" -- \
-        aoc submit --year 2026 --day {{quote(day)}} -- {{quote(part)}} "$answer"
+submit $year $day $part $language="rust": (_validate year day)
+    #!/usr/bin/env bash
+    set -eu
+    [[ "$part" == 1 || "$part" == 2 ]]
+    answer=$(just run "$year" "$day" input "$part" "$language")
+    [[ -n "$answer" && "$answer" != *$'\n'* ]] || { echo "Expected one answer" >&2; exit 1; }
+    secretspec run --reason "Submit puzzle answer" -- aoc submit --year "$year" --day "$day" -- "$part" "$answer"
 
 fmt:
     cargo fmt --all
 
 lint:
-    cargo clippy --all-targets -- -D warnings
+    cargo clippy --workspace --all-targets -- -D warnings
 
 test:
-    cargo test --all-targets
+    cargo test --workspace --all-targets
 
-# Check formatting, lint, and run tests.
 check:
     cargo fmt --all -- --check
     just lint
     just test
+
+check-year $year:
+    cargo fmt -p "aoc$year" -- --check
+    cargo clippy -p "aoc$year" --all-targets -- -D warnings
+    cargo test -p "aoc$year" --all-targets
