@@ -87,12 +87,12 @@ public class Day11 {
   private static class Node {
 
     // for offsetting purposes;
-    public int originalY;
+    int originalY;
 
-    public int x;
-    public int y;
+    int x;
+    int y;
 
-    public Node(int x, int y) {
+    Node(int x, int y) {
 
       this.x = x;
 

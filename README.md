@@ -41,7 +41,7 @@ formats all languages. To target one language, use `just check-go`,
 | --- | --- |
 | `just check-rust` | rustfmt, Clippy with warnings denied, workspace tests |
 | `just check-go` | gofumpt with extra rules, goimports, golangci-lint with all Govet and Staticcheck checks, Go tests with `-vet=all` |
-| `just check-java` | google-java-format, Java 21 compilation with all lint warnings treated as errors |
+| `just check-java` | google-java-format, Java 21 compilation with warnings as errors, Error Prone, NullAway, SpotBugs and PMD |
 | `just check-python` | Ruff formatting and linting, Refurb, strict BasedPyright, Vulture at 100% confidence, Radon complexity report (B and above) |
 
 Radon reports complexity without enforcing a threshold. `just check-year 2026`

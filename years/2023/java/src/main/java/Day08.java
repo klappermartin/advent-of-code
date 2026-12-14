@@ -45,6 +45,7 @@ public class Day08 {
     long count = 0;
     while (!current.endsWith(suffix)) {
       Node node = network.nodes.get(current);
+      if (node == null) throw new IllegalArgumentException("Unknown node: " + current);
       char move = network.moves.charAt((int) (count % network.moves.length()));
       current = move == 'L' ? node.left : node.right;
       count++;

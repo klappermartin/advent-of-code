@@ -28,7 +28,7 @@ public class Day14 {
 
       if (seen.containsKey(uniqueKey)) {
         long cycle_length = i - seen.get(uniqueKey);
-        i += ((1_000_000_000 - i) / cycle_length) * cycle_length;
+        i += (1_000_000_000 - i) / cycle_length * cycle_length;
       }
 
       seen.put(uniqueKey, i);

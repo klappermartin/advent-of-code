@@ -2,7 +2,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -51,7 +50,7 @@ public class Day17 {
     return result;
   }
 
-  private static long part2(String input) {
+  private static long part2(String ignored) {
     throw new UnsupportedOperationException("Day 17 part 2 is not implemented");
   }
 
@@ -122,6 +121,7 @@ public class Day17 {
       }
     }
 
+    if (lowestDistanceNode == null) throw new IllegalArgumentException("No unsettled nodes");
     return lowestDistanceNode;
   }
 
@@ -135,7 +135,7 @@ public class Day17 {
         node.distance += edgeWeight;
       }
 
-      LinkedList<Node> shortestPath = new LinkedList<>(source.shortestPath);
+      List<Node> shortestPath = new ArrayList<>(source.shortestPath);
       shortestPath.add(source);
       node.shortestPath = shortestPath;
     }
@@ -152,7 +152,9 @@ public class Day17 {
       Node current = getLowestDistanceNode(unsettled);
       unsettled.remove(current);
 
-      for (Map.Entry<Node, Integer> pair : graph.adjacencyList.get(current).entrySet()) {
+      Map<Node, Integer> edges = graph.adjacencyList.get(current);
+      if (edges == null) throw new IllegalStateException("Missing graph node");
+      for (Map.Entry<Node, Integer> pair : edges.entrySet()) {
 
         Node adjacentNode = pair.getKey();
         int edgeWeight = pair.getValue();
@@ -170,17 +172,17 @@ public class Day17 {
 
   private static class Graph {
 
-    public Map<Node, Map<Node, Integer>> adjacencyList;
+    Map<Node, Map<Node, Integer>> adjacencyList;
 
-    public Graph() {
+    Graph() {
       this.adjacencyList = new HashMap<>();
     }
 
-    public void addNode(Node node) {
+    void addNode(Node node) {
       this.adjacencyList.put(node, new HashMap<>());
     }
 
-    public void addEdge(Node parent, Node child, int distance) {
+    void addEdge(Node parent, Node child, int distance) {
 
       if (!this.adjacencyList.containsKey(parent) || !this.adjacencyList.containsKey(child)) {
         throw new IllegalArgumentException("Both nodes need to be present in Graph");
@@ -195,11 +197,11 @@ public class Day17 {
     private int x;
     private int y;
 
-    public int distance = Integer.MAX_VALUE;
+    int distance = Integer.MAX_VALUE;
 
-    public LinkedList<Node> shortestPath = new LinkedList<>();
+    private List<Node> shortestPath = new ArrayList<>();
 
-    public Node(int x, int y) {
+    Node(int x, int y) {
       this.x = x;
       this.y = y;
     }
@@ -211,11 +213,10 @@ public class Day17 {
         return true;
       }
 
-      if (!(o instanceof Node)) {
+      if (!(o instanceof Node other)) {
         return false;
       }
 
-      Node other = (Node) o;
       if (this.x == other.x && this.y == other.y) {
         return true;
       }

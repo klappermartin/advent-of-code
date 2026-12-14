@@ -95,22 +95,23 @@ public class Day16 {
       if (current.equals("/")) {
 
         switch (currentPos[2]) {
-          case 0:
+          case 0 -> {
             currentPos[0] -= 1;
             currentPos[2] = 2;
-            break;
-          case 1:
+          }
+          case 1 -> {
             currentPos[0] += 1;
             currentPos[2] = 3;
-            break;
-          case 2:
+          }
+          case 2 -> {
             currentPos[1] += 1;
             currentPos[2] = 0;
-            break;
-          case 3:
+          }
+          case 3 -> {
             currentPos[1] -= 1;
             currentPos[2] = 1;
-            break;
+          }
+          default -> throw new IllegalStateException("Invalid beam direction");
         }
 
         toVisit.add(currentPos);
@@ -118,22 +119,23 @@ public class Day16 {
       } else if (current.equals("\\")) {
 
         switch (currentPos[2]) {
-          case 0:
+          case 0 -> {
             currentPos[0] += 1;
             currentPos[2] = 3;
-            break;
-          case 1:
+          }
+          case 1 -> {
             currentPos[0] -= 1;
             currentPos[2] = 2;
-            break;
-          case 2:
+          }
+          case 2 -> {
             currentPos[1] -= 1;
             currentPos[2] = 1;
-            break;
-          case 3:
+          }
+          case 3 -> {
             currentPos[1] += 1;
             currentPos[2] = 0;
-            break;
+          }
+          default -> throw new IllegalStateException("Invalid beam direction");
         }
 
         toVisit.add(currentPos);

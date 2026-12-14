@@ -2,6 +2,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class Day15 {
   public static void main(String[] args) throws IOException {
@@ -46,28 +47,25 @@ public class Day15 {
       } else {
 
         if (boxes.containsKey(boxNumber)) {
-
-          if (boxes.get(boxNumber).containsKey(label)) {
-            boxes.get(boxNumber).remove(label);
-          }
+          boxes.get(boxNumber).remove(label);
         }
       }
     }
 
     // After all boxes are done make the result
-    for (HashMap.Entry<Integer, LinkedHashMap<String, Integer>> box : boxes.entrySet()) {
+    for (Map.Entry<Integer, LinkedHashMap<String, Integer>> box : boxes.entrySet()) {
 
       int boxNumber = box.getKey();
       LinkedHashMap<String, Integer> lenses = box.getValue();
 
       int count = 0;
-      for (HashMap.Entry<String, Integer> lens : lenses.entrySet()) {
+      for (Map.Entry<String, Integer> lens : lenses.entrySet()) {
 
         count++;
 
         int focalLength = lens.getValue();
 
-        result += (boxNumber + 1) * count * focalLength;
+        result += (boxNumber + 1L) * count * focalLength;
       }
     }
     return result;

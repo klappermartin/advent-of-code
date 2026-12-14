@@ -9,4 +9,4 @@ fmt-java:
 
 check-java:
     find runners/java years/*/java/src/main/java -name '*.java' -exec google-java-format --dry-run --set-exit-if-changed {} +
-    bash scripts/for-years.sh java find src/main/java -name '*.java' -exec javac --release 21 -Xlint:all -Werror -d target/classes ../../../runners/java/Runner.java {} +
+    bash scripts/for-years.sh java mvn --no-transfer-progress clean verify

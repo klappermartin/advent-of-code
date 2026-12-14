@@ -1,6 +1,5 @@
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -33,18 +32,20 @@ public class Day07 {
     }
     // rank hands based on first card value
     // 1 sort by type
-    hands.sort(new Hand.HandComparator());
+    hands.sort(
+        Comparator.comparingInt(Hand::getType)
+            .thenComparing(hand -> hand.cards, Hand::compareCardLists));
 
     long totalWinnings = 0;
     for (int i = 0; i < hands.size(); i++) {
       int rank = i + 1;
-      totalWinnings += rank * hands.get(i).getBid();
+      totalWinnings += (long) rank * hands.get(i).getBid();
     }
 
     return totalWinnings;
   }
 
-  private static class Hand {
+  private static final class Hand {
 
     private int type = 0;
     private int bid;
@@ -52,7 +53,7 @@ public class Day07 {
 
     private List<Integer> cards;
 
-    public Hand(String[] cardStrings, Integer bid, boolean jokers) {
+    Hand(String[] cardStrings, Integer bid, boolean jokers) {
 
       this.bid = bid;
       this.cards = new ArrayList<>();
@@ -68,52 +69,41 @@ public class Day07 {
           continue;
         }
 
-        switch (card) {
-          case "T":
-            this.cards.add(10);
-            break;
-          case "J":
-            this.cards.add(this.jValue);
-            break;
-          case "Q":
-            this.cards.add(12);
-            break;
-          case "K":
-            this.cards.add(13);
-            break;
-          case "A":
-            this.cards.add(14);
-            break;
-        }
+        cards.add(
+            switch (card) {
+              case "T" -> 10;
+              case "J" -> jValue;
+              case "Q" -> 12;
+              case "K" -> 13;
+              case "A" -> 14;
+              default -> throw new IllegalArgumentException("Unknown card: " + card);
+            });
       }
       calcType(this.cards);
     }
 
-    public Integer getType() {
+    Integer getType() {
       return this.type;
     }
 
-    public Integer getBid() {
+    Integer getBid() {
       return this.bid;
     }
 
     private void calcType(List<Integer> cards) {
 
-      if (this.jValue == 1) {
+      if (this.jValue == 1 && cards.contains(this.jValue)) {
 
-        if (Collections.frequency(cards, this.jValue) > 0) {
+        int jIndex = cards.indexOf(this.jValue);
+        for (int jVal = 2; jVal < 15; jVal++) {
 
-          int jIndex = cards.indexOf(this.jValue);
-          for (int jVal = 2; jVal < 15; jVal++) {
+          if (jVal == this.jValue) continue;
 
-            if (jVal == this.jValue) continue;
+          cards.set(jIndex, jVal);
 
-            cards.set(jIndex, jVal);
-
-            calcType(cards);
-          }
-          cards.set(jIndex, this.jValue);
+          calcType(cards);
         }
+        cards.set(jIndex, this.jValue);
       }
 
       HashMap<Integer, Integer> counts = new HashMap<>();
@@ -128,37 +118,15 @@ public class Day07 {
         counts.put(card, counts.get(card) + 1);
       }
 
-      int type = 0;
-      switch (counts.size()) {
-        // high card
-        case 5:
-          type = 0;
-          break;
-        // pair
-        case 4:
-          type = 1;
-          break;
-        // three-pair or 2 two-pairs
-        case 3:
-          if (counts.values().contains(3)) {
-            type = 3;
-          } else {
-            type = 2;
-          }
-          break;
-        // four-pair or fullhouse
-        case 2:
-          if (counts.values().contains(3)) {
-            type = 4;
-          } else {
-            type = 5;
-          }
-          break;
-        // five-pair
-        case 1:
-          type = 6;
-          break;
-      }
+      int type =
+          switch (counts.size()) {
+            case 5 -> 0;
+            case 4 -> 1;
+            case 3 -> counts.containsValue(3) ? 3 : 2;
+            case 2 -> counts.containsValue(3) ? 4 : 5;
+            case 1 -> 6;
+            default -> throw new IllegalArgumentException("Invalid hand");
+          };
 
       this.type = Math.max(type, this.type);
     }
@@ -175,23 +143,6 @@ public class Day07 {
       }
 
       return 0;
-    }
-
-    static class HandComparator implements Comparator<Hand> {
-
-      @Override
-      public int compare(Hand hand1, Hand hand2) {
-
-        int typeComparison = Integer.compare(hand1.getType(), hand2.getType());
-
-        if (typeComparison == 0) {
-
-          // if same type, compare card amounts
-          return compareCardLists(hand1.cards, hand2.cards);
-        }
-
-        return typeComparison;
-      }
     }
   }
 }

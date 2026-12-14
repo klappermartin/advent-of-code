@@ -34,6 +34,7 @@ public class Day02 {
         case "red" -> red = Math.max(red, count);
         case "green" -> green = Math.max(green, count);
         case "blue" -> blue = Math.max(blue, count);
+        default -> throw new IllegalArgumentException("Unknown color: " + pair[1]);
       }
     }
     return new Game(id, red, green, blue);

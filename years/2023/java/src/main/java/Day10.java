@@ -60,7 +60,7 @@ public class Day10 {
 
       for (int i = 0; i < pipes.size(); i++) {
 
-        Node pipeNode = new Node(lineNumber, i, pipes.get(i));
+        Node pipeNode = new Node(pipes.get(i));
 
         if (pipes.get(i).equals("S")) {
           startPos.add(lineNumber);
@@ -75,12 +75,6 @@ public class Day10 {
     }
 
     List<List<Node>> grid = nodeGrid;
-    int[][] posToCheck = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
-    HashMap<int[], List<String>> valids = new HashMap<>();
-    valids.put(posToCheck[0], new ArrayList<>(Arrays.asList("-", "L", "F"))); // left
-    valids.put(posToCheck[1], new ArrayList<>(Arrays.asList("-", "7", "J"))); // right
-    valids.put(posToCheck[2], new ArrayList<>(Arrays.asList("|", "7", "F"))); // above
-    valids.put(posToCheck[3], new ArrayList<>(Arrays.asList("|", "L", "J"))); // below
 
     HashMap<String, List<String>> validFromCurrent = new HashMap<>();
     validFromCurrent.put("|", new ArrayList<>(Arrays.asList("above", "below")));
@@ -98,46 +92,27 @@ public class Day10 {
 
       nextPos = new ArrayList<>();
 
-      String above = "X";
-      String below = "X";
-      String left = "X";
-      String right = "X";
-
-      try {
-        above = grid.get(startPos.get(0) - 1).get(startPos.get(1)).value;
-      } catch (IndexOutOfBoundsException e) {
-      }
-      try {
-        below = grid.get(startPos.get(0) + 1).get(startPos.get(1)).value;
-      } catch (IndexOutOfBoundsException e) {
-      }
-      try {
-        left = grid.get(startPos.get(0)).get(startPos.get(1) - 1).value;
-      } catch (IndexOutOfBoundsException e) {
-      }
-      try {
-        right = grid.get(startPos.get(0)).get(startPos.get(1) + 1).value;
-      } catch (IndexOutOfBoundsException e) {
-      }
-
-      if (grid.get(startPos.get(0)).get(startPos.get(1)).value.equals("S")) {
+      int row = startPos.get(0);
+      int col = startPos.get(1);
+      if (grid.get(row).get(col).value.equals("S")) {
 
         // above
-        if (valids.get(posToCheck[2]).contains(above) && !cameFrom.equals("above")) {
+        if (row > 0 && "|7F".contains(grid.get(row - 1).get(col).value)) {
           nextPos.add(startPos.get(0) - 1);
           nextPos.add(startPos.get(1));
           cameFrom = "below";
           // below
-        } else if (valids.get(posToCheck[3]).contains(below) && !cameFrom.equals("below")) {
+        } else if (row + 1 < grid.size() && "|LJ".contains(grid.get(row + 1).get(col).value)) {
           nextPos.add(startPos.get(0) + 1);
           nextPos.add(startPos.get(1));
           cameFrom = "above";
           // left
-        } else if (valids.get(posToCheck[0]).contains(left) && !cameFrom.equals("left")) {
+        } else if (col > 0 && "-LF".contains(grid.get(row).get(col - 1).value)) {
           nextPos.add(startPos.get(0));
           nextPos.add(startPos.get(1) - 1);
           cameFrom = "right";
-        } else if (valids.get(posToCheck[1]).contains(right) && !cameFrom.equals("right")) {
+        } else if (col + 1 < grid.get(row).size()
+            && "-7J".contains(grid.get(row).get(col + 1).value)) {
           nextPos.add(startPos.get(0));
           nextPos.add(startPos.get(1) + 1);
           cameFrom = "left";
@@ -149,13 +124,9 @@ public class Day10 {
         Node current = grid.get(startPos.get(0)).get(startPos.get(1));
         String currentValue = current.value;
 
-        // go in the leftoever direction you didnt come from
-        HashMap<String, List<String>> clone = new HashMap<>();
-        for (HashMap.Entry<String, List<String>> entry : validFromCurrent.entrySet()) {
-          clone.put(new String(entry.getKey()), new ArrayList<String>(entry.getValue()));
-        }
-
-        List<String> possibilities = clone.get(currentValue);
+        List<String> directions = validFromCurrent.get(currentValue);
+        if (directions == null) throw new IllegalArgumentException("Unknown pipe: " + currentValue);
+        List<String> possibilities = new ArrayList<>(directions);
         possibilities.remove(cameFrom);
 
         if (possibilities.get(0).equals("left")) {
@@ -186,23 +157,12 @@ public class Day10 {
 
   private static class Node {
 
-    public int x;
-    public int y;
+    private final String value;
+    private boolean partOfLoop;
 
-    public String value;
-
-    public boolean partOfLoop = false;
-    public boolean isStart = false;
-
-    public Node(int x, int y, String value) {
-      this.x = x;
-      this.y = y;
+    private Node(String value) {
       this.value = value;
-
-      if (value.equals("S")) {
-        this.isStart = true;
-        this.partOfLoop = true;
-      }
+      this.partOfLoop = value.equals("S");
     }
   }
 }

@@ -133,11 +133,11 @@ public class Day12 {
 
     private HashMap<List<Integer>, Long> possibilityCounts;
 
-    public Counter() {
+    Counter() {
       this.possibilityCounts = new HashMap<>();
     }
 
-    public long part2(
+    long part2(
         String currentSprings,
         List<String> groupInfo,
         int currentSpringPosition,

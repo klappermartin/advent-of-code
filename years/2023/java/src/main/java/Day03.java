@@ -29,7 +29,7 @@ public class Day03 {
           // look for a symbol
           for (SpecialChar special : s.specials) {
 
-            if ((special.rowPos == rowPos) & (special.colPos == colPos)) {
+            if ((special.rowPos == rowPos) && (special.colPos == colPos)) {
               part.used = true;
               break;
             }
@@ -74,15 +74,12 @@ public class Day03 {
 
           for (EnginePart part : s.parts) {
 
-            if (rowPos == part.rowIndex) {
-
-              if ((colPos >= part.colIndexLeftBound) & (colPos <= part.colIndexRightBound)) {
-
-                if (!gear.contains(part)) {
-                  gear.add(part);
-                  break;
-                }
-              }
+            if (rowPos == part.rowIndex
+                && colPos >= part.colIndexLeftBound
+                && colPos <= part.colIndexRightBound
+                && !gear.contains(part)) {
+              gear.add(part);
+              break;
             }
           }
         }
@@ -90,8 +87,8 @@ public class Day03 {
 
       if (gear.size() == 2) {
         result +=
-            (Integer.parseInt(gear.get(0).numberString)
-                * Integer.parseInt(gear.get(1).numberString));
+            (long) Integer.parseInt(gear.get(0).numberString)
+                * Integer.parseInt(gear.get(1).numberString);
       }
       gear = new ArrayList<>();
     }
@@ -143,7 +140,7 @@ public class Day03 {
         }
 
         // if character is not . it must be a special, so save it
-        if ((!character.equals(".")) & (!Character.isDigit(character.charAt(0)))) {
+        if (!character.equals(".") && !Character.isDigit(character.charAt(0))) {
 
           SpecialChar special = new SpecialChar(rowIndex, colIndex, character);
           specials.add(special);
@@ -161,16 +158,16 @@ public class Day03 {
 
   private static class EnginePart {
 
-    public boolean used = false;
+    boolean used = false;
 
-    public int colIndexLeftBound = -1;
-    public int colIndexRightBound;
+    int colIndexLeftBound = -1;
+    int colIndexRightBound;
 
-    public int rowIndex;
+    int rowIndex;
 
-    public String numberString = "";
+    String numberString = "";
 
-    public void addDigit(int row, int col, String digitString) {
+    void addDigit(int row, int col, String digitString) {
 
       this.rowIndex = row;
 

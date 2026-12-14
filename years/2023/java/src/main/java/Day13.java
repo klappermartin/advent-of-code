@@ -7,7 +7,7 @@ public class Day13 {
     Runner.run(args, Day13::part1, Day13::part2);
   }
 
-  private static long part1(String input) {
+  private static long part1(String ignored) {
     throw new UnsupportedOperationException("Day 13 part 1 is not implemented");
   }
 
@@ -70,14 +70,14 @@ public class Day13 {
 
     for (int i = 0; i < cols; i++) {
 
-      String column = "";
+      StringBuilder column = new StringBuilder(rows);
 
       for (int j = 0; j < rows; j++) {
 
-        column = column + String.valueOf(grid.get(j).charAt(i));
+        column.append(grid.get(j).charAt(i));
       }
 
-      transposed.add(column);
+      transposed.add(column.toString());
     }
 
     return transposed;
@@ -117,7 +117,7 @@ public class Day13 {
 
     if (SMUDGES == 1) {
       if (horizontal) {
-        result += 100 * horizontalSplit.get(horizontalSplit.size() - 1);
+        result += 100L * horizontalSplit.getLast();
       } else {
         result += horizontalSplit.get(horizontalSplit.size() - 1);
       }

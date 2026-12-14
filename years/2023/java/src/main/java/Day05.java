@@ -7,7 +7,7 @@ public class Day05 {
     Runner.run(args, Day05::part1, Day05::part2);
   }
 
-  private static long part1(String input) {
+  private static long part1(String ignored) {
     throw new UnsupportedOperationException("Day 05 part 1 is not implemented");
   }
 
@@ -70,9 +70,7 @@ public class Day05 {
       // map description line
       if (!Character.isDigit(line.charAt(0))) {
 
-        String[] parts = line.split("-");
-
-        currentConverterLayer = new Layer(parts[0], parts[2].replace("map:", "").trim());
+        currentConverterLayer = new Layer();
 
         converterLayers.add(currentConverterLayer);
         continue;
@@ -88,6 +86,9 @@ public class Day05 {
 
       RangeMap map = new RangeMap(sourceIntervalStart, destIntervalStart, intervalSize);
 
+      if (currentConverterLayer == null) {
+        throw new IllegalArgumentException("Expected a map header before the first range");
+      }
       currentConverterLayer.addRangeMap(map);
     }
     return new Almanac(seedNumbers, converterLayers);
@@ -95,22 +96,14 @@ public class Day05 {
 
   private static class Layer {
 
-    public String sourceName;
-    public String destName;
-
     private List<RangeMap> rangeMaps = new ArrayList<>();
 
-    public Layer(String sourceName, String destName) {
-      this.sourceName = sourceName;
-      this.destName = destName;
-    }
-
-    public void addRangeMap(RangeMap rangeMap) {
+    void addRangeMap(RangeMap rangeMap) {
       this.rangeMaps.add(rangeMap);
     }
 
     // apply this layers RangeMaps to an every input Range given
-    public List<Range> feedThrough(List<Range> inputRanges) {
+    List<Range> feedThrough(List<Range> inputRanges) {
 
       // if a range has been consumed by a map, it doesnt need to be processed by the other maps
       List<Range> passThrough = new ArrayList<>();
@@ -167,7 +160,7 @@ public class Day05 {
   }
 
   private record Range(long start, long end) {
-    public List<Range> intersectRange(Range inputRange) {
+    List<Range> intersectRange(Range inputRange) {
 
       List<Range> newRanges = new ArrayList<>();
 
