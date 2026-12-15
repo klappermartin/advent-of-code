@@ -7,6 +7,13 @@ name = "aoc"
 version = "0.0.0"
 
 [[package]]
+name = "aoc2015"
+version = "0.0.0"
+dependencies = [
+ "aoc",
+]
+
+[[package]]
 name = "aoc2026"
 version = "0.0.0"
 dependencies = [
