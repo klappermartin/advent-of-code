@@ -6,18 +6,17 @@ fn main() -> Result<(), Box<dyn Error>> {
     let lines: Vec<_> = markdown.lines().collect();
 
     // aoc-cli uses bare ``` lines: prose, sample, prose, sample, ...
-    let block = lines
+    let Some(block) = lines
         .split(|line| *line == "```")
         .skip(1)
         .step_by(2)
         .nth(number.get() - 1)
-        .ok_or_else(|| format!("no code block {number}"))?;
+    else {
+        return Ok(());
+    };
 
     // The converter inserts a separator newline before the closing fence.
     let sample = block.strip_suffix(&[""]).unwrap_or(block);
-    if sample.is_empty() {
-        return Err(format!("code block {number} is empty").into());
-    }
     for line in sample {
         println!("{line}");
     }

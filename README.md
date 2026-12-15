@@ -27,15 +27,15 @@ to select a language (`rust`, `go`, `python`, `java`). `begin` only scaffolds Ru
 For another puzzle or outside the event, specify the year and day:
 
 ```sh
-just begin 2015 01        # fetch missing files, scaffold Rust and show the puzzle
-just run 2015 01 test     # both parts on the sample
-just run 2015 01 input 1  # only part 1 on personal input
-just submit 2015 01 1     # run part 1 again and submit its answer
+just begin 2024 01        # fetch missing files, scaffold Rust and show the puzzle
+just run 2024 01 test     # both parts on the sample
+just run 2024 01 input 1  # only part 1 on personal input
+just submit 2024 01 1     # run part 1 again and submit its answer
 ```
 
-For offline scaffolding use `just new 2015 01` instead of `begin`. Both create
+For offline scaffolding use `just new 2024 01` instead of `begin`. Both create
 the year's Cargo package if needed and refuse to overwrite a solution.
-Edit `years/2015/rust/src/bin/day01.rs`. The shared [runner](crates/aoc/src/lib.rs)
+Edit `years/2024/rust/src/bin/day01.rs`. The shared [runner](crates/aoc/src/lib.rs)
 calls `part1` and `part2` with the same input.
 
 ## Format and check
@@ -100,12 +100,14 @@ for `test` or `test0`–`test9` and `0` for `input`.
 ```sh
 just read 2015 01      # display the puzzle
 just download 2015 01  # inputs/2015/day01-input.txt
-just sample 2015 01    # inputs/2015/day01-test.txt
-just sample 2015 01 2  # replace the sample with the second code block
+just sample 2024 01    # inputs/2024/day01-test.txt
+just sample 2024 01 2  # replace the sample with the second code block
 ```
 
 The [extractor](crates/aoc/examples/sample.rs) counts Markdown code blocks
-in page order. If the example is in the prose, save it manually. To keep
+in page order. If the block is missing or empty, `just begin` prints a message
+and continues scaffolding. For puzzles with examples in the prose, such as
+2015 day 1, save a sample manually to `inputs/2015/day01-test.txt`. To keep
 an additional example, save `inputs/2015/day01-test2.txt` and use
 `just run 2015 01 test2`.
 
